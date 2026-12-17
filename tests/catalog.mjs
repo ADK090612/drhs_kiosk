@@ -29,7 +29,7 @@ console.log('Verified inline scripts, element IDs and catalogues.');
 for(const id of ['applyByQR','applyHere','entryQR','staffAdd','adminScan','reviewGroup','ageOK','collectOK','boardOK','allOK','contactPolicy','noticeMessage','noticeSend','backToStart','boardMode'])assert(ids.includes(id));
 assert(!html.includes('QR 이미지 선택')&&!html.includes('현재 호출 번호'));
 assert(!html.includes('id="saveQR"')&&!html.includes('type="file"'));
-assert(html.includes('staff-join')&&html.includes('2026-12-17'));
+assert(html.includes('staff-join')&&html.includes('2026-12-18'));
 
 // Exercise the real QR view against a deterministic clock. No backend requests.
 const methods=html.split('<!-- assets/method.js -->')[1].split('<script>')[1].split('</script>')[0];
@@ -66,3 +66,61 @@ assert(!ids.includes('buffer'));
 assert(!html.includes('KIOSK_MASTER_PROOF')&&!html.includes('KIOSK_PIN'));
 assert(html.includes('kioskTicketMail()')&&html.includes('account-password'));
 console.log('Verified account controls and single field keyboard.');
+
+// Run the bundled registration with small DOM stand-ins and no network calls.
+const visitCode=html.split('<!-- assets/registration.js -->')[1].split('<script>')[1].split('</script>')[0];
+const registrationControls=new Map();
+function control(id){
+  if(!registrationControls.has(id))registrationControls.set(id,{
+    id,children:[],value:'',dataset:{},hidden:false,add(){},matches(){return false},
+    click(){this.onclick?.()},focus(){},blur(){},reset(){},showModal(){this.open=true},close(){this.open=false},
+    setAttribute(name,value){this[name]=value},closest(){return id==='consent'?control('contactRow'):control('extraRow')}
+  });
+  return registrationControls.get(id);
+}
+for(const [id,labels] of [['roles',['학생','교직원','기타']],['channels',['none','sms','email']]]){
+  control(id).children=labels.map(label=>Object.assign(control(label),{dataset:{type:label,channel:label}}));
+  control(id).firstElementChild=control(id).children[0];
+}
+const picker={value:null,reset(){this.value=null},start(){},confirm(){}};
+let payload,selected;
+const context={
+  $:control,Option:class{},crypto:{randomUUID:()=>'test'},txt:(id,val)=>control(id).textContent=val,
+  document:{getElementById:control,querySelectorAll:()=>[]},state:{open:true,channels:['email','sms']},
+  songPicker:picker,schoolPicker:{proof:'fixture',reset(){}},choices:{sync(){}},toast(){},
+  methodChoices(){},registrationDevice:()=>null,submitRegistration:async data=>{payload=data},showReceipt(){}
+};
+new Script(visitCode).runInNewContext(context);
+const submitVisit=()=>control('visit').onsubmit({preventDefault(){}});
+context.openRegistration();
+assert(!control('roleStep').hidden&&control('identity').hidden&&control('songStep').hidden);
+control('학생').click();
+assert(!control('identity').hidden&&!control('seat').hidden);
+control('name').value='테스트';control('group').value='테스트고등학교';
+for(const [key,value] of [['grade','2학년'],['classNo','7반']]){
+  control(key+'Button').onclick=()=>selected=key;
+  await submitVisit();assert.equal(selected,key);assert(!control('identity').hidden);
+  control(key).value=value;
+}
+control('backToRoles').click();control('학생').click();
+assert.equal(context.studentSeat(),'2학년 7반');
+await submitVisit();await submitVisit();assert(!control('songStep').hidden);
+picker.value={brand:'tj',no:'83945'};
+await submitVisit();assert(!control('notify').hidden&&control('channels').hidden);
+assert.equal(context.channel,'email');assert(control('contact').required&&!control('contact').disabled);
+await submitVisit();assert(control('termsStep').hidden);
+control('contact').value='invalid';await submitVisit();assert(control('termsStep').hidden);
+control('contact').value='test@example.invalid';await submitVisit();
+assert(!control('termsStep').hidden&&!control('contactRow').hidden);
+assert(control('submit').disabled);
+control('backToNotify').click();control('prev').click();
+assert(!control('songStep').hidden&&picker.value.no==='83945');
+await submitVisit();await submitVisit();
+control('allOK').checked=true;control('allOK').onchange();await submitVisit();
+assert.equal(payload.channel,'email');assert(payload.autoDelivery&&payload.consent&&payload.permission.extra);
+assert.equal(payload.seat,'2학년 7반');assert.equal(payload.song.no,'83945');
+context.openRegistration();control('교직원').click();assert(control('seat').hidden);
+context.pushSelection=()=>null;context.openRegistration();control('기타').click();
+assert(!control('channels').hidden&&!control('contact').required&&control('seat').hidden);
+assert.equal(context.channel,'none');
+console.log('Verified progressive registration, required fields, back navigation and kiosk-only email.');
