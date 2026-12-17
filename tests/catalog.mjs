@@ -107,6 +107,7 @@ assert.equal(context.studentSeat(),'2학년 7반');
 await submitVisit();await submitVisit();assert(!control('songStep').hidden);
 picker.value={brand:'tj',no:'83945'};
 await submitVisit();assert(!control('notify').hidden&&control('channels').hidden);
+assert(control('privacy').hidden&&!control('privacy').textContent);
 assert.equal(context.channel,'email');assert(control('contact').required&&!control('contact').disabled);
 await submitVisit();assert(control('termsStep').hidden);
 control('contact').value='invalid';await submitVisit();assert(control('termsStep').hidden);
@@ -124,3 +125,48 @@ context.pushSelection=()=>null;context.openRegistration();control('기타').clic
 assert(!control('channels').hidden&&!control('contact').required&&control('seat').hidden);
 assert.equal(context.channel,'none');
 console.log('Verified progressive registration, required fields, back navigation and kiosk-only email.');
+
+// Exercise the actual keyboard handlers with a field, dialogue and key rows.
+{
+  const keyboardCode=html.split('<!-- assets/touch.js -->')[1].split('<script>')[1].split('</script>')[0];
+  function node(id){
+    return {
+      id,children:[],listeners:{},style:{},dataset:{},value:'',classList:{add(){},remove(){}},
+      addEventListener(type,fn){this.listeners[type]=fn},append(...items){this.children.push(...items)},
+      replaceChildren(){this.children=[]},getAttribute(){return null},removeAttribute(){this.inputMode=''},
+      setAttribute(){},before(){},blur(){},closest(){return null},
+      getBoundingClientRect:()=>({top:300,bottom:360,left:30,right:510}),
+      showModal(){this.open=true},close(){this.open=false;this.listeners.close()}
+    };
+  }
+  const field=node('name'),keyboard=node(),keyRows=node(),close=node();
+  let onModeChange,updates=0;
+  field.dispatchEvent=event=>{assert.equal(event.type,'input');updates++};
+  keyboard.querySelector=()=>close;
+  const mode={matches:false};
+  const env={
+    $:id=>({keyboard,keyRows})[id],txt(){},window:{addEventListener(){}},Event,
+    document:{createElement:node,querySelectorAll:()=>[field],addEventListener(){}},
+    MutationObserver:class{constructor(fn){onModeChange=fn}observe(){}},
+    matchMedia:()=>mode,fullElement:()=>null,immersive:false,innerWidth:540,innerHeight:960,
+    requestAnimationFrame:fn=>fn()
+  };
+  new Script(keyboardCode).runInNewContext(env);
+  const tap=()=>field.listeners.click({preventDefault(){}});
+  const press=key=>keyRows.children.flatMap(row=>row.children).find(btn=>btn.textContent===key).onclick();
+  tap();assert(!keyboard.open);
+  env.immersive=true;onModeChange();assert.equal(field.inputMode,'none');
+  tap();assert(keyboard.open);
+  for(const k of 'ㄷㅐㄹㅠㄴ')press(k);
+  assert.equal(field.value,'대륜');close.onclick();
+  assert(!keyboard.open);assert.equal(field.value,'대륜');assert.equal(updates,1);
+  tap();close.onclick();assert.equal(updates,1);
+  tap();press('ㄱ');press('ㅗ');press('입력 완료');
+  assert.equal(field.value,'대륜고');assert.equal(updates,2);
+  tap();press('1');keyboard.listeners.pointerdown({target:keyboard,clientX:0,clientY:0});
+  assert.equal(field.value,'대륜고1');assert.equal(updates,3);
+  env.immersive=false;onModeChange();assert.equal(field.inputMode,'');
+  tap();assert(!keyboard.open);
+  mode.matches=true;onModeChange();tap();assert(keyboard.open);
+  console.log('Verified fullscreen keyboard, Korean composition, closing and input events.');
+}

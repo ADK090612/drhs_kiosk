@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-g5WN6vJnbhyFSL4erDTZ3TeNWk9Jtz+lA3kNt2u4CQQ=' 'sha256-SkZTLHUFJxJBs5Hp8F8+s0bJ/46nb0/t0FDUanw/VzA=' 'sha256-bgTvi54w19VyaiAI1gNzNa3nE86N934EZmTXuZrJeyY=' 'sha256-VgH5E8bo0jD7LvK+bVRrR8YGUupSq4ZNGC8uaMm6uW4=' 'sha256-aKiX1y0glIL0Yn3sM38s+xRXuOcMRaAzQO02GJUK8I4=' 'sha256-1ZmaKmDinN0RCMXoM0nrO4JoobQLTkhR+EAdycSXrG4=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-ydi6CYoJ511Kav4ogpyFgdrZtrXQ8zPmL1bQzvvlRvU=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-g5WN6vJnbhyFSL4erDTZ3TeNWk9Jtz+lA3kNt2u4CQQ=' 'sha256-SkZTLHUFJxJBs5Hp8F8+s0bJ/46nb0/t0FDUanw/VzA=' 'sha256-rCLNIiGqIwwm7MR9UkJlsLk4UW9fzRhRjbbyXmpdfX8=' 'sha256-VgH5E8bo0jD7LvK+bVRrR8YGUupSq4ZNGC8uaMm6uW4=' 'sha256-aKiX1y0glIL0Yn3sM38s+xRXuOcMRaAzQO02GJUK8I4=' 'sha256-1ZmaKmDinN0RCMXoM0nrO4JoobQLTkhR+EAdycSXrG4=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-Pq34O0UzmeaOesUIWVkOBKsj3WaUGF44/qEqaD9mUPM=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 대기 접수</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -1184,6 +1184,9 @@ html.immersive {--head:0px}
  #keyboard #keyRows{gap:4px}
 }
 
+#noticeForm .field textarea{padding-right:54px}
+.field textarea.typing{outline:3px solid var(--blue);outline-offset:2px}
+
 </style>
 
 <style>
@@ -1528,7 +1531,7 @@ html.immersive {--head:0px}
    <div id="delivery" hidden>
     <div class="contactHead"><label for="contact" id="contactLabel">연락처</label><button type="button" class="policyLink" data-policy id="contactPolicy">약관 보기</button></div>
     <input id="contact" autocapitalize="none" maxlength="160" autocomplete="off" spellcheck="false">
-    <p class="note" id="privacy"></p>
+    <p class="note" id="privacy" hidden></p>
    </div>
    <p class="note" id="boardModeLabel">순번 안내 화면 표시</p>
    <div class="choices" id="boardMode" role="group" aria-labelledby="boardModeLabel">
@@ -2449,9 +2452,12 @@ const kioskTicketMail=()=>typeof pushSelection!=='function'&&!staffEntry();
 function contactInfo(){
   txt('contactDecline',kioskTicketMail()?'이메일 이용에 동의하지 않으면 키오스크에서 입장권을 받을 수 없습니다. 이메일 없이 신청하려면 ‘QR로 신청’을 이용하세요.':'동의를 거부할 수 있습니다. ‘입력 안 함’을 선택해도 대기 신청과 QR 입장이 가능합니다.');
   const sms=channel==='sms',auto=state.channels.includes(channel);
-  txt('privacy',kioskTicketMail()&&!auto?'메일 발송이 중지되었습니다. 첫 화면에서 QR로 신청해 주세요.':auto?(sms?'SOLAPI로 순번 안내 문자를 보냅니다.':kioskTicketMail()?'Gmail로 입장권과 안내 메일을 보냅니다.':'Gmail로 순번·입장 안내를 보냅니다.'):'운영자가 순번 안내에만 사용합니다.');
+  const unavailable=kioskTicketMail()&&!auto;
+  $('privacy').hidden=!unavailable;
+  txt('privacy',unavailable?'이메일 발송이 중지되었습니다. QR로 신청해 주세요.':'');
   txt('contactTermsTitle',(sms?'휴대폰 번호':'이메일 주소')+' 수집·이용 약관');
-  txt('contactPurpose','ADK는 '+(sms?'휴대폰 번호를':'이메일 주소를')+' 순번·입장 안내와 신청 관련 연락에 사용합니다. '+$('privacy').textContent);
+  const delivery=auto?(sms?'문자는 SOLAPI를 통해 발송합니다.':'이메일은 Gmail을 통해 발송합니다.'):'';
+  txt('contactPurpose','ADK는 '+(sms?'휴대폰 번호를':'이메일 주소를')+(kioskTicketMail()?' QR 입장권 발송,':'')+' 순번·입장 안내 및 신청 관련 연락에 사용합니다. '+delivery);
 }
 function syncChannels(){
   const sms=Array.from($('channels').children).find(b=>b.dataset.channel==='sms');
@@ -3037,7 +3043,7 @@ const schoolPicker=(()=>{
     flush();return prefix;
   }
   const dlg=$('keyboard');
-  let field,keys,mode,shift,original,committed;
+  let field,keys,mode,shift,original;
   const layout={
     한글:['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'],
     영어:['qwertyuiop','asdfghjkl','zxcvbnm'],
@@ -3052,12 +3058,13 @@ const schoolPicker=(()=>{
   function finish(commit){
     if(!field)return;
     const el=field;
-    if(commit){committed=true;el.value=compose(keys)}
-    else el.value=original;
+    el.value=commit?compose(keys):original;
+    const changed=el.value!==original;
     el.classList.remove('typing');
     field=null;keys=[];original='';
     dlg.close();
-    if(commit)el.dispatchEvent(new Event('input',{bubbles:true}));
+    txt('keyLabel','화면 키보드');
+    if(changed)el.dispatchEvent(new Event('input',{bubbles:true}));
   }
   function press(k){
     if(k==='입력 완료'){
@@ -3134,34 +3141,55 @@ const schoolPicker=(()=>{
   dlg.addEventListener('pointerdown',event=>{
     if(event.target!==dlg)return;
     const r=dlg.getBoundingClientRect();
-    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)finish(false);
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)finish(true);
   });
   function open(el){
-    if(el.disabled||el.readOnly)return;
-    field=el;original=field.value;committed=false;keys=[...original];shift=false;
+    if(dlg.open||el.disabled||el.readOnly)return;
+    field=el;original=field.value;keys=[...original];shift=false;
     field.classList.add('typing');
     field.blur();
-    mode=el.type==='tel'||el.inputMode==='numeric'||el.type==='number'?'숫자':['name','group','booth','greeting','songQuery','schoolQuery','editName','editSeat','editGroup'].includes(el.id)?'한글':'영어';
+    mode=el.type==='tel'||inputs.get(el)==='numeric'||el.type==='number'?'숫자':['name','group','booth','greeting','songQuery','schoolQuery','editName','editSeat','editGroup','noticeMessage'].includes(el.id)?'한글':'영어';
     txt('keyLabel',el.id==='group'?$('groupLabel').textContent:el.id==='contact'?$('contactLabel').textContent:el.id==='name'?'이름':el.closest('label')?.innerText.split('\n')[0]||el.placeholder||'화면 키보드');
     draw();dlg.showModal();update();place();dlg.scrollTop=0;
     requestAnimationFrame(place);
   }
-  for(const input of document.querySelectorAll('dialog input:not([type=checkbox]):not([type=file])')){
+  const fullscreenMode=matchMedia('(display-mode: fullscreen)');
+  const defaultKeyboard=()=>immersive||!!fullElement()||fullscreenMode.matches;
+  const inputs=new Map();
+  function syncInputModes(){
+    // Keep the system keyboard off while the kiosk supplies its own.
+    const custom=defaultKeyboard();
+    for(const [input,mode] of inputs){
+      if(custom)input.inputMode='none';
+      else if(mode===null)input.removeAttribute('inputmode');
+      else input.inputMode=mode;
+    }
+  }
+  for(const input of document.querySelectorAll('dialog input:not([type=checkbox]):not([type=file]),dialog textarea')){
+    inputs.set(input,input.getAttribute('inputmode'));
     const box=document.createElement('div');box.className='field';
     const btn=document.createElement('button');btn.type='button';btn.className='keyOpen';
     btn.setAttribute('aria-label','화면 키보드 열기');btn.innerHTML='<svg><use href="#keys"/></svg>';
     input.before(box);box.append(input,btn);
     btn.onclick=ev=>{ev.preventDefault();open(input)};
     input.addEventListener('pointerdown',ev=>{
+      if(defaultKeyboard()){ev.preventDefault();return}
       if(ev.pointerType==='touch'&&/Windows/.test(navigator.userAgent)){ev.preventDefault();open(input)}
     });
+    input.addEventListener('click',ev=>{
+      if(defaultKeyboard()){ev.preventDefault();open(input)}
+    });
   }
-  dlg.querySelector('[data-close]').onclick=()=>finish(false);
+  new MutationObserver(syncInputModes).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,syncInputModes);
+  fullscreenMode.addEventListener?.('change',syncInputModes);
+  syncInputModes();
+  dlg.querySelector('[data-close]').onclick=()=>finish(true);
   dlg.addEventListener('cancel',e=>{e.preventDefault();finish(false)});
   dlg.addEventListener('close',()=>{
     if(dlg.open||!field)return;
     field.classList.remove('typing');
-    if(!committed&&field.closest('dialog')?.open)field.value=original;
+    if(field.closest('dialog')?.open)field.value=original;
     keys=[];field=null;original='';txt('keyLabel','화면 키보드');
   });
   dlg.addEventListener('keydown',e=>{
