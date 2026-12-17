@@ -30,3 +30,32 @@ for(const id of ['applyByQR','applyHere','entryQR','staffAdd','adminScan','revie
 assert(!html.includes('QR 이미지 선택')&&!html.includes('현재 호출 번호'));
 assert(!html.includes('id="saveQR"')&&!html.includes('type="file"'));
 assert(html.includes('staff-join')&&html.includes('2026-12-17'));
+
+// Exercise the real QR view against a deterministic clock. No backend requests.
+const methods=html.split('<!-- assets/method.js -->')[1].split('<script>')[1].split('</script>')[0];
+let now=0,timeout,due,opened=false;
+const elements=new Map();
+function $(id){
+  if(!elements.has(id))elements.set(id,{
+    id,open:false,showModal(){this.open=true},close(){this.open=false;this.events.close?.()},
+    events:{},addEventListener(name,fn){this.events[name]=fn},focus(){}
+  });
+  return elements.get(id);
+}
+new Script(methods).runInNewContext({
+  $,Date:{now:()=>now},window:{addEventListener(){}},document:{addEventListener(){}},
+  setTimeout(fn,delay){timeout=fn;due=now+delay},clearTimeout(){timeout=null},
+  state:{open:true},online:true,lastTouch:0,txt(){},openRegistration(){opened=true}
+});
+$('start').onclick();
+now=5000;$('applyByQR').onclick();
+assert($('method').open&&!$('phoneCode').hidden);
+assert.equal(due,65000);
+now=64000;$('method').events.pointerdown();
+assert.equal(due,124000);
+now=123999;timeout();assert($('method').open);
+now=124000;timeout();assert(!$('method').open&&$('phoneCode').hidden);
+$('start').onclick();$('applyHere').onclick();
+assert(opened&&!$('method').open&&!timeout);
+assert(ids.includes('lockStation')&&html.includes('[data-device=admin] #manage #lock'));
+console.log('Verified QR inactivity reset, method navigation and admin lock controls.');

@@ -665,6 +665,9 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
  #board .bar{padding-inline:8px}
 }
 
+[data-device=admin] #manage #lock,html:not([data-device=admin]) #lockStation{display:none}
+#lockStation{margin:0 0 18px;background:var(--blue-tint);color:var(--blue)}
+
 </style>
 
 <style>
@@ -1386,6 +1389,7 @@ html.immersive {--head:0px}
   </div>
  </section>
  <section id="setup" hidden>
+  <button type="button" class="wide" id="lockStation" data-close>관리자 화면 잠금</button>
   <form id="preferences">
    <label for="machineButton">반주기 선택</label><select id="machine"><option value="tj">TJ미디어</option><option value="ky">금영</option></select>
    <p class="note">저장 후 새 신청자는 선택한 장비의 곡을 검색합니다. 이미 접수된 신청곡은 그대로 유지됩니다.</p>
