@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-BzAiji2A3GpEc7vAV2W/d5/tx8s6R3Yoaup0VGn13f4=' 'sha256-VMZ9UwPXeG3KZ01X6rJv0hBhhnkMYxx6ocARSrR7LZo=' 'sha256-XxaTXBSti8UcXyLu57EYqqm0/+4E06rpQu7IzqgvU+k=' 'sha256-MB+F/lWpYjY3NgQqydhsWahVfsRZRWqKVZiF9FdElsQ=' 'sha256-8GtIYTdRoIiCUgDu/Z9ZR+iYqsctioaJQMezROTgzrM=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-oCnH28Ium5EvyJLCjK2TuI5TaPVHdfFL/mjRpvRMYYQ=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-qo6GpGziyc3zQd0nh9uWGUyUr8iop0H9sLjbv9gbb3o=' 'sha256-NZnKJmWyWl4YQB9uNSXrYVnMSdbBBMAjwSOND6Iq/no=' 'sha256-WFAUoqy7K5zdIWjBJmqFx4wEQgdDT1ms227p+epkCw0=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-uZyYFLeha0yd0zMtHwaWZC2Jvmt1wMuGjFvnyPCm8dE=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-comSoYGLmbdHDHFOlEWQmsUwkPCbNR9Cn6T91WDOZJ8=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 대기 접수</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -670,6 +670,294 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
 
 </style>
 
+<style>
+/* assets/enroll.css */
+/* The kiosk journey fills the available viewport. Only long content panes scroll. */
+#enroll,#enroll:has(#identity:not([hidden])),#songPicker{
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;overflow:hidden;border-radius:0;box-shadow:none;
+  --inset:clamp(20px,5vw,108px);--type:clamp(1.1rem,2.25vmin,1.65rem);
+  --control:clamp(58px,7.5vmin,92px);--pad:clamp(16px,2.3dvh,38px)
+}
+#enroll::backdrop,#songPicker::backdrop {background:var(--paper);backdrop-filter:none}
+#enroll[open],#songPicker[open]{animation:none}
+#visit,#enroll #issued,#identity .fields,#notify {display:flex;flex-direction:column;min-height:0;height:100%}
+#visit .flowHead {padding:max(12px,env(safe-area-inset-top)) var(--inset) 12px;height:clamp(74px,10vmin,122px);flex:none;border-bottom:1px solid var(--thin);position:relative}
+.flowHead .brand b {font-size:clamp(1.15rem,2.7vmin,2.15rem)}
+.flowHead:after {content:'';position:absolute;bottom:-1px;left:0;height:4px;width:50%;background:#307afa;transition:width .25s}
+#visit:has(#identity[hidden]) .flowHead:after {width:100%}
+#visit .step {font-size:clamp(1rem,2.1vmin,1.5rem);margin-right:1.5vw}
+#enroll .flowHead .square,#songPicker .square {width:clamp(48px,6.3vmin,74px);height:clamp(48px,6.3vmin,74px)}
+.flowHead .square svg,#songPicker .square svg {width:54%;height:54%}
+#enroll #identity {flex:1;min-height:0;gap:0;grid-template-columns:35% minmax(0,1fr);align-items:stretch}
+#identity aside {border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:var(--inset);background:linear-gradient(145deg,var(--blue-tint),var(--surface))}
+#identity aside h3 {margin:0;font-size:clamp(1.625rem,2.3vw,2.6rem)}
+#identity #guide {display:grid;grid-template-columns:100%;gap:clamp(24px,5svh,78px)}
+#identity #guide li {flex-direction:row;align-items:start}
+#identity #guide i {display:grid;background:var(--paper)}
+#identity #guide b {font-size:clamp(1.125rem,1.45vw,1.7rem)}
+#identity #guide p {display:block;font-size:clamp(1rem,1.12vw,1.35rem)}
+#identity .fields,#notify {overflow:hidden}
+#notify {width:min(100%,1280px);margin-inline:auto;flex:1}
+#enroll .formBody,#enroll .receiptBody {
+  flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:var(--pad) var(--inset);display:flex;flex-direction:column;
+}
+#enroll .formBody>*,#enroll .receiptBody>*{flex:none}
+#enroll .formBody:before,#enroll .formBody:after,#enroll .receiptBody:after,#enroll .receiptBody:before {content:'';flex:1 0 0}
+#enroll h2,#songPicker h2 {font-size:clamp(1.875rem,4.45vmin,3.6rem);font-weight:745;line-height:1.23;margin:0}
+#enroll .choices{margin:clamp(20px,3vmin,40px) 0 var(--pad)}
+#enroll #roles {padding:0;gap:clamp(10px,1.65vw,28px);background:none}
+#enroll #roles button,#enroll #channels button {font-size:var(--type);min-height:var(--control)}
+#enroll #roles button {background:var(--sheet);box-shadow:inset 0 0 0 1px var(--thin);min-height:clamp(76px,11.5vmin,155px);border-radius:clamp(16px,2vmin,26px);gap:.6em}
+#enroll #roles button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #488aff;background:var(--blue-tint);color:var(--blue)}
+#enroll #roles svg {display:block;width:1.48em;height:1.48em;stroke-width:1.65}
+#enroll #pickSong,#enroll .songLabel,#extraInfo summary,#enroll label {font-size:var(--type)}
+#enroll .songLabel {margin:0 0 4px}
+#enroll .songRow {margin-top:8px}
+#enroll #pickSong {padding-inline:1em;min-height:calc(var(--control)*1.18)}
+#enroll #pickSong svg {width:1.4em;height:1.4em}
+#extraInfo {margin:var(--pad) 0 0;padding:var(--pad) 0}
+#enroll label {margin-top:clamp(14px,1.9dvh,30px)}
+#enroll small {font-size:.79em;margin-left:.25em}
+#enroll input:not([type=checkbox]),#enroll select,#songQuery {height:var(--control);font-size:var(--type);padding-left:.9em}
+#enroll .keyOpen,#songPicker .keyOpen {width:var(--control)}
+#enroll .keyOpen svg,#songPicker .keyOpen svg {width:46%;height:46%}
+#enroll .field input,#songPicker .field input {padding-right:var(--control)}
+#enroll .note,#enroll .check,#issued #shareHint,#issued #receipt,#songStatus {font-size:clamp(1rem,1.95vmin,1.35rem);margin:var(--pad) 0 0}
+#enroll .flowBottom {flex:none;width:100%;margin:0;padding:var(--pad) var(--inset) max(var(--pad),env(safe-area-inset-bottom));background:var(--paper);z-index:1}
+#enroll .flowBottom button {margin:0;height:clamp(66px,9.4vmin,118px);font-size:clamp(1.35rem,2.95vmin,2.2rem);border-radius:clamp(18px,2.3vmin,28px)}
+#enroll .flowBottom .primary {background:linear-gradient(115deg,#287cff,#175ce0);color:white}
+#enroll #review {margin-top:clamp(22px,4.4dvh,64px);background:var(--blue-tint);padding:1.2em 1.35em;font-size:var(--type);border-radius:24px}
+#review>div {display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:2.6em}
+#review>div+div {margin-top:.65em}
+#review span {flex:none;color:var(--text)}
+#review b {text-align:right}
+#review #confirmSong {padding:0;margin:0;border-radius:0}
+#enroll #channelNote {font-size:var(--type)}
+#enroll .check {margin-bottom:.7em}
+#enroll #issued {width:min(100%,1250px);margin:auto}
+#issued .pass {gap:clamp(20px,5vw,100px);padding:2vmin;margin-top:3dvh;background:var(--blue-tint)}
+#issued .pass img {width:min(48%,40dvh,490px)}
+#issued #myNumber {font-size:clamp(4rem,13vmin,11rem);font-weight:745;color:var(--blue)}
+#issued #mailResult,#issued .pass p {font-size:var(--type)}
+#issued .shareActions>* {font-size:var(--type);min-height:var(--control)}
+#songPicker[open]{display:flex;flex-direction:column;padding:max(var(--pad),env(safe-area-inset-top)) var(--inset) max(15px,env(safe-area-inset-bottom))}
+#songPicker>.bar,#songPicker>.field,#songPicker>#moreSongs {flex:none}
+#songPicker>.field {margin:var(--pad) 0 0}
+#songPicker #songResults {max-height:none;min-height:0;flex:1;overflow:auto}
+#songPicker #songResults button {font-size:var(--type);gap:1.4em;min-height:calc(var(--control)*1.2)}
+#songPicker #songResults small {font-size:.87em}
+#songPicker #songStatus {margin:10px 0}
+#enroll #toast,#songPicker #toast {bottom:max(18px,env(safe-area-inset-bottom))}
+@media (orientation:portrait),(max-width:1000px) {
+  #enroll #identity {display:block;overflow:hidden}
+  #identity aside {display:none}
+  #enroll #roles button {flex-direction:column;gap:.48em;min-height:clamp(92px,12dvh,168px)}
+  #enroll #roles svg {width:1.8em;height:1.8em}
+}
+@media (min-height:1100px) and (orientation:portrait){
+  #enroll,#songPicker {--type:clamp(1.5rem,2.75vw,2.05rem);--control:clamp(78px,6.4dvh,112px);--pad:2.25dvh}
+  #enroll h2,#songPicker h2 {font-size:clamp(2.7rem,5.05vw,4.2rem)}
+  #enroll .flowHead {height:8.5dvh}
+  #enroll .step {font-size:1.55rem}
+  #enroll .flowBottom button {height:8.3dvh;font-size:clamp(1.8rem,3.2vw,2.85rem)}
+  #issued .pass {flex-direction:column;gap:2dvh;padding-block:3dvh}
+  #issued .pass img {width:min(57vw,37dvh)}
+  #issued .pass>div {display:flex;gap:1em;align-items:center}
+  #issued #myNumber {font-size:8dvh}
+  #enroll #notify:not(:has(#delivery:not([hidden]))) .formBody {padding-top:7dvh}
+  #enroll #review {padding-block:2em}
+}
+@media (max-width:570px) {
+  #enroll,#songPicker {--inset:5vw;--control:54px;--type:1.0625rem;--pad:16px}
+  #visit .flowHead {height:70px}
+  #visit .brand b {font-size:1rem}
+  #visit .step {font-size:.9rem;margin-right:0}
+  #enroll h2,#songPicker h2 {font-size:clamp(1.5rem,6.45vw,1.9rem)}
+  #enroll .note,#enroll .check,#issued #shareHint,#issued #receipt,#songStatus {font-size:.9375rem}
+  #enroll .flowBottom button {height:60px;font-size:1.2rem}
+  #enroll #roles button {min-height:90px}
+  #songPicker #songResults button {gap:.68em}
+  #issued .pass {flex-direction:column;gap:6px;padding:14px 8px}
+  #issued .pass>div {display:flex;align-items:center;gap:12px}
+  #issued #myNumber {font-size:2.75rem}
+  #issued .pass img {width:min(62vw,33dvh)}
+  #issued .shareActions>* {font-size:.94rem}
+}
+@media (max-height:800px) {
+  #enroll,#songPicker {--pad:14px;--control:52px}
+  #enroll .formBody h2 {font-size:clamp(1.5rem,4.35vmin,2.4rem)}
+  #enroll #roles button{min-height:70px}
+  #enroll #roles svg{width:1.38em;height:1.38em}
+  #enroll .flowBottom button{height:59px}
+  #enroll .choices {margin-block:16px}
+  #enroll .note {margin:12px 0 0}
+  #issued .pass {margin-top:12px}
+}
+@media (max-width:370px) {#visit .brand i,#visit .brand b{display:none}}
+@media (max-height:550px) {
+ #songPicker[open]{--pad:6px;padding-top:5px}
+ #songPicker #songStatus{margin:0;padding-block:3px}
+ #songPicker .bar h2 {font-size:1.22rem}
+ #songPicker .field input{height:42px}
+ #songPicker #moreSongs{min-height:40px;height:40px}
+}
+
+</style>
+
+<style>
+/* assets/pickers.css */
+/* In-page selectors and school search */
+#enroll #extraInfo {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:16px;margin:0;padding:0}
+#extraInfo>*,#groupRow .field,#seat>div {min-width:0}
+#enroll #extraInfo label {margin-top:0}
+#enroll #seat {gap:16px}
+#identity .songLabel {margin-top:var(--pad)}
+#groupRow,#schoolForm {display:flex;align-items:stretch;gap:10px;margin-top:6px}
+#groupRow .field,#schoolForm .field {flex:1;min-width:0}
+#groupRow input,#schoolForm input{margin:0}
+#groupRow #schoolOpen,#schoolForm .primary {border-radius:15px;min-height:var(--control);font-size:var(--type);padding-inline:1em}
+#schoolOpen {color:var(--blue);background:var(--blue-tint)}
+#schoolOpen svg {width:1.1em;height:1.1em}
+#enroll .choose,#manage .choose,#editDialog .choose {
+ display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:6px;
+ font-weight:500;min-height:var(--control,54px);font-size:var(--type,1.0625rem);border-radius:14px;padding:0 .94em;
+ background:var(--sheet);color:var(--ink);text-align:left;gap:6px
+}
+#enroll .choose.empty {color:var(--muted)}
+.choose svg {width:1.2em;height:1.2em;color:var(--muted)}
+#manage .deviceBar .choose {margin:0;flex:1;min-height:50px;background:var(--paper)}
+#choiceDialog {width:min(94%,780px);padding:clamp(18px,3.6vmin,46px)}
+#choiceDialog .bar {margin-bottom:clamp(12px,2.5vmin,30px)}
+#choiceGrid {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,1.2vmin,16px)}
+#choiceDialog[data-picker=classNo] #choiceGrid {grid-template-columns:repeat(5,1fr)}
+#choiceDialog[data-picker=machine] #choiceGrid{grid-template-columns:repeat(2,1fr)}
+#choiceDialog[data-picker=device] #choiceGrid{grid-template-columns:1fr}
+#choiceDialog[data-picker=classNo] {width:min(95%,960px)}
+#choiceGrid button {
+  padding:6px;min-height:clamp(52px,8.3dvh,116px);border-radius:clamp(12px,2vmin,24px);font-size:clamp(1.125rem,3vmin,2rem);
+  font-weight:650;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--thin)
+}
+#choiceGrid button[aria-pressed=true]{color:var(--blue);background:var(--blue-tint);box-shadow:inset 0 0 0 2px var(--blue)}
+#unsetChoice {border-radius:16px;height:clamp(52px,7dvh,90px);font-size:clamp(1rem,2.45vmin,1.6rem)}
+#schoolDialog {--control:clamp(56px,7.5vmin,88px);--type:clamp(1.1rem,2.25vmin,1.65rem);width:min(95%,960px)}
+#schoolDialog[open]{display:flex;flex-direction:column;gap:16px;overflow:hidden}
+#schoolForm input {height:var(--control);font-size:var(--type)}
+#schoolHint {font-size:clamp(1rem,1.86vmin,1.38rem)}
+#schoolRows {overflow:auto;overscroll-behavior:contain;max-height:57dvh}
+#schoolRows button {width:100%;display:flex;justify-content:space-between;padding:16px 10px;min-height:var(--control);border-radius:0;background:none;text-align:left;border-top:1px solid var(--thin);white-space:normal;font-size:var(--type)}
+#schoolRows span {font-size:.85em;font-weight:500;color:var(--muted)}
+#schoolRows button:focus-visible{background:var(--blue-tint);outline-offset:-3px}
+@media(max-width:1150px),(orientation:portrait) {
+ #enroll #extraInfo {grid-template-columns:1fr;gap:var(--pad)}
+ #enroll #groupRow .field input {font-size:clamp(1rem,2.1vmin,1.5rem)}
+}
+@media(max-height:910px) and (orientation:landscape) and (min-width:1001px) {
+ #enroll #extraInfo{grid-template-columns:.85fr 1.4fr}
+ #enroll #groupRow .field input{font-size:1rem}
+ #enroll #groupRow #schoolOpen{padding-inline:15px}
+ #enroll #groupRow #schoolOpen svg {display:none}
+ #enroll .formBody{padding-block:8px}
+ #enroll .formBody label{margin-top:10px}
+ #enroll .formBody .songLabel{margin-top:12px}
+ #enroll #identityNote{margin-top:12px;line-height:1.4}
+ #enroll #pickSong{min-height:var(--control);padding-block:9px}
+ #enroll #roles{margin:16px 0}
+}
+@media(max-width:620px) {
+ #schoolDialog {padding:16px}
+ #choiceGrid button {font-size:1.03rem}
+ #schoolOpen svg {display:none}
+ #enroll #groupRow .field input {padding-right:12px}
+ #groupRow .keyOpen {display:none}
+ #schoolRows button {align-items:start;flex-direction:column;gap:5px}
+ #manage .deviceBar .choose {font-size:.92rem;padding:0 9px;background:var(--sheet)}
+ #enroll #extraInfo {gap:12px}
+ #enroll .choose {padding-inline:12px}
+ #enroll #identityNote {line-height:1.45}
+}
+@media(max-width:570px) and (max-height:755px) {
+ #enroll {--pad:9px;--control:47px}
+ #visit .flowHead {height:58px}
+ #enroll #roles {margin-block:10px}
+ #enroll #roles button {min-height:52px;flex-direction:row;font-size:1rem}
+ #enroll #roles button svg {display:none}
+ #enroll .formBody {padding-block:6px}
+ #enroll .formBody label {margin-top:9px}
+ #enroll #extraInfo {gap:9px}
+ #enroll #pickSong {min-height:48px;padding-block:9px}
+ #enroll #identityNote {font-size:.875rem}
+}
+@media(max-width:570px) and (min-height:756px) {
+ #enroll #roles button {min-height:72px}
+ #enroll #roles {margin:16px 0}
+}
+@media(min-height:1100px) and (orientation:portrait){
+ #enroll #extraInfo {gap:2dvh}
+ #enroll #identityNote {margin-top:2.4dvh}
+ #enroll .songLabel {margin-top:2.1dvh}
+}
+#heading {margin-top:0}
+@media(max-width:760px),(orientation:portrait) {
+ #home .hero{padding-top:clamp(54px,6.6dvh,84px)}
+ #home #listen {top:10px;right:14px}
+}
+@media(max-width:570px) {
+ #home .hero{padding-top:24px}
+ #home #heading {font-size:clamp(1.83rem,8vw,2.45rem)}
+ #home #heading.long {padding-inline:40px;font-size:1.56rem}
+ #home #listen {top:12px;right:10px}
+ #home #welcome {max-width:19em}
+}
+@media(max-width:360px) {#home .hero{padding-top:48px}}
+/* In immersive mode the browser owns its system-level exit gestures. */
+html.immersive,html.immersive body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+html.immersive {--head:0px}
+.immersive header,.immersive .mast {display:contents}
+.immersive .mast>*:not(#helpOpen),.immersive #home #listen {display:none!important}
+.immersive .mast #helpOpen {display:flex;position:fixed;top:max(12px,env(safe-area-inset-top));right:var(--gutter);z-index:5;min-width:48px;min-height:48px;gap:8px;padding-inline:10px;background:var(--paper);box-shadow:0 2px 10px #17295014}
+.immersive #heading,.immersive #station h2 {-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
+.immersive #home {min-height:100dvh;padding-top:max(48px,5dvh);padding-bottom:max(16px,env(safe-area-inset-bottom));gap:clamp(12px,2.4dvh,36px)}
+.immersive #home .hero {max-height:none}
+.immersive .stack {transform:translate(-4%,-1%) perspective(140cqw) rotateX(10deg) rotateY(-11deg) rotateZ(-9deg)}
+.immersive .entryActions {flex:none}
+.immersive .mode span {display:none}
+.immersive .mast #helpOpen {width:52px;right:calc(var(--gutter) + 12px);top:max(12px,env(safe-area-inset-top))}
+@media(orientation:portrait),(max-width:760px){
+ .immersive #home .hero {padding-top:clamp(30px,4dvh,75px)}
+ .immersive #home .stack {transform:translate(-1%,-3%) perspective(140cqw) rotateX(9deg) rotateY(-11deg) rotateZ(-8deg)}
+}
+@media(max-width:570px){
+ .immersive .mast #helpOpen {width:46px;right:calc(var(--gutter) + 8px);top:9px}
+ .immersive #home {padding-top:32px;gap:10px}
+}
+
+#enroll #identity {display:block;overflow:hidden}
+#enroll #identity aside {display:none}
+#enroll .fields {width:min(100%,1450px);margin-inline:auto}
+#issued p:empty,.shareActions:has(button[hidden]){display:none}
+#issued #ticketImage {-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
+#enroll #roles button {font-weight:640}
+#home .hero:has(#welcome[hidden]) dl {margin-top:clamp(28px,5.8svh,88px)}
+@media (orientation:portrait),(max-width:760px){
+ #home .hero:has(#welcome[hidden]) dl {margin-top:0}
+}
+@media (min-width:1001px) and (orientation:landscape){
+ #enroll .fields .formBody,#enroll .fields .flowBottom{padding-inline:clamp(36px,4.9vw,93px)}
+ #enroll .fields #roles button{min-height:clamp(66px,10svh,140px)}
+ #enroll #extraInfo{grid-template-columns:1fr 1.34fr}
+ #enroll #seat {grid-template-columns:1fr 1.34fr}
+}
+@media (max-height:720px) and (orientation:landscape){
+ #enroll #roles {margin-block:10px}
+ #enroll .formBody h2{font-size:1.75rem}
+ #enroll #identityNote {margin-top:8px}
+ #enroll .flowBottom {padding-block:9px}
+}
+
+</style>
+
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -695,6 +983,8 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
 <symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12"/><path d="M3 5h.1M3 12h.1M3 19h.1" stroke-width="3.2"/></symbol>
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.3C9.2 5.5 15.5 5.6 15.2 9.5 15 12 12 11.8 12 14.1M12 17h.01"/></symbol>
 <symbol id="scan" viewBox="0 0 32 32"><path d="M2 9V5a3 3 0 0 1 3-3h4m14 0h4a3 3 0 0 1 3 3v4M2 23v4a3 3 0 0 0 3 3h4m14 0h4a3 3 0 0 0 3-3v-4"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M7 7h8v8H7zm2.5 2.5v3h3v-3zM17 7h8v8h-8zm2.5 2.5v3h3v-3zM7 17h8v8H7zm2.5 2.5v3h3v-3zM17 17h5v5h-5zm5 5h3v3h-3zm-5 1h3v2h-3zm6-6h2v3h-2z"/></symbol>
+<symbol id="student" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol>
+<symbol id="staff" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M9 4V2h6v5H9V4Zm5 8h4m-4 4h3M6 17a3 3 0 0 1 6 0"/><circle cx="9" cy="11.5" r="1.65"/></symbol>
 <symbol id="music" viewBox="0 0 24 24"><path d="M8 17V5l13-3v13M8 9l13-3"/><ellipse cx="5" cy="18.5" rx="3.2" ry="2.6"/><ellipse cx="18" cy="15.5" rx="3.2" ry="2.6"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
 <symbol id="share" viewBox="0 0 24 24"><path d="M8 9H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-3M12 15V2M7 7l5-5 5 5"/></symbol>
@@ -716,9 +1006,6 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
 <main class="wrap" id="home">
  <section class="hero" aria-labelledby="heading">
   <div class="intro">
-   <div class="status">
-    <div class="live" id="live" role="status">연결 중</div>
-   </div>
    <h1 id="heading">부스 대기 접수</h1>
    <p id="welcome">방문을 환영합니다. 접수 순서대로 안내해 드릴게요.</p>
    <dl>
@@ -754,7 +1041,7 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
  </section>
  <section class="bottom" aria-labelledby="lineTitle">
   <h2 id="lineTitle"><svg><use href="#list"/></svg>대기 순서</h2>
-  <p id="empty">대기 정보를 확인하고 있습니다.</p>
+  <p id="empty">—</p>
   <ol id="line" hidden></ol>
  </section>
  <div class="entryActions">
@@ -769,34 +1056,49 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
 </dialog>
 <dialog id="enroll" aria-labelledby="regTitle">
  <form id="visit" autocomplete="off">
-  <div class="bar"><span class="step" id="step">01 / 02</span><button class="square" type="button" data-close aria-label="접수 취소"><svg><use href="#x"/></svg></button></div>
+  <div class="bar flowHead">
+   <div class="brand"><img class="day" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjgiIGhlaWdodD0iMjI2IiB2aWV3Qm94PSIzLjUgMTMgNTY4IDIyNiI+PHRpdGxlPkFESzwvdGl0bGU+PGRlZnM+PGZpbHRlciBpZD0iaW52ZXJ0IiB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPjxmZUNvbG9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSItMSAwIDAgMCAxIDAgLTEgMCAwIDEgMCAwIC0xIDAgMSAwIDAgMCAxIDAiLz48L2ZpbHRlcj48L2RlZnM+PGltYWdlIHdpZHRoPSI1NjgiIGhlaWdodD0iMjI2IiBocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWpnQUFBRGlDQU1BQUFCMGtVMmtBQUFBQVhOU1IwSUFyczRjNlFBQUFBUm5RVTFCQUFDeGp3djhZUVVBQUFNQVVFeFVSUUFBQVAvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vL3djOUN3Z0FBQUVBZEZKT1V3QU9JemxPVVZSWFdsNWhaR2RxYlhGMFpWWkhPQ2daQ2dRclFWQjdnWGRpV0UwcUJ6V0xxTFhEeXVEMi8vbnEyOHk5cFlSaklDMThURHhBWEdDQVJDd1lKYkxaNGI2Ymg4NzcycmlYZFRNUjhhRVFuNy9YNzkvSHEyd2gzZWV0Y3lJd3I5ZzlDYzFwRkpQUGp3Z2JjTVVNMEp3QjQrdGZIRUtOL2UwU0FyYVNON1Q4eUpSUHBLQXV4aFp2ODdrdnZER1dwdjRuN3R3TEpJT0N1c0UrZmViZVhVYlZ1Mzg2MDZtS2VBUEFFNHpva0I4UFcvSUZNb1ZJOWNLZHNOUXBvNUVWMFd2NkdtYXNWWG0zaVZrWE5QZ2RSVGFZOEQ4TlNkYWVqckhMTytWTHlZWWVzMzZWQm1oSzVGSnlwNnIwaVBlWnhIcnBVMjZ1ZGlhaTB1SkRtdXpKZTZWSkFBQUFDWEJJV1hNQUFETEFBQUF5d0FFb1pGcmJBQUFoQmtsRVFWUjRYdTNkZTV3WDAvOEg4SFdwZEtHaXN1bUNkTzlERjYzNmJydGRpU2lxM1MzZEZVa1hLYnJJTFplRTJrcEpLcEtLSWxGQ2lwS3VTQlI5YzgzWEYxRVI0a3Q4OGZYOVBmYXpsNWw1elp6WG5KazVjMlovMzhjOC83VHZjK1pvUHp1Zm1YUGU1MzFTVW1LeFdDd1dpOFZpc1Znc0ZvdkZZckZZTEJhTHhXS3hXQ3dXaThWaXNWZ3NGb3ZGWXJGWUxCYUx4V0t4V0N3V2k4VmlNVldPT2ZhNDQwdVVMSFZDNlRKbHk1MTRVdmtLRlNxZWZFcWx5bFZPeGJoWVpGS3JubGF0OUVuVmE5UTg2ZlF6enF4MUZ2NVlxOW9uMXFsYnIzNzlCZzBiSlFUT1BxZHhrNmJOem0xK1docTIxZW04TTA5cVViWmxWZnpQbXFTbS9TMDlQVDI5VlVaR1JrYUx6TXdXR1JtdDA5dWt0Y1d3RUxWclhxZDlCL2pObkg5Qng3SzFNRkNMdEFzdmdyRlFuUzYrcEhPWGtwZGVodDJFN3N4NlhRdUcwTFZiT3Y0d1BOMHJwN2VxVUNjck82Y0gvRU1ZZXZhOHZGZWQzaTNiZE1lMkt2WEp5T3FMRnk3U3IvK0FLN0JCeUFZTzZvU2prSE5scy9KWERjYmV3bFAyYXN2Vkd3d0oveDU5VFhydm9aZUxQeTRPZWd3Yk5MeEN5UkhZVVhEWGpyd09yMlZUN3dSc0ZhSlJuWDErYkFxTXZuNUk3UnV3MHhCVUhJTlhUb3dkaDBIcWpMK3gzSVQyT1RmaEplWGNmQXQyRjlDdFpXN0Rhemk3ZWVMdDJEWWtyZS9BYS90dzUxMlQ3ZzczMW5QcVpMeG0wajBZcDhTOVpZYmVkelpleW9zRzJHTXdVekxQd1NzUURhWmVneDJFb0ZvdVh0ZTNhUVBPdzk2Vm1UNGFyMVpneGhRTURlais1alB2Q25ZTFRpUVNzN0RYSUdwTmVnRDdkek5yTm5haTJva1A0alVEbVRPejJrTjRDUld1RlQ4VDVzekZZUC9TTXJKNll2Kyt6TU9lL1JzMUVUdVhNdjlXN0VpcGFvSC90dXdlcnFEK3pmQVJ2SWpKUllwZVpCWThPa1BadjBacDdOeTNqSVhZdDZUSEZtRlhDaTFlZ3BkVDQ1RWhhdC9VWitFRkxCN0hjQi9TbjdqQTUzT3dvNlhZdjAvVGd6eUFUcXVFM2FreWFobGVTNTBucStIVi9Ic0tPd2ZMc1lFM1Q5OVlZd1YyR1V4WFJROWU4N0JqanlZOWd6MnE4U3hlU0ttVnF4Ujk0cXRoenpiM1l4TVA1czVyak4wRmxvTVg4YVZFRHZicldZK3AyS2tLcFFwbllVTXpyT1p6ZUZFZjNPK0xGMkFUV2F1Zm4vVUNkcWJBazNnZEg5TDQ5N09zeVM5aXg0R2xxdjlMYzNEOUdyeXVWOVd4U3djMXNaR1VOalhyWTBkcXZJUlg4dTVHdncvRnFNbTkySFZRSitJbFFqS29OVjdaa3l1a0pqR21Zek4zYXllcGVmVjJVQWF2NVZsejdOSy9kYVd3ODJEMDNIQ1NYZzR5OUdiWW02TlhzSm1MS21YWEszdjN0cnNLTCtkVjBLZGlxeWV3KzBBeXNQc3diVGdSTHkvclZleEtvQjAyWkVhTTdJZnRsUnFGRi9Sb0kzWVlVRjJGeTBFYWJ6aEovUjcxbHdqMkduWWtNQkViaW0zcUhkS2pUYUhSZUVWdjB0UVBiM1BnSjgwaVdtODRTU3UzNEJna2ROK0szWWhzdzZZQ3E3YzN4YWFxdlk3WDlDVGRuZ1VRM05sdjRHWDh1aHk3MXFESjNUZ0tWMjlpSDBMenNhbWp3Ums3c0tGNmIrRlZ2UWpyTDdvRVhzaWZOdGl2SHVzdnhZRzRPQjk3RUpxRFRSM2N1bk05Tmd0RFJieXVCME93TTJWYTRxVjhxWVBkNmpMcGJSd0sxZkpKN0VEb0ZHeHIweVliMjRUakhieXd2RmJZbDBKcjhXSStwSWI3VnNHczg3aXl0SzJtNUVxc1cwN1hGZWVxbWxOenNXczNYbHJhM2RpWFNsdURUYWdsdGNST2RlcmdkZjN6WGFuWDA2MDhFMmlScHR0TklyRUJMeTN0UnBVcjlIYU5ndWYzZDhRKzlScjZOQTdJeFRQbGgyRWZkbXkrOXIwOTBxOW5nYTNIaTh1cS9YZnNTckVYL29hWDlDcTZiNnA4U3hiamlGenRmY1h0Vjk4TG14UlpYZDU5b1ZTZENYaDVTWlhEZUErM2VqQmdKbnNsN0ZBL0g2K3M3Mis1QzN1eFdDZmFhL0hCNnhnYXFpRjRmVG5qUDhTT1FuQk9zTFJ3bDZXUXJvMnZXMSszV2JlUE91Nlo5TnJIVDEwNHNkc25LNFk5OXFEaTc5OTluK0tvSkJ6M0Qrekc3RE1NVDBwdEVlS3FsQk4vYVVpci80bjlVSTJHMVoxNVlZdlBWelc3YXl6K2lHb1FLQmVaUFRETStFSzBtZXo5M2RXT24vcmFseHZXWVJPZjl1TUZKTFJsYStWZllYU2VhOVRPK0hYcVdUODd1MWRXVmxiVzBNek16T0ZaRzdPemMzcGFmM2YrY3FCbldQcWdHdlhxYmM2Vm1GMG15OE9mUnBhcHBWZHRzVE16aWJmOWJaOHUydi9rSEd6bzNTTStVa1hZMmxWUERNNzdWbGJ6NERDMi9zWTZGVExTS3dzL0ZHbnBaZWR0cko5M3NYNzRJeWtmNHhXRjFqLy9OVFpPR1hWQWZuMnJBamFXVnhyN01oa212WmxyeXNIOW54ekM1dDdrZW4weFQwbFpnMzJZMlVzUmpQVHd0K2dzZDEvSGthMmwvMUZTSzYrVitNdXpleDR2Sy9EQUpORVdrb0YxWko4bFBzQ20wbFpoVnliUFlqRDMzRGVmQjVvZitSWTdkTVVla0E5QTdLakRHT0ZKN280VzFSVHUyaUptUzI2TGZFWDBzY25UcHh1R08xdjRCYmFVeFI1eGZMenBkMytqby95U0VocUt2Ym1aaWoyWXdBYkt6NlpoZ0x5KzN5MWZMSDJmQ1V6dWoyK1kyNzFpc2R6U3RkLzlSTE8veDU0TXcvajBxOUNhNVg2VEZlcDUzSi8vQlhaZ01zWVNtU0g1WjJ6VFk5RElnYW1XcmtJbXQ5MmtPalp6MFB0bWJPVmtGVGFUc3hQN01mRjhBekFjVTNJV2UrVVJ5dkc0SnNpK3ExNDF3Z2JQOHpXYXhJY3pTK21zazVUbkRCeURrLzV5MjhHL2tQb0Q5cmQrL3dOMll4SWtPemdsWlhVNXVYdXUxZGtuWXovVWZteHZzcjBvNnBZSitETVpTNzQ2V2RGZU9nL2F5V3hUa3A4dy9RcWJPdkcxMVpUOGNvK0k1bkNrVmM2OEVqdDE1Mm5CL0Ixc2JmSlJZVkJxTC95UnU3RWRXMnY5Z2lva2M0L3dNaHZkR3hzN3VBOGJTWGkvSWZaaWFJL0JmcHoyNHhIczE0Mm51VUNTSGJHNUlLUmRGdjdFVGFmMUZXV1RUeFZ6MitDY1Z5M0o3YW5ZcXJYRTNOV2IyTWpkY2RpSGlhZGZvTmpxTjcxTzhMVEFMb2k2Mk5na1B5UCtYdm4wcjN5UERmVTErNkxDS1RnV3U2dE5qMjVTeHYrRVhkaTF3VWF1S21JWEpnY3gyTGZ0bTdGdjdsL1lnZGdXYkd1U25FMjR2VDMrWjI1RkZ6WTlFcko5T0JxYjlkNDN0OXpDM2lEeTNZWnRYQTNGTGd6QkgzRk1TbDZBM1ZQeXp6bjNZbE9UdkUzMmM3MXQxbjg4c3B0Tm5wbzRISnVtZnBZbHAxanJiRHJ4OHRpVVJEN2k5VEUybU5NOFBhRjJ3ZVpDUDJOVFE3ZVVsTXFla28yeWcyZkZCWEhzblRnZzFHQTF0cEZ5cmVzZFAzYzh0dUZPSlU5Tzh1OThrbHF6VWxwb0FMWVcrUkpiR2pha3JIa1kveHZSL3ZsSTNxTU1ybXNpT1I1L3ZVV2VjMDN2OFZpb2NDQzJOMm1Gd2NGbGlLdjMyWlRIeGdLWjJOQmtyb2ZuNGt2SytOdGRxczR2T0NSMHlPdHpzV0d1NjE3ZG5kaUVPaG1ibXd6RVlCV3E3OExMQ0oyRWJaMmRpZTFNNU84M2pUTWl2dHVrcEtTNFBZMTFEWkxxZWRCdFluR01wejN1TGJDNVlZblhISEk1MnpyamhZVGtObkJzdzJZK0hKb2Y2WWtVK1Z3eU1XWC9QVVJjNzJjenNRVkRIbGkveEZoVjNuTXZKcDl2ak53M3V2L0YrRUpQdW0vZkN4OTdQVXp5L09JRG5zQU9rWmVWQjVMYStnUEdxak1mcnlYd01EWjBOQWliZVRUNnFLZWJkRmpJUTM2UzE2SS9kdDlobCtBVGJDQzJtcHhvMFJ5REZkckxrb0JNcE1xVnZJU3RQRG55bGRjZDdPRVlod01EbzRNL2c3M3Z0Z3RXL3NiTGJvOExNRmdwdWFRVHFkdXpiS0tsb3pIQkhoelVjZHZyNVcrM2hKWGJSaWo1c3B2a2plVDdrRmY1UHNEenVaeEp6TWpSeEdNWEcydGpieEU1SFVjR2VtTURYOXlLQ1piRUJpSmt6WDBZeHFyMnRkUWU4Sjd1OVN4R1lCdHBYZWVIVkRQYU81ZHZrU0RiV013bVljZFcrekJlaE5RM0NlMmx5bEFEcitsRVl2bnRZbXdqYVJqYlg2NVhXUnliMVRKVmg3Zzk1UElLS3ZzdlFwNnpmV2FpZWlKVmI4bzlWK1FUYkNMbjE3M1lVWFJjNXY0a3ZyQWxsY0t1clRwZ3ZBQjVHNWVkOFE5a0FVa2pLK0thWGt2dW0wUkhsWXYvQVczSHdWbE53dmdBbkkrSUt5Slp0WjhrNTZtcDllVm1QTWxjTGZRck5rSitpbnR2ZlVKOWRYci9lSUx0ei82V3hKMWR5NWNlRmtxOTlWK0x6VXc4N2pidzdSVzhzSjNiYXV0YWJPQ3U2Mi9ZU1pUSzRmQ3N5bUo4SUM0WGs4cStKSm5lamJUbDk3dVhkUnJqc216OWIyemdxcCthdDF0VitOUDlOQXdQaUo5NmxTdVRZZGdhV3htc3U5bEM5UkZlMitZMWJHTDFJc2E3eVpXZXI5RENwYmFvNm50L1ZieUFsY3hURGtrNFhvR3hJYm9ITDI3ajh2NGo4NGh0c3NGYjZrbm9lS2tQNWZsMExnbXFTekRjQWRuTmRoaGp3L1E3WGgyNWJQeVJlTUkyeVZVeGU2OFFuODd0Sy9XMDZnMC9LRWVpZVBaTWJHUDRHR05ENWZLTzZGYkd4ZldEWi9hejdDU1hManpMSkl5NzR3RzhpTVVPRExjaksvbjhONldjVzEyK0YyajVBeThUT1Z1OTExSUoxOTl3aEJZdlk3Z1NmK0JsTE53ZnF1N0RKZ2EzVjJERlhGZjg2ZXR6Qll3bUZCNENyZ1ovTi9CKzRJVU1ubER3STRiYmtOZEEzZGtHNzdsVWtHcUlEY3dXWWJUWXBHS1J0R1Z5RFk3UUlxeDNGUDcxNkRvVlF5cWJhYy9CZFV0a1lyTmc3Mkt3MEN6ZjlhZkM4aHNPMGVKNERGZmtlTHlRaGRza0lDc2J1UW1EUTNjaERzSHFJb3czWWZsb0ZtT0U1UjRqUTVjM3N6RmFtVXZ3VW1ibll6UWdwdzJORlpXWERwSExJVURmWUx6aGJZd1ZVYmZLckFyLzB3OXZ3VEFkTDJWUkdzT3RTT01yTVZhRHkvajBRbE9NTjNGNVFDcDBJYmFMSHMyMFovL0xRWkg5TFluRVR4aHRWUkxqRFlyM2pjdHhLV0pHYmhla1NJN0pIY1h1QWNkbG1jMjVPTHdhZkJhQUo1eVR0RE9KU2FBUWtMd3llcXdIclp4YTVQd3dmdzgrMFFlN0dSaXQxQXE4bkJuUEFDSkhYRjZQc1ZxNFZHc1FsMTZYS3JRdlh6cEZIMUpxSTVGNEZLT1ZPZ0V2WjNZT1JsdVE3Zm9SUFExMHdYRllpQ3VFdVMrVFJ2VHQ2NExPUVN6RGFNVWV3d3VhMFlsSFVwR3lKc1pxUW1zNk44RG9JbTlocU4zWjVLMHNNclJZV05qSnU4dnhnbWJOTU5xTUxDMld3MWhOeUl0ZUlwSG9nK0dGdnNWSXUyN1lwaGg0QmdkcDFrbGx3cWlUVzhqOGI2SVRXeHdrbi9jek1GWVgrcFlvTEh4Q3Y2K1R1cW9yYUtnT3lZZVNXVEVLaW56akpCSVpHRzFDQ21SRlZnbVAzbkl1d2VoQ2l6SFNKdnhmZ3crMzRTak5naFREa1RNZEwybkc5ck9SbDlqb2NwM29FVitpRllOUE1SRDlmQ00yS1Fib2hQY2pHQjBDa2xhVFNKQWFNK1N4Mm4vTnNLQks0RkRNUk1rZXJDSmRra3ZXY2pSb3J2RTRqQTRCS1IxQXo0QWl1NnIwbmJGamN4R094VVNVMERvWEE4RVJQaE1ha2NkeG1DWS9ZM0FvTnVCbFRTN0hZQU9HbW1Db1Jpd0ZOeGVEQzFUQlFPQ2haSkErNDNHVVpub20wbWlSTHVFUndhbmllZHBHR0tzVHEwd3NXRFU0QnVQQUZteFFIQnpGVVpxMXcraFF2SXFYTlJQbVNqNkVrWVllR0tzVDI2SDNPUWJuZXhyanJQcnFPUkxSSTdaWUpIeC9WSXlkK2lyTWtMZ0ZJdzE2dm1FRjdzYlJtQXpDNEFLTk1OQ2lNNFlYQjJrNFNqUGpxSzF3MGJ1ZWFHMlFQQmo4aWJFNnBaS0hkbEVaRG41T3U4Uk9JZjNvYkxldWx4T1dCQ3JjNlVJKzhvMHhWaXUyVjBaUVlZanU1WFE2Z1R4NjdEQ2dPekE0TkdUMVFGajBkVFlHR21TMmdZYUgxVnU2SDRQenNmZEt1ZHFsdXRIWnY5TXhPalIwZzRoZ3ZZcWtlTFBNOFBCdHd1R1luSURCK1VpRktQbjZaRnJSNWJXdzF6Y05aNUhuQXRGWGZHMk1NNURKSHgzSXdWem5ZbXcrZWhxVzlxMCtNbGhkSU5FclFCall1ZmFDbHdxU2RhcGpvWVFnbXh2N1kydyt0dW9TN2UxVGhEMlZMY0xnRUxYRWk1czhoc0g1L29OeEJ0RmprU1prUzI4T3h1WmpKM01HcjJVZmd2TndsQ1kzQ1o0dHdzRVMvYWRqY05KQkRETm9xRlhMZkliak1YRXUzWGM5aHBrVXIrcGJCVWJpS0UyK3crQlFzWDg2NTNNS3lUcTA0QXRCbHo0NEhoUG5XU21XaytUOWhGc04ySGVyM2l5Nk4vRHlKbzlqY05KT0RETjRQR2RQdVZ3Y2tPRTlqRTM2RWNOTVhMZlFSK0FHOGpKejl0Y1lIYXJWZUgwenh4SU5aTHBFVlFWNHY4amJkZkpJYUJ0U1dpazNndDNNcmtqMXhVUTlEQTRaZXlOMXpQQW5kVXVqVHJRa0cyUC9nN0ZKSkZWNUljWVdCMndqSHNtZ0NnWGI3YkFIZy9PUWpaeFIzM0hJUzlJSEdKdFVEOE1Nb3VXdFNEWEFVWm80djhxRWg1Mis0N2hhY3hKR0dhTE90Q1RmUE00N3hjanR0Z25HRmdOc3ZVSC9Bak03R01ScFJ4S3BaUDhWeG1wR1hoSGZ3TmdrTXRjY1RoVzlZTmg2Zy82N1BVdUFjbnJESXlkUE9INjFhVVRLb1Q2UHNVbmsxcTl2cFZrZW1Sb1hKdVNIaDFRdGNUeEVpQ1QzUmxOendMQUtCMlJ3WHJFa1c4VENyZm5nRDF2TWI0dkJvV09KdDA2cmxtVEgrejBZcXhuWkMrNjhPWm5zeGlxR1gxVnM2a1Q2a0RxRm11SWdUQndtbFVqTjBza1lxeGw1eG5IZUJrejJSUDRUWTZQSFpuRkNQTFZiaU5Yb3Z3cURhUUdzdWhpcjJjTTRJSVB6cWRia2tMelJHQnM5VXBnbzhTNEdhM0FwRHNMRVlibUtQQk9SNGxkYWtGS2NpekUyaVdTYkN0YlRvL1FyanRHdzYxWU0xbUVkRHNQd09zYlNSVTZkbVVST3ZzY0JHU3BqYk5KaEREUDB4ZGpvamNFeEduU3ZOK1FqMDJDSE1KYnVISTQ0cllMbGpqcm5xcEFadytLMzVQQWNEdEhrWHhpc3hlYzRESk1yTUpqbDQwUlRPN0lJbVFRZmk3SDV5TlAwVGNWdU54NTVSb2prRVlkdlpiTm5lWk9pTXM1NUdOcVFmMWxCSGlqNTRJaTJEVWVIVERZa0xzTmdMZGdTaUgzNWlhU09Yb0N4ZWczRjhSZ0U1UVBJVjFWaUFBWkhqVHhSUkxVdmlSeERiSi9PMklzaGhvZ256WmJoZUF5Q0FyemtyU3J4RndaSGphU3BSVFh6eXZZNjJQWkFrakpXTGtjWmhveWRhaTA0dDRwTUFFYTlaY09HN0dlTHJLd0dXZkMycDg1VndnaUR1RENzRG16dFdIRFNJRm1yU2h3WmdkSFJJbXVFZ3NUWThKSFhrVVJGRENaMUdvZGhyRlovNFhCTUJDVVY5MkdjbVZOcVFJVDI0UGdNV3lOTGN5VmZuOE14bGhUT2MwejgwcVlERHNjZ0t0enpJUWFhemNUb2FKRWk0TmRockRaa2xkaFdxNGVjWEJMcHBCbDU5aEpPYWJOOWtZbGx0MkI0cEI3RThSbnNyNzY2dklSRE1kaU9QU012Nzk4L2pjRWFzVytxa1JoY2dOZkhjVTQzamNnMkhKMkovaVN1UW1RWklYRU14QTdlaWhFR1VVRmhEVWJ0d3NHWUNLcWNzRlc2UkNMeExJWkg2VFFjbmNsc0ROYUcxVzIxRmIwbWY2WVJIZ20yQmNkaXNoS0RDOXlBZ1ZZTml0TjdGVGt0WHJDZW9nVXBobWRMdXV5TEVZWUl0ODJTelhpSkp6RzR3Q2dNQk9Sd1BlMkc0K0FNNFozZDZ1NXFISXpoS1l3bHBhaVhZcXcycFBoS0luRWlSaGVZZ29HQUhxS2pHVG1VVFZDUFJvdU5PQmlETGQyZjFFczlCV08xWVpQZmlWb1lYWUJWS2NpenpqbjlLeExrSUFUUm83OE8vOExCR0d3WlRTVGYwbm4za2daWDRVak1oSHZWcW1Ja0tqNVRPWU54YUNiT3UxVDFJR2w5aVZNaGx0eWRuRE43TmFBSHFRdVhLOS9EU1BRUHdZeXpmdmZqMEV6c09WUDZWTWJCbUZ3S3NaTXd3QkQyc1g0aUpCTW5rVWg4aXVHRlNFNWFBVUZKZHYzSUZvRklEMEpJSVpNeldGcU9KQXlLejAwTkZ6bEN5eWt6cEJDcDJGS2doNjZTMDI3SXVSdlJyaEJ1eHVFWThLK09iS2VKYU1xTXplR3duSVBmTU5ST2tNaWozU3djbUNIYVRVbWtRZ2d1OUpDRHRvUlBFNkZhelE2T1NleHlMQStWOUN6RzJxMHJKbXZrWkw2a0JzWnF0UitIWThDdGFlUUd2eEZDOVNCUDYvekR6REpIQytXa1lxdElrTVVSUWE2UkpxUVdJTTVva3hLMzB5QlVDeklabjBmNGFPenlMbGFvQmJhS0FsdmlYSVBCV3JYQjRaZ010b1l1d0o4Ym9uaE9heU0rZUMyUCtOR1l6b0ViK2hhSGhZZDNjRlFtemx2R2RHRm5mc0VPSTdJaUtrcVlDaE9aeU00aldtN0ljd2lESFVXODZTZnBlQnlVb1NIR2FrYitFZUZQanR3MjczekdHcXJCdVRnR3ExM3M3NUhNUVpnOWl1MzBJeFU3STNrOE1DR3J5MURONnNXL1k0QkIrL25SNUtFK2liMXlrTFArTFA2TE0xbjYxY0F4R2ZUWGNMTWlwUkJxUW1oakRERHNoZEN3MVNiWjBua1dPaFQ0S2NLbXl5MnVkcWoyb2hlcHQvY1N4bW8yRVFka3dCTy9TTnIweVJBYXNyU2VPQUFnbnZ4eld4bTE2TDhiMjJwRzZ1clMvMFVOeUh6d3J4Qkt6dFdiQ3FIaEdrV0tQeWJ4dDd4Zk1GeHNBcmJWakt5cENJNFYwNFpVYU1NM1duTFlsaTNySzFUazd6QmZTV3hoUWFiQWJUS3dzVjQvNDNnTVVTL2drMzEyV0NTSEZJYlhXcFBySHJ3NnNtM3RzWnFQOFVRbi9oa00yWXM0SEpNSTg3eVQydUdBVEtCTzJGVDh1VUhuaG11Mzd5bkhDb1ptTWlzT1JSYVd4ZVlhc1pwS1VTK0pzQlF6ZURRa3p3WnpySkZoSWk4YUJicGhFOEIyanRzMUxJM3Q5VGtPQjJQb2g3SGFrVjB2eDFralNlTGNMbTM1SytUZ2wwTC94amFBSFViZ29IRjBDK1hrVC9WcWpOVnVOQTdKQU4vdmJGZUpwZ0pvNzVQS3RJVUVwVTJLc0ZVV1IwdCt3UzUwSVFldjJQWVNhSGNIRHNtQWFmUmt5N1dlbDhQZDdzODNpZmJZQ0IyTExWemwybXErYUVKZVIwaldpQ2JrbUVHY25LeVBBUVl0QmREYWtNSVVoVzUyZmRzZ05lbEUvblF1MEI0Njh2NllpYkhha1ZVZlBFNklsQWZXa1dwWmtoUnVLR0t2ZW9uSU1UaENSMnFJOHdsRFJOYUR0bU9zZHVUZkVYYzAxc0VBZzRZY0JKSXNiOERQdW9NSjJFYks0U2cybEQrT296QzB4Rmp0VHNZaEdmQUJqT1RjZlFpaHluMGhsYmEzV2FKR0ZYbW9ZM3JWeG83Q1IxWUhGMkNzZHFSKzhVOFFlZ29HR0k1VWdWakZxcEhKZHhPWHFiOGtzc2hQOVJ5SVBZV09IRlFWYmVKb250dHhTSVlORU1wbW1jUDlDeUI1S1dadllqc0hYMk1qYVgrK3VSbzdDeG1aY1dxSHNkck54aUVaeGtCb0t2a2ZzUldiVkdnZ0tkbGdoaHQ2SEoySHJUeG9wdm05L0dZY2dFSC95WGlJbEdqTHhWaVM1MXNIWTlXUnZOMGtmbm9SV3pvaHozVHUvaGlDM1lXSzVMaEc4cFpuTVFLSFpJSUxhVmtZWUJBVXZ3K3VKU21jYnRGaEd6WjFST29leXZoS1l4RXA4cXQ1QUdNamNBUUhaY0FWS0hMS1BlN0NVbVFLU1FLeWVsRHk1SGFmTDFWRnhyVEdIa056RFY3YjBCVmpJMEEyMHVJS1ZEVU1NTUVQbVJJSGV1QmxoR1IvbjJSYmg1eE9yK2pLc0NZRm9EQlhLZ3JrWU1KM0lIUTZCcGlFa1BGVTRqcThpSmpzaHRncTJOQ0hJL1AwekFhU1l4eXV4TmdJM0lXRE11Qkx4R0R5V3NVMnBQaHlKbmtVdHptS3JVWFdZa3NUa2xRTnJpc0gyMXhEc1JRdmE0amkyR2hFemtPNkVXTkpWb1BVdTdDOHRhVHF1OTA4YkM3VUFwc2FIbWczR2YrVDJIY2E1dnpKaEd1VUZVY0xrYm44dFJoTHFuTDFWZm1DK0IvSm1ac0NRN0c5R0VsMHZ5aGxGRm4vUjUyeVFuKy9JZ1hIWEpOSE5DQTM2T014dGpkR21LajdkL3ptUyt5Yms3L2ZwS1NRcCsyc2xKVHpCdUYvSkhLN2hWeThueFNXd2ZYbktKRGo0bXdQdksweHdrVFIzcXJ4TFVnbGJrY1ZzQXVDUGQ3bjVhMnQ4ZlMyZmxPdm5XRStKcE1Fd0QwWUd3RlNMY3lXM0RLRnZMdlB3bUEvM2lXakVmQzBEWUh0cVVvV1diaDlHdjVucmw3ejhBNmJJZmQzM0dVYkJaSm1adCtPUmg2STVnU2V5VGxtS2ttQUZ2RldZNWs5L3VZZnFkdVdURTg0YXJ4OFBGNUZFVkxqc0RoOGNNaTVQZlkwczZjd3hPUWdCbnZTdmZUclpHbEc1QVdQUmRCSmRzWWZCU0hIZVhuT1NYcXdiblBYaEZVL3lBZkh3K3RBYU1pYlVtK01aUS82bnA1UlFaVnk1RzJIK05QanFaUmtvMUxpeDhLZ2Y3Tmp5UVZ5SnJhMEhYOGJHRGt6dFRoOGNEN0dRUm0reGRpVTgyN0NHSVBmN1p4WGpDUlRTZFF5cnljMmtiTEJwdS9sVkhLU3VWak84c3FXYXdWSEhzaDA1SGk3K1FFSFpWaU9zU2twck1BSUxtMUpxRkp5T0QxWmxmcmQ4L1R0VDlpRmlXa2YzdzAxU1NZTThjL1hkcWFaTHhkUU1mL2drRDM0RGhYVDJRNWNqNFU2MjJWMHBLZXF1dkYrRUFCWk5ZU0RSY3RlakQrWDFHL1Fid3RZVlNjdlNJNjNSRkorNk9iaG9BelZNWlpPU2lWV3NNSjdGcHNXYkpsRjFyMWtkUEN4UnQwRk96RjUzUnI2RHBsNGNET21ZeXNsczZIRi9JTkR0Z3M2ZkZWVkpTV2JaVjZOMDlhTzNQTUllYmVSVlJmUERKWEJOb0xpbnJ1OS9oN1hDLzI1NDlreTcrRUJQQjZSMHBIRjRXQWtzbHZLYVU2V0ZJbEt6QkJsYzkvUWR2cTdyYjU5Ni9kOUxyWDdwTGx0RUhkRWprNTNPQmwxRlB0V2x0UGo4VHBuVlBLZkhVeTJ2QldIRHc1NXE4TE40M25JSVpGNW1Xa05QMnp5eUk3K3YrK1pNTytsT2hQM2ZEVDV1L1U3bXY2aDRBNWo4ZGk3T0NvcFpNWXFrWVBCZVhscnBKS0hCMGR5ZG5SZVRqNUFJOUxTVzFXb3N6RzdKNjRwa3c5T2xNY3FGaUxsSSszek9IeTVTcFBEL3NvcTc4Wit6QnluWXR0NlhHMTFrZHV6NTc3czdJMVpIVE16TTRkblpXVnR6TTdPenM0eGxsM3hCbC9SMHRxaU9LeFZ6Y1JCR1p4eStsUFYvQm42TjBmaVNjb1JyY1R2bkY0em9yemZ0eXMvOE5OUUZnTU1HQm9GVXE3Q2NiTlU4Sy8rUU9yZzFnczVVd2FRaElwRTRrN1J2Ry9yL2hnYUhpeVdUajQ0UmRQY0VTTDdDR3huaitlSjlMdHFCVlFKazNTUUZOcElncGR4azdjelZUK2hDWFdBU3pmSEFFTngrT0NRRTVnZHk5OUYrRjNWeUZmT1Q1Lzk3dHZGUzJFamswcis1N1k5Z2lSSzhzR0o1b1F3SzVKcFlNdkhTZUx2VlNHYTdLZlErUnNrdzdISTkwOWpNN1BMampiQkJ1R0FtZ2xrMDJsbyt4ODlJS2NyT2xmYWx6NExRYTJMZkpUaWEvUERQN0FiUjI0bmFsUjlLOEJFc2p5NHc1TWRHUmRZSXlOQlpraS93ZGg4MlJpbndSL2pjQlN1bmg0bnZWUENQWlZvTVQvSVVZMG5yTmNrMjJPYVdDTWo4VElPeWlDWVp5T0hZWWNrcHptT1FZTDhvOG41Mk5UQnJSbCtrei9rd1kyUEZOYTQyQm9aQ1pLdVdRbGo4NDNRL0hnODV3Q09RQXJKOVFaZHNLbWozZFVsaWxjR3NzSjZRVkpZZmFVMU1oSmtVMEV0akMxQWRyV3AxeENYSDZYSlBkOGtFbDFsRnlQYjFxR1RRWUhCRVpXWDRjOE5qYXlSa1NDM0Q5RmJ6QWd0ajRwSmg3eG4zUlFoUnlwWmZJNE54V3ExSUNlQkIzZXM1V0tzbExkVUxhQnc3Y0l4R1VTTDNTbEhNVElrRDh2V0VuQTBXUEwrSUZkWXAwQmFlUS9iUGIyQ2todmY0ODhOL3BiclZEb0xoMlFDeDhjWU5wRk41TXAwWFNWWjhrWW9FN3QwNURWRllVbzVqM3V2NU1FYXowTDh1YUdQTlRJQ20zQklCbHNwTndPWllsRGtydTNCNzhhM2tMdXBvU28yYy9YUUlzOWJhT1JBTGZzcjhlZUdvSDlUd1YyQlF6SlkwM0N0U1BxWENoOWhoUlYvWklwcU8rVEhTcWpVV2ZKNzBCTTRNSTVrTE1vVTVnMFgyVTNOcXZjOEp6T1Q3MU4yZVdYYmF0MGZaWDNQd1g1UjlqdHlvTFkvbDFzdlFTWXdQN05HUnFITWdKZjJmRGRqMlBuMkp6RmF2V2R4U0pNYXR4M3c5S3pxZ3B3Y1dlQmViT0xCN1k4cWZsQmVhWjBZSUdjNVJIZUlsdDFaMjlvc0tOSDh0eC8rNnArOStWQ2pSQ0xSRkNNczJINEhuenIxSDVlL2dWc2Rrb3FmWk45ejZNbXAxV2JPd1M2RHNNNmNrVzM5OXQzWnhjV3A0OTJldjBiaS8wd3dMMHd1NVhtRG5RUitwRjQ5RFBkdVZLdkQ2aDUzck8vakRsbTlmMjk4ZWZ1UDNxcGdMd2Z4LzhuUndCVThDeDJaa1NsWUZ3c3NsZTNlM1BBY2h2dlNmVzJOYVYyeGIxK3NXZDduSnYvYkF6OHZXZEdyOC95ak8xc1B2RmJWWHIrSXBiTU53YkxHcnUreUZEdFdhYmY0QVhtMHdnMjd0VTd2S0Z2S201aGc3YlRjTjFlOUdyaDZUSEhVSnpQWVI2ZGhzeUZCSGs3bHJCWVZGTnpSSFVNRGVxZEZkc0NOWTE5aWwvK3owdmd6aE5BNUwvLzE3VUZkMDUvTytmWFhZNWdLcTVkdWYyM0dTcnlVdEdIWTMvK3czbXhUc0lPR2w2dzZzUGR0N0NWY2krd3pMdjk5SG9QVXVTWjl5OHlYZlJXODZLSDZyYkpZKy9xcUp6NmE5bnZkK24zRk0vd1ByTno4OE1ZSnYyVjhzT1o5YkszRnRmdXROUTdHbkt0eXRzalJpRXBsNTIyc1A4WnlXVGRqbHduM2UvNXZHeldsVDlYYTZRZExqaHN5WVAveThsc3FqdHY1eTVtbnBDKzlWL01OeGxHSnYvNHMrUFgwN09oM1Q1OFBxWE5idTMyQU92V3NmM2g0aFZicGFXR1dNSTBGc0dscFJ2VVRLa1gxS1U1TlM2dWNudDR5STZOM1ptYm1nWXlNakpMcDZlbnBhV20ybTh6L0FkcEhGS1pTUTI5Q0FBQUFBRWxGVGtTdVFtQ0MiIGZpbHRlcj0idXJsKCNpbnZlcnQpIi8+PC9zdmc+Cg==" alt="ADK"><img class="night" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjgiIGhlaWdodD0iMjI2IiB2aWV3Qm94PSIzLjUgMTMgNTY4IDIyNiI+PHRpdGxlPkFESzwvdGl0bGU+PGltYWdlIHdpZHRoPSI1NjgiIGhlaWdodD0iMjI2IiBocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWpnQUFBRGlDQU1BQUFCMGtVMmtBQUFBQVhOU1IwSUFyczRjNlFBQUFBUm5RVTFCQUFDeGp3djhZUVVBQUFNQVVFeFVSUUFBQVAvLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vLy8vL3djOUN3Z0FBQUVBZEZKT1V3QU9JemxPVVZSWFdsNWhaR2RxYlhGMFpWWkhPQ2daQ2dRclFWQjdnWGRpV0UwcUJ6V0xxTFhEeXVEMi8vbnEyOHk5cFlSaklDMThURHhBWEdDQVJDd1lKYkxaNGI2Ymg4NzcycmlYZFRNUjhhRVFuNy9YNzkvSHEyd2gzZWV0Y3lJd3I5ZzlDYzFwRkpQUGp3Z2JjTVVNMEp3QjQrdGZIRUtOL2UwU0FyYVNON1Q4eUpSUHBLQXV4aFp2ODdrdnZER1dwdjRuN3R3TEpJT0N1c0UrZmViZVhVYlZ1Mzg2MDZtS2VBUEFFNHpva0I4UFcvSUZNb1ZJOWNLZHNOUXBvNUVWMFd2NkdtYXNWWG0zaVZrWE5QZ2RSVGFZOEQ4TlNkYWVqckhMTytWTHlZWWVzMzZWQm1oSzVGSnlwNnIwaVBlWnhIcnBVMjZ1ZGlhaTB1SkRtdXpKZTZWSkFBQUFDWEJJV1hNQUFETEFBQUF5d0FFb1pGcmJBQUFoQmtsRVFWUjRYdTNkZTV3WDAvOEg4SFdwZEtHaXN1bUNkTzlERjYzNmJydGRpU2lxM1MzZEZVa1hLYnJJTFplRTJrcEpLcEtLSWxGQ2lwS3VTQlI5YzgzWEYxRVI0a3Q4OGZYOVBmYXpsNWw1elp6WG5KazVjMlovMzhjOC83VHZjK1pvUHp1Zm1YUGU1MzFTVW1LeFdDd1dpOFZpc1Znc0ZvdkZZckZZTEJhTHhXS3hXQ3dXaThWaXNWZ3NGb3ZGWXJGWUxCYUx4V0t4V0N3V2k4VmlNVldPT2ZhNDQwdVVMSFZDNlRKbHk1MTRVdmtLRlNxZWZFcWx5bFZPeGJoWVpGS3JubGF0OUVuVmE5UTg2ZlF6enF4MUZ2NVlxOW9uMXFsYnIzNzlCZzBiSlFUT1BxZHhrNmJOem0xK1docTIxZW04TTA5cVViWmxWZnpQbXFTbS9TMDlQVDI5VlVaR1JrYUx6TXdXR1JtdDA5dWt0Y1d3RUxWclhxZDlCL2pObkg5Qng3SzFNRkNMdEFzdmdyRlFuUzYrcEhPWGtwZGVodDJFN3N4NlhRdUcwTFZiT3Y0d1BOMHJwN2VxVUNjck82Y0gvRU1ZZXZhOHZGZWQzaTNiZE1lMkt2WEp5T3FMRnk3U3IvK0FLN0JCeUFZTzZvU2prSE5scy9KWERjYmV3bFAyYXN2Vkd3d0oveDU5VFhydm9aZUxQeTRPZWd3Yk5MeEN5UkhZVVhEWGpyd09yMlZUN3dSc0ZhSlJuWDErYkFxTXZuNUk3UnV3MHhCVUhJTlhUb3dkaDBIcWpMK3gzSVQyT1RmaEplWGNmQXQyRjlDdFpXN0Rhemk3ZWVMdDJEWWtyZS9BYS90dzUxMlQ3ZzczMW5QcVpMeG0wajBZcDhTOVpZYmVkelpleW9zRzJHTXdVekxQd1NzUURhWmVneDJFb0ZvdVh0ZTNhUVBPdzk2Vm1UNGFyMVpneGhRTURlais1alB2Q25ZTFRpUVNzN0RYSUdwTmVnRDdkek5yTm5haTJva1A0alVEbVRPejJrTjRDUld1RlQ4VDVzekZZUC9TTXJKNll2Kyt6TU9lL1JzMUVUdVhNdjlXN0VpcGFvSC90dXdlcnFEK3pmQVJ2SWpKUllwZVpCWThPa1BadjBacDdOeTNqSVhZdDZUSEZtRlhDaTFlZ3BkVDQ1RWhhdC9VWitFRkxCN0hjQi9TbjdqQTUzT3dvNlhZdjAvVGd6eUFUcXVFM2FreWFobGVTNTBucStIVi9Ic0tPd2ZMc1lFM1Q5OVlZd1YyR1V4WFJROWU4N0JqanlZOWd6MnE4U3hlU0ttVnF4Ujk0cXRoenpiM1l4TVA1czVyak4wRmxvTVg4YVZFRHZicldZK3AyS2tLcFFwbllVTXpyT1p6ZUZFZjNPK0xGMkFUV2F1Zm4vVUNkcWJBazNnZEg5TDQ5N09zeVM5aXg0R2xxdjlMYzNEOUdyeXVWOVd4U3djMXNaR1VOalhyWTBkcXZJUlg4dTVHdncvRnFNbTkySFZRSitJbFFqS29OVjdaa3l1a0pqR21Zek4zYXllcGVmVjJVQWF2NVZsejdOSy9kYVd3ODJEMDNIQ1NYZzR5OUdiWW02TlhzSm1MS21YWEszdjN0cnNLTCtkVjBLZGlxeWV3KzBBeXNQc3diVGdSTHkvclZleEtvQjAyWkVhTTdJZnRsUnFGRi9Sb0kzWVlVRjJGeTBFYWJ6aEovUjcxbHdqMkduWWtNQkViaW0zcUhkS2pUYUhSZUVWdjB0UVBiM1BnSjgwaVdtODRTU3UzNEJna2ROK0szWWhzdzZZQ3E3YzN4YWFxdlk3WDlDVGRuZ1VRM05sdjRHWDh1aHk3MXFESjNUZ0tWMjlpSDBMenNhbWp3Ums3c0tGNmIrRlZ2UWpyTDdvRVhzaWZOdGl2SHVzdnhZRzRPQjk3RUpxRFRSM2N1bk05Tmd0RFJieXVCME93TTJWYTRxVjhxWVBkNmpMcGJSd0sxZkpKN0VEb0ZHeHIweVliMjRUakhieXd2RmJZbDBKcjhXSStwSWI3VnNHczg3aXl0SzJtNUVxc1cwN1hGZWVxbWxOenNXczNYbHJhM2RpWFNsdURUYWdsdGNST2RlcmdkZjN6WGFuWDA2MDhFMmlScHR0TklyRUJMeTN0UnBVcjlIYU5ndWYzZDhRKzlScjZOQTdJeFRQbGgyRWZkbXkrOXIwOTBxOW5nYTNIaTh1cS9YZnNTckVYL29hWDlDcTZiNnA4U3hiamlGenRmY1h0Vjk4TG14UlpYZDU5b1ZTZENYaDVTWlhEZUErM2VqQmdKbnNsN0ZBL0g2K3M3Mis1QzN1eFdDZmFhL0hCNnhnYXFpRjRmVG5qUDhTT1FuQk9zTFJ3bDZXUXJvMnZXMSszV2JlUE91Nlo5TnJIVDEwNHNkc25LNFk5OXFEaTc5OTluK0tvSkJ6M0Qrekc3RE1NVDBwdEVlS3FsQk4vYVVpci80bjlVSTJHMVoxNVlZdlBWelc3YXl6K2lHb1FLQmVaUFRETStFSzBtZXo5M2RXT24vcmFseHZXWVJPZjl1TUZKTFJsYStWZllYU2VhOVRPK0hYcVdUODd1MWRXVmxiVzBNek16T0ZaRzdPemMzcGFmM2YrY3FCbldQcWdHdlhxYmM2Vm1GMG15OE9mUnBhcHBWZHRzVE16aWJmOWJaOHUydi9rSEd6bzNTTStVa1hZMmxWUERNNzdWbGJ6NERDMi9zWTZGVExTS3dzL0ZHbnBaZWR0cko5M3NYNzRJeWtmNHhXRjFqLy9OVFpPR1hWQWZuMnJBamFXVnhyN01oa212WmxyeXNIOW54ekM1dDdrZW4weFQwbFpnMzJZMlVzUmpQVHd0K2dzZDEvSGthMmwvMUZTSzYrVitNdXpleDR2Sy9EQUpORVdrb0YxWko4bFBzQ20wbFpoVnliUFlqRDMzRGVmQjVvZitSWTdkTVVla0E5QTdLakRHT0ZKN280VzFSVHUyaUptUzI2TGZFWDBzY25UcHh1R08xdjRCYmFVeFI1eGZMenBkMytqby95U0VocUt2Ym1aaWoyWXdBYkt6NlpoZ0x5KzN5MWZMSDJmQ1V6dWoyK1kyNzFpc2R6U3RkLzlSTE8veDU0TXcvajBxOUNhNVg2VEZlcDUzSi8vQlhaZ01zWVNtU0g1WjJ6VFk5RElnYW1XcmtJbXQ5MmtPalp6MFB0bWJPVmtGVGFUc3hQN01mRjhBekFjVTNJV2UrVVJ5dkc0SnNpK3ExNDF3Z2JQOHpXYXhJY3pTK21zazVUbkRCeURrLzV5MjhHL2tQb0Q5cmQrL3dOMll4SWtPemdsWlhVNXVYdXUxZGtuWXovVWZteHZzcjBvNnBZSitETVpTNzQ2V2RGZU9nL2F5V3hUa3A4dy9RcWJPdkcxMVpUOGNvK0k1bkNrVmM2OEVqdDE1Mm5CL0Ixc2JmSlJZVkJxTC95UnU3RWRXMnY5Z2lva2M0L3dNaHZkR3hzN3VBOGJTWGkvSWZaaWFJL0JmcHoyNHhIczE0Mm51VUNTSGJHNUlLUmRGdjdFVGFmMUZXV1RUeFZ6MitDY1Z5M0o3YW5ZcXJYRTNOV2IyTWpkY2RpSGlhZGZvTmpxTjcxTzhMVEFMb2k2Mk5na1B5UCtYdm4wcjN5UERmVTErNkxDS1RnV3U2dE5qMjVTeHYrRVhkaTF3VWF1S21JWEpnY3gyTGZ0bTdGdjdsL1lnZGdXYkd1U25FMjR2VDMrWjI1RkZ6WTlFcko5T0JxYjlkNDN0OXpDM2lEeTNZWnRYQTNGTGd6QkgzRk1TbDZBM1ZQeXp6bjNZbE9UdkUzMmM3MXQxbjg4c3B0Tm5wbzRISnVtZnBZbHAxanJiRHJ4OHRpVVJEN2k5VEUybU5NOFBhRjJ3ZVpDUDJOVFE3ZVVsTXFla28yeWcyZkZCWEhzblRnZzFHQTF0cEZ5cmVzZFAzYzh0dUZPSlU5Tzh1OThrbHF6VWxwb0FMWVcrUkpiR2pha3JIa1kveHZSL3ZsSTNxTU1ybXNpT1I1L3ZVV2VjMDN2OFZpb2NDQzJOMm1Gd2NGbGlLdjMyWlRIeGdLWjJOQmtyb2ZuNGt2SytOdGRxczR2T0NSMHlPdHpzV0d1NjE3ZG5kaUVPaG1ibXd6RVlCV3E3OExMQ0oyRWJaMmRpZTFNNU84M2pUTWl2dHVrcEtTNFBZMTFEWkxxZWRCdFluR01wejN1TGJDNVlZblhISEk1MnpyamhZVGtObkJzdzJZK0hKb2Y2WWtVK1Z3eU1XWC9QVVJjNzJjenNRVkRIbGkveEZoVjNuTXZKcDl2ak53M3V2L0YrRUpQdW0vZkN4OTdQVXp5L09JRG5zQU9rWmVWQjVMYStnUEdxak1mcnlYd01EWjBOQWliZVRUNnFLZWJkRmpJUTM2UzE2SS9kdDlobCtBVGJDQzJtcHhvMFJ5REZkckxrb0JNcE1xVnZJU3RQRG55bGRjZDdPRVlod01EbzRNL2c3M3Z0Z3RXL3NiTGJvOExNRmdwdWFRVHFkdXpiS0tsb3pIQkhoelVjZHZyNVcrM2hKWGJSaWo1c3B2a2plVDdrRmY1UHNEenVaeEp6TWpSeEdNWEcydGpieEU1SFVjR2VtTURYOXlLQ1piRUJpSmt6WDBZeHFyMnRkUWU4Sjd1OVN4R1lCdHBYZWVIVkRQYU81ZHZrU0RiV013bVljZFcrekJlaE5RM0NlMmx5bEFEcitsRVl2bnRZbXdqYVJqYlg2NVhXUnliMVRKVmg3Zzk1UElLS3ZzdlFwNnpmV2FpZWlKVmI4bzlWK1FUYkNMbjE3M1lVWFJjNXY0a3ZyQWxsY0t1clRwZ3ZBQjVHNWVkOFE5a0FVa2pLK0thWGt2dW0wUkhsWXYvQVczSHdWbE53dmdBbkkrSUt5Slp0WjhrNTZtcDllVm1QTWxjTGZRck5rSitpbnR2ZlVKOWRYci9lSUx0ei82V3hKMWR5NWNlRmtxOTlWK0x6VXc4N2pidzdSVzhzSjNiYXV0YWJPQ3U2Mi9ZU1pUSzRmQ3N5bUo4SUM0WGs4cStKSm5lamJUbDk3dVhkUnJqc216OWIyemdxcCthdDF0VitOUDlOQXdQaUo5NmxTdVRZZGdhV3htc3U5bEM5UkZlMitZMWJHTDFJc2E3eVpXZXI5RENwYmFvNm50L1ZieUFsY3hURGtrNFhvR3hJYm9ITDI3ajh2NGo4NGh0c3NGYjZrbm9lS2tQNWZsMExnbXFTekRjQWRuTmRoaGp3L1E3WGgyNWJQeVJlTUkyeVZVeGU2OFFuODd0Sy9XMDZnMC9LRWVpZVBaTWJHUDRHR05ENWZLTzZGYkd4ZldEWi9hejdDU1hManpMSkl5NzR3RzhpTVVPRExjaksvbjhONldjVzEyK0YyajVBeThUT1Z1OTExSUoxOTl3aEJZdlk3Z1NmK0JsTE53ZnF1N0RKZ2EzVjJERlhGZjg2ZXR6Qll3bUZCNENyZ1ovTi9CKzRJVU1ubER3STRiYmtOZEEzZGtHNzdsVWtHcUlEY3dXWWJUWXBHS1J0R1Z5RFk3UUlxeDNGUDcxNkRvVlF5cWJhYy9CZFV0a1lyTmc3Mkt3MEN6ZjlhZkM4aHNPMGVKNERGZmtlTHlRaGRza0lDc2J1UW1EUTNjaERzSHFJb3czWWZsb0ZtT0U1UjRqUTVjM3N6RmFtVXZ3VW1ibll6UWdwdzJORlpXWERwSExJVURmWUx6aGJZd1ZVYmZLckFyLzB3OXZ3VEFkTDJWUkdzT3RTT01yTVZhRHkvajBRbE9NTjNGNVFDcDBJYmFMSHMyMFovL0xRWkg5TFluRVR4aHRWUkxqRFlyM2pjdHhLV0pHYmhla1NJN0pIY1h1QWNkbG1jMjVPTHdhZkJhQUo1eVR0RE9KU2FBUWtMd3llcXdIclp4YTVQd3dmdzgrMFFlN0dSaXQxQXE4bkJuUEFDSkhYRjZQc1ZxNFZHc1FsMTZYS3JRdlh6cEZIMUpxSTVGNEZLT1ZPZ0V2WjNZT1JsdVE3Zm9SUFExMHdYRllpQ3VFdVMrVFJ2VHQ2NExPUVN6RGFNVWV3d3VhMFlsSFVwR3lKc1pxUW1zNk44RG9JbTlocU4zWjVLMHNNclJZV05qSnU4dnhnbWJOTU5xTUxDMld3MWhOeUl0ZUlwSG9nK0dGdnNWSXUyN1lwaGg0QmdkcDFrbGx3cWlUVzhqOGI2SVRXeHdrbi9jek1GWVgrcFlvTEh4Q3Y2K1R1cW9yYUtnT3lZZVNXVEVLaW56akpCSVpHRzFDQ21SRlZnbVAzbkl1d2VoQ2l6SFNKdnhmZ3crMzRTak5naFREa1RNZEwybkc5ck9SbDlqb2NwM29FVitpRllOUE1SRDlmQ00yS1Fib2hQY2pHQjBDa2xhVFNKQWFNK1N4Mm4vTnNLQks0RkRNUk1rZXJDSmRra3ZXY2pSb3J2RTRqQTRCS1IxQXo0QWl1NnIwbmJGamN4R094VVNVMERvWEE4RVJQaE1ha2NkeG1DWS9ZM0FvTnVCbFRTN0hZQU9HbW1Db1Jpd0ZOeGVEQzFUQlFPQ2haSkErNDNHVVpub20wbWlSTHVFUndhbmllZHBHR0tzVHEwd3NXRFU0QnVQQUZteFFIQnpGVVpxMXcraFF2SXFYTlJQbVNqNkVrWVllR0tzVDI2SDNPUWJuZXhyanJQcnFPUkxSSTdaWUpIeC9WSXlkK2lyTWtMZ0ZJdzE2dm1FRjdzYlJtQXpDNEFLTk1OQ2lNNFlYQjJrNFNqUGpxSzF3MGJ1ZWFHMlFQQmo4aWJFNnBaS0hkbEVaRG41T3U4Uk9JZjNvYkxldWx4T1dCQ3JjNlVJKzhvMHhWaXUyVjBaUVlZanU1WFE2Z1R4NjdEQ2dPekE0TkdUMVFGajBkVFlHR21TMmdZYUgxVnU2SDRQenNmZEt1ZHFsdXRIWnY5TXhPalIwZzRoZ3ZZcWtlTFBNOFBCdHd1R1luSURCK1VpRktQbjZaRnJSNWJXdzF6Y05aNUhuQXRGWGZHMk1NNURKSHgzSXdWem5ZbXcrZWhxVzlxMCtNbGhkSU5FclFCall1ZmFDbHdxU2RhcGpvWVFnbXh2N1kydyt0dW9TN2UxVGhEMlZMY0xnRUxYRWk1czhoc0g1L29OeEJ0RmprU1prUzI4T3h1WmpKM01HcjJVZmd2TndsQ1kzQ1o0dHdzRVMvYWRqY05KQkRETm9xRlhMZkliak1YRXUzWGM5aHBrVXIrcGJCVWJpS0UyK3crQlFzWDg2NTNNS3lUcTA0QXRCbHo0NEhoUG5XU21XaytUOWhGc04ySGVyM2l5Nk4vRHlKbzlqY05KT0RETjRQR2RQdVZ3Y2tPRTlqRTM2RWNOTVhMZlFSK0FHOGpKejl0Y1lIYXJWZUgwenh4SU5aTHBFVlFWNHY4amJkZkpJYUJ0U1dpazNndDNNcmtqMXhVUTlEQTRaZXlOMXpQQW5kVXVqVHJRa0cyUC9nN0ZKSkZWNUljWVdCMndqSHNtZ0NnWGI3YkFIZy9PUWpaeFIzM0hJUzlJSEdKdFVEOE1Nb3VXdFNEWEFVWm80djhxRWg1Mis0N2hhY3hKR0dhTE90Q1RmUE00N3hjanR0Z25HRmdOc3ZVSC9Bak03R01ScFJ4S3BaUDhWeG1wR1hoSGZ3TmdrTXRjY1RoVzlZTmg2Zy82N1BVdUFjbnJESXlkUE9INjFhVVRLb1Q2UHNVbmsxcTl2cFZrZW1Sb1hKdVNIaDFRdGNUeEVpQ1QzUmxOendMQUtCMlJ3WHJFa1c4VENyZm5nRDF2TWI0dkJvV09KdDA2cmxtVEgrejBZcXhuWkMrNjhPWm5zeGlxR1gxVnM2a1Q2a0RxRm11SWdUQndtbFVqTjBza1lxeGw1eG5IZUJrejJSUDRUWTZQSFpuRkNQTFZiaU5Yb3Z3cURhUUdzdWhpcjJjTTRJSVB6cWRia2tMelJHQnM5VXBnbzhTNEdhM0FwRHNMRVlibUtQQk9SNGxkYWtGS2NpekUyaVdTYkN0YlRvL1FyanRHdzYxWU0xbUVkRHNQd09zYlNSVTZkbVVST3ZzY0JHU3BqYk5KaEREUDB4ZGpvamNFeEduU3ZOK1FqMDJDSE1KYnVISTQ0cllMbGpqcm5xcEFadytLMzVQQWNEdEhrWHhpc3hlYzRESk1yTUpqbDQwUlRPN0lJbVFRZmk3SDV5TlAwVGNWdU54NTVSb2prRVlkdlpiTm5lWk9pTXM1NUdOcVFmMWxCSGlqNTRJaTJEVWVIVERZa0xzTmdMZGdTaUgzNWlhU09Yb0N4ZWczRjhSZ0U1UVBJVjFWaUFBWkhqVHhSUkxVdmlSeERiSi9PMklzaGhvZ256WmJoZUF5Q0FyemtyU3J4RndaSGphU3BSVFh6eXZZNjJQWkFrakpXTGtjWmhveWRhaTA0dDRwTUFFYTlaY09HN0dlTHJLd0dXZkMycDg1VndnaUR1RENzRG16dFdIRFNJRm1yU2h3WmdkSFJJbXVFZ3NUWThKSFhrVVJGRENaMUdvZGhyRlovNFhCTUJDVVY5MkdjbVZOcVFJVDI0UGdNV3lOTGN5VmZuOE14bGhUT2MwejgwcVlERHNjZ0t0enpJUWFhemNUb2FKRWk0TmRockRaa2xkaFdxNGVjWEJMcHBCbDU5aEpPYWJOOWtZbGx0MkI0cEI3RThSbnNyNzY2dklSRE1kaU9QU012Nzk4L2pjRWFzVytxa1JoY2dOZkhjVTQzamNnMkhKMkovaVN1UW1RWklYRU14QTdlaWhFR1VVRmhEVWJ0d3NHWUNLcWNzRlc2UkNMeExJWkg2VFFjbmNsc0ROYUcxVzIxRmIwbWY2WVJIZ20yQmNkaXNoS0RDOXlBZ1ZZTml0TjdGVGt0WHJDZW9nVXBobWRMdXV5TEVZWUl0ODJTelhpSkp6RzR3Q2dNQk9Sd1BlMkc0K0FNNFozZDZ1NXFISXpoS1l3bHBhaVhZcXcycFBoS0luRWlSaGVZZ29HQUhxS2pHVG1VVFZDUFJvdU5PQmlETGQyZjFFczlCV08xWVpQZmlWb1lYWUJWS2NpenpqbjlLeExrSUFUUm83OE8vOExCR0d3WlRTVGYwbm4za2daWDRVak1oSHZWcW1Ja0tqNVRPWU54YUNiT3UxVDFJR2w5aVZNaGx0eWRuRE43TmFBSHFRdVhLOS9EU1BRUHdZeXpmdmZqMEV6c09WUDZWTWJCbUZ3S3NaTXd3QkQyc1g0aUpCTW5rVWg4aXVHRlNFNWFBVUZKZHYzSUZvRklEMEpJSVpNeldGcU9KQXlLejAwTkZ6bEN5eWt6cEJDcDJGS2doNjZTMDI3SXVSdlJyaEJ1eHVFWThLK09iS2VKYU1xTXplR3duSVBmTU5ST2tNaWozU3djbUNIYVRVbWtRZ2d1OUpDRHRvUlBFNkZhelE2T1NleHlMQStWOUN6RzJxMHJKbXZrWkw2a0JzWnF0UitIWThDdGFlUUd2eEZDOVNCUDYvekR6REpIQytXa1lxdElrTVVSUWE2UkpxUVdJTTVva3hLMzB5QlVDeklabjBmNGFPenlMbGFvQmJhS0FsdmlYSVBCV3JYQjRaZ010b1l1d0o4Ym9uaE9heU0rZUMyUCtOR1l6b0ViK2hhSGhZZDNjRlFtemx2R2RHRm5mc0VPSTdJaUtrcVlDaE9aeU00aldtN0ljd2lESFVXODZTZnBlQnlVb1NIR2FrYitFZUZQanR3MjczekdHcXJCdVRnR3ExM3M3NUhNUVpnOWl1MzBJeFU3STNrOE1DR3J5MURONnNXL1k0QkIrL25SNUtFK2liMXlrTFArTFA2TE0xbjYxY0F4R2ZUWGNMTWlwUkJxUW1oakRERHNoZEN3MVNiWjBua1dPaFQ0S2NLbXl5MnVkcWoyb2hlcHQvY1N4bW8yRVFka3dCTy9TTnIweVJBYXNyU2VPQUFnbnZ4eld4bTE2TDhiMjJwRzZ1clMvMFVOeUh6d3J4Qkt6dFdiQ3FIaEdrV0tQeWJ4dDd4Zk1GeHNBcmJWakt5cENJNFYwNFpVYU1NM1duTFlsaTNySzFUazd6QmZTV3hoUWFiQWJUS3dzVjQvNDNnTVVTL2drMzEyV0NTSEZJYlhXcFBySHJ3NnNtM3RzWnFQOFVRbi9oa00yWXM0SEpNSTg3eVQydUdBVEtCTzJGVDh1VUhuaG11Mzd5bkhDb1ptTWlzT1JSYVd4ZVlhc1pwS1VTK0pzQlF6ZURRa3p3WnpySkZoSWk4YUJicGhFOEIyanRzMUxJM3Q5VGtPQjJQb2g3SGFrVjB2eDFralNlTGNMbTM1SytUZ2wwTC94amFBSFViZ29IRjBDK1hrVC9WcWpOVnVOQTdKQU4vdmJGZUpwZ0pvNzVQS3RJVUVwVTJLc0ZVV1IwdCt3UzUwSVFldjJQWVNhSGNIRHNtQWFmUmt5N1dlbDhQZDdzODNpZmJZQ0IyTExWemwybXErYUVKZVIwaldpQ2JrbUVHY25LeVBBUVl0QmREYWtNSVVoVzUyZmRzZ05lbEUvblF1MEI0Njh2NllpYkhha1ZVZlBFNklsQWZXa1dwWmtoUnVLR0t2ZW9uSU1UaENSMnFJOHdsRFJOYUR0bU9zZHVUZkVYYzAxc0VBZzRZY0JKSXNiOERQdW9NSjJFYks0U2cybEQrT296QzB4Rmp0VHNZaEdmQUJqT1RjZlFpaHluMGhsYmEzV2FKR0ZYbW9ZM3JWeG83Q1IxWUhGMkNzZHFSKzhVOFFlZ29HR0k1VWdWakZxcEhKZHhPWHFiOGtzc2hQOVJ5SVBZV09IRlFWYmVKb250dHhTSVlORU1wbW1jUDlDeUI1S1dadllqc0hYMk1qYVgrK3VSbzdDeG1aY1dxSHNkck54aUVaeGtCb0t2a2ZzUldiVkdnZ0tkbGdoaHQ2SEoySHJUeG9wdm05L0dZY2dFSC95WGlJbEdqTHhWaVM1MXNIWTlXUnZOMGtmbm9SV3pvaHozVHUvaGlDM1lXSzVMaEc4cFpuTVFLSFpJSUxhVmtZWUJBVXZ3K3VKU21jYnRGaEd6WjFST29leXZoS1l4RXA4cXQ1QUdNamNBUUhaY0FWS0hMS1BlN0NVbVFLU1FLeWVsRHk1SGFmTDFWRnhyVEdIa056RFY3YjBCVmpJMEEyMHVJS1ZEVU1NTUVQbVJJSGV1QmxoR1IvbjJSYmg1eE9yK2pLc0NZRm9EQlhLZ3JrWU1KM0lIUTZCcGlFa1BGVTRqcThpSmpzaHRncTJOQ0hJL1AwekFhU1l4eXV4TmdJM0lXRE11Qkx4R0R5V3NVMnBQaHlKbmtVdHptS3JVWFdZa3NUa2xRTnJpc0gyMXhEc1JRdmE0amkyR2hFemtPNkVXTkpWb1BVdTdDOHRhVHF1OTA4YkM3VUFwc2FIbWczR2YrVDJIY2E1dnpKaEd1VUZVY0xrYm44dFJoTHFuTDFWZm1DK0IvSm1ac0NRN0c5R0VsMHZ5aGxGRm4vUjUyeVFuKy9JZ1hIWEpOSE5DQTM2T014dGpkR21LajdkL3ptUyt5Yms3L2ZwS1NRcCsyc2xKVHpCdUYvSkhLN2hWeThueFNXd2ZYbktKRGo0bXdQdksweHdrVFIzcXJ4TFVnbGJrY1ZzQXVDUGQ3bjVhMnQ4ZlMyZmxPdm5XRStKcE1Fd0QwWUd3RlNMY3lXM0RLRnZMdlB3bUEvM2lXakVmQzBEWUh0cVVvV1diaDlHdjVucmw3ejhBNmJJZmQzM0dVYkJaSm1adCtPUmg2STVnU2V5VGxtS2ttQUZ2RldZNWs5L3VZZnFkdVdURTg0YXJ4OFBGNUZFVkxqc0RoOGNNaTVQZlkwczZjd3hPUWdCbnZTdmZUclpHbEc1QVdQUmRCSmRzWWZCU0hIZVhuT1NYcXdiblBYaEZVL3lBZkh3K3RBYU1pYlVtK01aUS82bnA1UlFaVnk1RzJIK05QanFaUmtvMUxpeDhLZ2Y3Tmp5UVZ5SnJhMEhYOGJHRGt6dFRoOGNEN0dRUm0reGRpVTgyN0NHSVBmN1p4WGpDUlRTZFF5cnljMmtiTEJwdS9sVkhLU3VWak84c3FXYXdWSEhzaDA1SGk3K1FFSFpWaU9zU2twck1BSUxtMUpxRkp5T0QxWmxmcmQ4L1R0VDlpRmlXa2YzdzAxU1NZTThjL1hkcWFaTHhkUU1mL2drRDM0RGhYVDJRNWNqNFU2MjJWMHBLZXF1dkYrRUFCWk5ZU0RSY3RlakQrWDFHL1Fid3RZVlNjdlNJNjNSRkorNk9iaG9BelZNWlpPU2lWV3NNSjdGcHNXYkpsRjFyMWtkUEN4UnQwRk96RjUzUnI2RHBsNGNET21ZeXNsczZIRi9JTkR0Z3M2ZkZWVkpTV2JaVjZOMDlhTzNQTUllYmVSVlJmUERKWEJOb0xpbnJ1OS9oN1hDLzI1NDlreTcrRUJQQjZSMHBIRjRXQWtzbHZLYVU2V0ZJbEt6QkJsYzkvUWR2cTdyYjU5Ni9kOUxyWDdwTGx0RUhkRWprNTNPQmwxRlB0V2x0UGo4VHBuVlBLZkhVeTJ2QldIRHc1NXE4TE40M25JSVpGNW1Xa05QMnp5eUk3K3YrK1pNTytsT2hQM2ZEVDV1L1U3bXY2aDRBNWo4ZGk3T0NvcFpNWXFrWVBCZVhscnBKS0hCMGR5ZG5SZVRqNUFJOUxTVzFXb3N6RzdKNjRwa3c5T2xNY3FGaUxsSSszek9IeTVTcFBEL3NvcTc4Wit6QnluWXR0NlhHMTFrZHV6NTc3czdJMVpIVE16TTRkblpXVnR6TTdPenM0eGxsM3hCbC9SMHRxaU9LeFZ6Y1JCR1p4eStsUFYvQm42TjBmaVNjb1JyY1R2bkY0em9yemZ0eXMvOE5OUUZnTU1HQm9GVXE3Q2NiTlU4Sy8rUU9yZzFnczVVd2FRaElwRTRrN1J2Ry9yL2hnYUhpeVdUajQ0UmRQY0VTTDdDR3huaitlSjlMdHFCVlFKazNTUUZOcElncGR4azdjelZUK2hDWFdBU3pmSEFFTngrT0NRRTVnZHk5OUYrRjNWeUZmT1Q1Lzk3dHZGUzJFamswcis1N1k5Z2lSSzhzR0o1b1F3SzVKcFlNdkhTZUx2VlNHYTdLZlErUnNrdzdISTkwOWpNN1BMampiQkJ1R0FtZ2xrMDJsbyt4ODlJS2NyT2xmYWx6NExRYTJMZkpUaWEvUERQN0FiUjI0bmFsUjlLOEJFc2p5NHc1TWRHUmRZSXlOQlpraS93ZGg4MlJpbndSL2pjQlN1bmg0bnZWUENQWlZvTVQvSVVZMG5yTmNrMjJPYVdDTWo4VElPeWlDWVp5T0hZWWNrcHptT1FZTDhvOG41Mk5UQnJSbCtrei9rd1kyUEZOYTQyQm9aQ1pLdVdRbGo4NDNRL0hnODV3Q09RQXJKOVFaZHNLbWozZFVsaWxjR3NzSjZRVkpZZmFVMU1oSmtVMEV0akMxQWRyV3AxeENYSDZYSlBkOGtFbDFsRnlQYjFxR1RRWUhCRVpXWDRjOE5qYXlSa1NDM0Q5RmJ6QWd0ajRwSmg3eG4zUlFoUnlwWmZJNE54V3ExSUNlQkIzZXM1V0tzbExkVUxhQnc3Y0l4R1VTTDNTbEhNVElrRDh2V0VuQTBXUEwrSUZkWXAwQmFlUS9iUGIyQ2todmY0ODhOL3BiclZEb0xoMlFDeDhjWU5wRk41TXAwWFNWWjhrWW9FN3QwNURWRllVbzVqM3V2NU1FYXowTDh1YUdQTlRJQ20zQklCbHNwTndPWllsRGtydTNCNzhhM2tMdXBvU28yYy9YUUlzOWJhT1JBTGZzcjhlZUdvSDlUd1YyQlF6SlkwM0N0U1BxWENoOWhoUlYvWklwcU8rVEhTcWpVV2ZKNzBCTTRNSTVrTE1vVTVnMFgyVTNOcXZjOEp6T1Q3MU4yZVdYYmF0MGZaWDNQd1g1UjlqdHlvTFkvbDFzdlFTWXdQN05HUnFITWdKZjJmRGRqMlBuMkp6RmF2V2R4U0pNYXR4M3c5S3pxZ3B3Y1dlQmViT0xCN1k4cWZsQmVhWjBZSUdjNVJIZUlsdDFaMjlvc0tOSDh0eC8rNnArOStWQ2pSQ0xSRkNNczJINEhuenIxSDVlL2dWc2Rrb3FmWk45ejZNbXAxV2JPd1M2RHNNNmNrVzM5OXQzWnhjV3A0OTJldjBiaS8wd3dMMHd1NVhtRG5RUitwRjQ5RFBkdVZLdkQ2aDUzck8vakRsbTlmMjk4ZWZ1UDNxcGdMd2Z4LzhuUndCVThDeDJaa1NsWUZ3c3NsZTNlM1BBY2h2dlNmVzJOYVYyeGIxK3NXZDduSnYvYkF6OHZXZEdyOC95ak8xc1B2RmJWWHIrSXBiTU53YkxHcnUreUZEdFdhYmY0QVhtMHdnMjd0VTd2S0Z2S201aGc3YlRjTjFlOUdyaDZUSEhVSnpQWVI2ZGhzeUZCSGs3bHJCWVZGTnpSSFVNRGVxZEZkc0NOWTE5aWwvK3owdmd6aE5BNUwvLzE3VUZkMDUvTytmWFhZNWdLcTVkdWYyM0dTcnlVdEdIWTMvK3czbXhUc0lPR2w2dzZzUGR0N0NWY2krd3pMdjk5SG9QVXVTWjl5OHlYZlJXODZLSDZyYkpZKy9xcUp6NmE5bnZkK24zRk0vd1ByTno4OE1ZSnYyVjhzT1o5YkszRnRmdXROUTdHbkt0eXRzalJpRXBsNTIyc1A4WnlXVGRqbHduM2UvNXZHeldsVDlYYTZRZExqaHN5WVAveThsc3FqdHY1eTVtbnBDKzlWL01OeGxHSnYvNHMrUFgwN09oM1Q1OFBxWE5idTMyQU92V3NmM2g0aFZicGFXR1dNSTBGc0dscFJ2VVRLa1gxS1U1TlM2dWNudDR5STZOM1ptYm1nWXlNakpMcDZlbnBhV20ybTh6L0FkcEhGS1pTUTI5Q0FBQUFBRWxGVGtTdVFtQ0MiLz48L3N2Zz4K" alt="ADK"><i></i><b>대기 신청</b></div>
+   <span class="step" id="step">1 / 2 · 방문 정보</span>
+   <button class="square" type="button" data-close aria-label="접수 취소"><svg><use href="#x"/></svg></button>
+  </div>
   <div id="identity"><aside><h3>이용 안내</h3><ol id="guide">
-   <li><i><svg><use href="#person"/></svg></i><div><b>방문 정보 입력</b><p>방문 유형을 고르고, 원하면 신청곡을 미리 선택하세요.</p></div></li>
+   <li><i><svg><use href="#person"/></svg></i><div><b>방문 정보 입력</b><p>이름과 학교 또는 소속을 입력하세요.</p></div></li>
    <li><i><svg><use href="#bell"/></svg></i><div><b>대기 번호 확인</b><p id="guideNote">접수 후 발급되는 번호를 기억해 주세요.</p></div></li>
    <li><i><svg><use href="#qr"/></svg></i><div><b>QR로 입장 인증</b><p>호출되면 ‘QR 입장 인증’을 누르고 입장권을 보여 주세요.</p></div></li>
   </ol></aside><div class="fields">
+   <div class="formBody">
    <h2 id="regTitle">방문 정보를 입력해 주세요</h2>
    <div class="choices" id="roles">
-    <button type="button" aria-pressed="true">학생</button><button type="button">교직원</button><button type="button">기타</button>
+    <button type="button" aria-pressed="true"><svg><use href="#student"/></svg>학생</button><button type="button"><svg><use href="#staff"/></svg>교직원</button><button type="button"><svg><use href="#person"/></svg>기타</button>
+   </div>
+   <div id="extraInfo">
+    <label>이름 <small>필수</small><input id="name" required maxlength="18" placeholder="이름을 입력하세요"></label>
+    <div class="groupParent">
+     <label for="group"><span id="groupLabel">학교</span> <small>필수</small></label>
+     <div id="groupRow"><input id="group" required maxlength="40" placeholder="학교 이름 입력" autocomplete="off"><button id="schoolOpen" type="button" aria-haspopup="dialog"><svg><use href="#search"/></svg>검색</button></div>
+    </div>
+   </div>
+   <div id="seat" class="pair">
+    <div><label for="gradeButton">학년 <small>선택</small></label><select id="grade"><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></div>
+    <div><label for="classNoButton">반 <small>선택</small></label><select id="classNo"><option value="">반 선택</option></select></div>
    </div>
    <div class="songLabel">신청곡 <small>선택</small></div>
    <div class="songRow">
     <button id="pickSong" type="button" aria-haspopup="dialog"><svg><use href="#music"/></svg><span id="picked"></span><svg><use href="#search"/></svg></button>
     <button class="square" hidden type="button" id="removeSong" aria-label="신청곡 삭제"><svg><use href="#x"/></svg></button>
    </div>
-   <details id="extraInfo"><summary>이름과 소속 입력 <small>선택</small></summary>
-   <label>이름 <small>선택</small><input id="name" maxlength="18" placeholder="이름을 입력하세요"></label>
-   <label><span id="groupLabel">학교</span> <small>선택</small><input id="group" list="schools" maxlength="40" placeholder="학교 이름 검색 또는 직접 입력"></label>
-   <datalist id="schools"></datalist>
-   <div id="seat" class="pair"><label>학년 <small>선택</small><select id="grade"><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></label>
-   <label>반 <small>선택</small><select id="classNo"><option value="">반 선택</option></select></label></div>
-   </details>
-   <p class="note" id="identityNote">안내 화면에는 이름과 연락처 일부만 표시됩니다. 응대 종료나 접수 취소 시 신청 정보가 삭제됩니다.</p>
-   <button class="primary wide" type="submit">다음</button>
+   <p class="note" id="identityNote">안내 화면에 이름과 연락처 일부가 표시됩니다.</p>
+   </div>
+   <div class="flowBottom"><button class="primary wide" type="submit">다음</button></div>
   </div>
   </div><div id="notify" hidden>
+   <div class="formBody">
    <h2 id="notifyTitle">호출을 어떻게 받을까요?</h2>
-   <div id="confirmSong" hidden></div>
+   <div id="review">
+    <div><span>방문 유형</span><b id="reviewPerson"></b></div>
+    <div id="reviewGroupRow"><span>소속</span><b id="reviewGroup"></b></div>
+    <div id="reviewSongRow"><span>신청곡</span><b id="confirmSong"></b></div>
+   </div>
    <p class="note" id="channelNote"></p>
    <div class="choices" id="channels">
     <button type="button" data-channel="none" aria-pressed="true"><svg><use href="#ticket"/></svg>화면만</button>
@@ -809,20 +1111,21 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
     <p class="note" id="privacy"></p>
     <label class="check"><input id="consent" type="checkbox">입장권 및 호출 알림을 위한 연락처 사용과 수신에 동의합니다.</label>
    </div>
-   <div class="actions"><button type="button" id="prev">이전</button><button type="submit" class="primary" id="submit">접수 완료</button></div>
+   </div>
+   <div class="actions flowBottom"><button type="button" id="prev">이전</button><button type="submit" class="primary" id="submit">접수 완료</button></div>
   </div>
  </form>
  <div id="issued" hidden>
+  <div class="receiptBody">
   <h2 id="issuedTitle">접수되었습니다</h2>
   <div class="pass"><div><p>내 대기 번호</p><strong id="myNumber"></strong></div><img id="ticketImage" alt="1회용 QR 입장권"></div>
   <p id="mailResult" aria-live="polite"></p>
-  <p id="receipt"></p>
+  
   <div class="shareActions">
    <button type="button" id="shareQR"><svg><use href="#share"/></svg>iOS / 퀵쉐어로 공유</button>
-   <a id="saveQR" download="ADK-ticket.png">이미지 저장</a>
   </div>
   <p id="shareHint" role="status"></p>
-  <button id="done" class="primary wide" data-close>확인</button>
+  </div><div class="flowBottom"><button id="done" class="primary wide" data-close>확인</button></div>
  </div>
 </dialog>
 <dialog id="songPicker" aria-labelledby="songTitle">
@@ -850,7 +1153,7 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
 <dialog id="manage" aria-labelledby="operator">
  <div class="bar"><h2 id="operator">운영 관리</h2><button id="lock" class="square" data-close aria-label="관리자 잠금"><svg><use href="#x"/></svg></button></div>
  <div class="deviceBar">
-  <label for="device">이 기기의 화면</label>
+  <label for="deviceButton">이 기기의 화면</label>
   <select id="device"><option value="kiosk">키오스크</option><option value="board">순번 안내 화면</option><option value="admin">관리자 기기</option></select>
   <button class="primary" id="switchDevice">적용</button>
  </div>
@@ -871,7 +1174,7 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
  </section>
  <section id="setup" hidden>
   <form id="preferences">
-   <label>반주기 선택<select id="machine" required><option value="tj">TJ미디어</option><option value="ky">금영</option></select></label>
+   <label for="machineButton">반주기 선택</label><select id="machine"><option value="tj">TJ미디어</option><option value="ky">금영</option></select>
    <p class="note">저장 후 새 신청자는 선택한 장비의 곡을 검색합니다. 이미 접수된 신청곡은 그대로 유지됩니다.</p>
    <label>부스 이름<input id="booth" required maxlength="24"></label>
    <label>환영 문구<input id="greeting" required maxlength="80"></label>
@@ -923,11 +1226,11 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
  <form id="editForm" autocomplete="off">
   <div class="bar"><h2 id="editTitle">접수 편집</h2><button class="square" type="button" data-close aria-label="편집 취소"><svg><use href="#x"/></svg></button></div>
   <div class="pair">
-   <label>이름<input id="editName" maxlength="18"></label>
-   <label>방문 유형<select id="editType"><option>학생</option><option>교직원</option><option>기타</option></select></label>
+   <label>이름<input id="editName" required maxlength="18"></label>
+   <div><label for="editTypeButton">방문 유형</label><select id="editType"><option>학생</option><option>교직원</option><option>기타</option></select></div>
   </div>
   <div class="pair">
-   <label>학교 · 소속<input id="editGroup" maxlength="40"></label>
+   <label>학교 · 소속<input id="editGroup" required maxlength="40"></label>
    <label id="editSeatRow">학년 · 반<input id="editSeat" maxlength="15"></label>
   </div>
   <label id="editContactRow">알림 연락처<input id="editContact" maxlength="160"></label>
@@ -943,11 +1246,20 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
  <section id="scanPanel">
   <div class="finder"><video id="camera" playsinline muted autoplay></video><div id="frame"></div><svg><use href="#qr"/></svg></div>
   <p class="note" id="scanHint" role="status">입장권의 QR을 카메라에 보여 주세요.</p>
-  <div class="pair"><button id="upload">QR 이미지 선택</button><button class="primary" id="retryCamera">카메라 켜기</button></div>
-  <input type="file" id="qrFile" accept="image/*" hidden>
-  <small>USB QR 스캐너도 사용할 수 있습니다. 카메라 영상은 기기에서만 처리합니다.</small>
+  <button class="primary wide" id="retryCamera">카메라 켜기</button>
  </section>
  <section id="scanned" hidden><i><svg><use href="#check"/></svg></i><h2>입장 완료</h2><strong id="entered"></strong><p>즐거운 시간 보내세요!</p><button class="primary wide" data-close>확인</button></section>
+</dialog>
+<dialog id="choiceDialog" aria-labelledby="choiceTitle">
+ <div class="bar"><h2 id="choiceTitle">항목 선택</h2><button type="button" class="square" data-close aria-label="선택 닫기"><svg><use href="#x"/></svg></button></div>
+ <div id="choiceGrid"></div>
+ <button class="wide" id="unsetChoice" type="button">선택 안 함</button>
+</dialog>
+<dialog id="schoolDialog" aria-labelledby="schoolTitle">
+ <div class="bar"><h2 id="schoolTitle">학교 찾기</h2><button type="button" class="square" data-close aria-label="학교 검색 닫기"><svg><use href="#x"/></svg></button></div>
+ <form id="schoolForm"><input id="schoolQuery" type="search" autocomplete="off" maxlength="40" placeholder="학교 이름을 입력하세요" aria-label="학교 이름"><button type="submit" class="primary">검색</button></form>
+ <p id="schoolHint" role="status"></p>
+ <div id="schoolRows"></div>
 </dialog>
 <dialog id="keyboard" aria-label="화면 키보드">
  <div class="bar"><h2 id="keyLabel">화면 키보드</h2><button type="button" data-close class="square" aria-label="키보드 닫기"><svg><use href="#x"/></svg></button></div>
@@ -960,19 +1272,16 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
 const ticketSharing=(()=>{
   let file,active=false;
   const button=document.getElementById('shareQR');
-  const save=document.getElementById('saveQR');
   const hint=document.getElementById('shareHint');
-  const fallback='이미지 저장 후 사진 또는 파일 앱에서 AirDrop이나 Quick Share로 보내세요.';
+  const fallback='휴대폰으로 QR을 촬영해 주세요.';
   function prepare(base64,num){
     const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
     const name='ADK-'+num+'.png';
-    save.href='data:image/png;base64,'+base64;
-    save.download=name;
     file=new File([bytes],name,{type:'image/png'});
     active=false;
     const supported=!!navigator.share&&!!navigator.canShare?.({files:[file]});
-    button.disabled=!supported;
-    hint.textContent=supported?'공유 창에서 AirDrop이나 Quick Share를 선택하고 신청자 기기를 확인하세요.':fallback;
+    button.hidden=!supported;button.disabled=!supported;
+    hint.textContent=supported?'':fallback;
   }
   button.onclick=async()=>{
     if(!file||active)return;
@@ -980,15 +1289,15 @@ const ticketSharing=(()=>{
     active=true;button.disabled=true;
     try{
       await navigator.share({files:[file]});
-      if(file===current)hint.textContent='신청자 기기에서 입장권을 받았는지 확인해 주세요.';
+      if(file===current)hint.textContent='수신 기기를 확인해 주세요.';
     }catch(error){
-      if(file===current)hint.textContent=error.name==='AbortError'?'공유를 취소했습니다. 입장권을 다시 공유하거나 저장할 수 있어요.':fallback;
+      if(file===current)hint.textContent=error.name==='AbortError'?'공유가 취소되었습니다.':fallback;
     }finally{
       if(file===current){active=false;button.disabled=false}
     }
   };
   function clear(){
-    file=null;active=false;save.removeAttribute('href');hint.textContent='';button.disabled=true;
+    file=null;active=false;hint.textContent='';button.disabled=true;
   }
   return {prepare,clear,get active(){return active}};
 })();
@@ -1072,7 +1381,7 @@ const songPicker=(()=>{
       }
       matches=[...exact,...prefix,...other];
     }
-    byId('songStatus').textContent=matches.length?(value?'검색 결과 ':'전체 ')+matches.length.toLocaleString('ko-KR')+'곡 · 곡을 누르면 선택됩니다.':'검색 결과가 없습니다. 다른 곡명이나 가수로 찾아보세요.';
+    byId('songStatus').textContent=matches.length?(value?'검색 결과 ':'전체 ')+matches.length.toLocaleString('ko-KR')+'곡':'검색 결과가 없습니다.';
     list.replaceChildren();list.scrollTop=0;showMore();
   }
   async function open(){
@@ -1111,8 +1420,8 @@ const songPicker=(()=>{
       }
     },
     reset,confirm(){
-      byId('confirmSong').hidden=!chosen;
-      byId('confirmSong').textContent=chosen?'신청곡  ·  '+byId('picked').textContent:'';
+      byId('reviewSongRow').hidden=!chosen;byId('confirmSong').hidden=!chosen;
+      byId('confirmSong').textContent=chosen?byId('picked').textContent:'';
     },
     async describe({brand,no},element){
       element.textContent=label[brand]+' '+no;
@@ -1157,13 +1466,47 @@ $('theme').onclick=()=>{theme(document.documentElement.dataset.theme!=='dark');t
 const fullElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const requestFull=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
 const exitFull=document.exitFullscreen||document.webkitExitFullscreen;
-$('expand').hidden=!(requestFull&&exitFull&&(document.fullscreenEnabled??document.webkitFullscreenEnabled??true));
+let immersive=false;
+function fullLayout(active){
+  immersive=active;
+  document.documentElement.classList.toggle('immersive',active);
+  if(active)window.scrollTo(0,0);
+  requestAnimationFrame(fitKiosk);
+}
+function fitKiosk(){
+  const home=$('home');
+  home.style.zoom='';
+  if(!immersive||devices.mode!=='kiosk')return;
+  const max=document.documentElement.clientHeight;
+  if(home.scrollHeight>max+2){
+    home.style.zoom=String(Math.max(.55,(max-4)/home.scrollHeight));
+  }
+}
+window.addEventListener('resize',fitKiosk);
 $('expand').onclick=async()=>{
+  if(immersive)return;
   try{
-    if(fullElement())await exitFull.call(document);else await requestFull.call(document.documentElement);
-  }catch{toast('이 브라우저에서는 전체 화면을 사용할 수 없습니다.')}
+    if(requestFull&&exitFull){
+      if(document.documentElement.requestFullscreen)await requestFull.call(document.documentElement,{navigationUI:'hide'});
+      else await requestFull.call(document.documentElement);
+    }
+  }catch{}
+  fullLayout(true);
 };
-for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>icon('expand',fullElement()?'collapse':'fullscreen',fullElement()?'전체 화면 종료':'전체 화면'));
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>fullLayout(!!fullElement()));
+async function leaveFullscreen(){
+  fullLayout(false);
+  if(fullElement()&&exitFull)try{await exitFull.call(document)}catch{}
+}
+let titleTaps=0,titleTime=0;
+function tapTitle(){
+  if(!immersive)return;
+  const n=Date.now();titleTaps=n-titleTime>1350?1:titleTaps+1;titleTime=n;
+  if(titleTaps===7){titleTaps=0;leaveFullscreen()}
+}
+$('heading').onclick=tapTitle;
+$('station').querySelector('h2').onclick=tapTitle;
+document.addEventListener('keydown',e=>{if(immersive&&e.key==='Escape')leaveFullscreen()},true);
 $('helpOpen').onclick=()=>{
   $('how').replaceChildren(...Array.from($('guide').children,node=>node.cloneNode(true)));
   $('how').querySelector('[id]')?.removeAttribute('id');
@@ -1187,7 +1530,7 @@ async function api(url,payload,session=''){
   try{
     res=await fetch(endpoint+'/'+url,{credentials:'omit',redirect:'error',method:payload?'POST':'GET',cache:'no-store',signal:AbortSignal.timeout(url==='recover'?26000:12000),
       headers:payload?{'Content-Type':'application/json','X-Session':session}:{},body:payload?JSON.stringify(payload):undefined});
-  }catch{throw Error('서버 연결을 확인하세요.')}
+  }catch{throw Error('잠시 후 다시 시도해 주세요.')}
   const body=await res.json();
   if(res.status===401&&token&&session===token)$('manage').close();
   if(!res.ok)throw Error(body.error||'다시 시도해 주세요.');
@@ -1196,16 +1539,11 @@ async function api(url,payload,session=''){
 function render(s){
   if(state&&s.revision<state.revision&&online)return;
   const refresh=!online||state?.revision!==s.revision;
-  const first=!state;
   online=true;state=s;
   if(s.display)devices.board(s);
   if(!refresh)return;
-  if(first){
-    $('schools').replaceChildren(...s.schools.map(name=>new Option(name,name)));
-  }
-  txt('live',s.open?'접수 중':'접수 일시 중지');$('live').classList.toggle('open',s.open);
   txt('heading',s.title);$('heading').classList.toggle('long',s.title.length>9);
-  txt('welcome',s.welcome);txt('count',s.waiting.length);
+  $('welcome').hidden=s.welcome==='방문을 환영합니다. 접수 순서대로 안내해 드릴게요.';txt('welcome',s.welcome);txt('count',s.waiting.length);
   txt('minutes',Math.ceil((s.waiting.length+(s.current?1:0))*s.seconds/60));
   txt('now',s.current?pad(s.current):'–––');
   $('now').classList.toggle('blank',!s.current);
@@ -1216,9 +1554,9 @@ function render(s){
   songPicker.configure(s.machine||'tj');
   const waiting=s.waiting.length>0;
   $('empty').hidden=waiting;$('line').hidden=!waiting;
-  txt('empty',s.open?(s.current?'다음 대기자가 없습니다.':'지금 바로 접수할 수 있습니다.'):'현재 접수를 쉬고 있습니다.');
-  txt('guideNote',s.channels.includes('email')?'이메일을 선택하면 QR 입장권을 보내 드립니다.':'접수 후 QR 입장권을 저장하거나 공유해 주세요.');
-  showWaiting(s.waiting);
+  txt('empty','대기 없음');
+  txt('guideNote',s.channels.includes('email')?'이메일을 선택하면 QR 입장권을 보내 드립니다.':'입장권을 촬영하거나 내 기기로 공유하세요.');
+  showWaiting(s.waiting);if(immersive)requestAnimationFrame(fitKiosk);
   if(prior!==undefined&&s.call&&s.call!==prior){
     speak(s.current+'번, '+s.current+'번. 입장해 주세요.');
     if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('now').animate([{opacity:.15,scale:.8},{opacity:1,scale:1}],{duration:420,easing:'ease-out'});
@@ -1244,7 +1582,7 @@ async function poll(){
     if(session!==token||busy)return;
     render(result);if(session)renderAdmin(result);
   }catch{
-    online=false;txt('live','서버 연결 중');$('live').classList.remove('open');$('start').disabled=true;
+    online=false;$('start').disabled=true;$('start').querySelector('span').textContent='잠시 후 다시 시도해 주세요';
   }finally{polling=false}
 }
 window.addEventListener("DOMContentLoaded",()=>poll());setInterval(()=>{if(!document.hidden)poll()},3500);
@@ -1256,7 +1594,7 @@ for(const btn of $('roles').children)btn.onclick=()=>{
   $('seat').hidden=role!=='학생';const other=role==='기타';
   txt('groupLabel',other?'소속':'학교');$('group').value='';
   $('group').placeholder=other?'소속을 입력하세요':'학교 이름 검색 또는 직접 입력';
-  if(other)$('group').removeAttribute('list');else $('group').setAttribute('list','schools');
+  schoolPicker.reset(other);
 };
 for(const btn of $('channels').children)btn.onclick=()=>{
   select('channels',btn);channel=btn.dataset.channel;
@@ -1267,44 +1605,49 @@ for(const btn of $('channels').children)btn.onclick=()=>{
   txt('contactLabel',sms?'휴대폰 번호':'이메일 주소');
   const extra=sms&&state.channels.includes('email');
   $('ticketEmailRow').hidden=!extra;$('ticketEmail').disabled=!extra;$('ticketEmail').value='';
-  txt('privacy',(sms?'호출 시 SOLAPI로 문자 알림을 보냅니다.'+(extra?' 이메일도 입력하면 Gmail로 QR 입장권을 보냅니다.':''):'Gmail로 신청 직후 QR 입장권을, 호출 시 입장 안내를 보냅니다.')+' 연락처는 발송 접수 또는 응대 종료 시 서버에서 삭제합니다.');
+  txt('privacy',(sms?'호출 시 SOLAPI로 문자 알림을 보냅니다.'+(extra?' 이메일도 입력하면 Gmail로 QR 입장권을 보냅니다.':''):'Gmail로 신청 직후 QR 입장권을, 호출 시 입장 안내를 보냅니다.')+' 연락처는 발송 접수 또는 응대 종료 시 삭제합니다.');
   if(enabled&&btn.matches(':focus'))$('contact').focus();
 };
 function step(next){
-  $('identity').hidden=next;$('notify').hidden=!next;txt('step',next?'2 / 2  ·  호출 방법':'1 / 2  ·  방문 정보');
+  $('identity').hidden=next;$('notify').hidden=!next;txt('step',next?'2 / 2  ·  접수 확인':'1 / 2  ·  방문 정보');
   $('enroll').setAttribute('aria-labelledby',next?'notifyTitle':'regTitle');
   $('enroll').scrollTop=0;
+  for(const el of document.querySelectorAll('#visit .formBody'))el.scrollTop=0;
   if(next){
     for(const el of $('channels').children)el.disabled=el.dataset.channel!=='none'&&!state.channels.includes(el.dataset.channel);
     songPicker.confirm();
     $('channels').hidden=!state.channels.length;
-    txt('notifyTitle',state.channels.length?'호출을 어떻게 받을까요?':'화면에서 번호를 확인해 주세요');
-    txt('channelNote',!state.channels.length?'접수 후 QR 입장권을 저장해 주세요. 번호가 호출되면 QR로 입장할 수 있습니다.':state.channels.includes('email')?'이메일로 QR 입장권을 받거나 접수 완료 화면의 QR을 촬영해 주세요.':'입장할 때 필요하니 접수 완료 화면의 QR을 촬영해 주세요.');
+    txt('notifyTitle',state.channels.length?'호출을 어떻게 받을까요?':'신청 내용을 확인해 주세요');
+    $('channelNote').hidden=!state.channels.length;txt('channelNote','호출 방법을 선택해 주세요.');
   }
   $('channels').children[next&&state.channels.includes('email')?2:0].click();
 }
 $('start').onclick=()=>{
-  request=crypto.randomUUID();$('visit').reset();$('extraInfo').open=false;songPicker.reset();$('roles').firstElementChild.click();
+  request=crypto.randomUUID();$('visit').reset();songPicker.reset();$('roles').firstElementChild.click();
   $('issued').hidden=true;$('visit').hidden=false;$('submit').disabled=false;
-  step(false);lastTouch=Date.now();$('enroll').showModal();
+  step(false);choices.sync();lastTouch=Date.now();$('enroll').showModal();
 };
 $('prev').onclick=()=>step(false);
 $('visit').onsubmit=async e=>{
   e.preventDefault();
-  if(!$('identity').hidden){step(true);return}
+  if(!$('identity').hidden){
+    if(!$('name').value.trim())return toast('이름을 입력해 주세요.');
+    if(!$('group').value.trim())return toast(role==='기타'?'소속을 입력해 주세요.':'학교 이름을 입력해 주세요.');
+    if(role!=='기타'&&!schoolPicker.proof)return schoolPicker.open();
+    step(true);return;
+  }
   if($('submit').disabled)return;
   $('submit').disabled=true;
   const active=request;
   try{
-    const result=await api('join',{request,type:role,song:songPicker.value,name:$('name').value,group:$('group').value,
+    const result=await api('join',{request,type:role,schoolProof:schoolPicker.proof,song:songPicker.value,name:$('name').value,group:$('group').value,
       seat:[$('grade').value,$('classNo').value].join(' ').trim(),channel,contact:$('contact').value,ticketEmail:$('ticketEmail').value,consent:$('consent').checked});
     if(active!==request||!$('enroll').open)return;
     $('visit').reset();$('visit').hidden=true;$('issued').hidden=false;$('enroll').setAttribute('aria-labelledby','issuedTitle');
     txt('myNumber',pad(result.num));$('ticketImage').src='data:image/png;base64,'+result.qr;
     ticketSharing.prepare(result.qr,pad(result.num));
-    txt('receipt',channel==='none'?'호출되면 ‘QR 입장 인증’에서 입장권을 보여 주세요.':'차례가 되면 '+channels[channel]+'로 알려 드립니다.');
-    let n=40;txt('done','확인 ('+n+')');$('done').focus();$('enroll').scrollTop=0;
-    const updateMail=status=>txt('mailResult',status==='accepted'?'QR 입장권 메일 발송이 접수되었습니다.':status==='sending'?'입장권 메일을 보내고 있습니다. QR도 촬영해 두세요.':status==='uncertain'?'메일 발송을 확인할 수 없습니다. QR을 촬영해 주세요.':'입장에 필요한 QR을 저장하거나 촬영해 주세요.');
+    let n=40;txt('done','확인 ('+n+')');document.querySelector('.receiptBody').scrollTop=0;$('done').focus({preventScroll:true});$('enroll').scrollTop=0;
+    const updateMail=status=>txt('mailResult',status==='accepted'?'QR 입장권 메일 발송이 접수되었습니다.':status==='sending'?'입장권 메일을 보내고 있습니다. QR도 촬영해 두세요.':status==='uncertain'?'메일 발송을 확인할 수 없습니다. QR을 촬영해 주세요.':'');
     updateMail(result.mail);
     receiptTimer=setInterval(async()=>{
       if(ticketSharing.active)return;
@@ -1317,7 +1660,7 @@ $('visit').onsubmit=async e=>{
     poll();
   }catch(err){toast(err.message);$('submit').disabled=false}
 };
-$('enroll').onclose=()=>{request=null;songPicker.reset();ticketSharing.clear();clearInterval(receiptTimer);$('visit').reset();txt('myNumber','');$('ticketImage').removeAttribute('src')};
+$('enroll').onclose=()=>{request=null;schoolPicker.reset(false);songPicker.reset();ticketSharing.clear();for(const id of ['reviewPerson','reviewGroup','mailResult'])txt(id,'');clearInterval(receiptTimer);$('visit').reset();txt('myNumber','');$('ticketImage').removeAttribute('src')};
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 let resetMode=false;
 function loginForm(reset){
@@ -1343,7 +1686,7 @@ $('admin').onclick=()=>{
   taps=now-lastTap>1600?1:taps+1;lastTap=now;
   if(taps<5)return;
   taps=0;
-  if(!state||!online)return toast('서버를 확인하세요.');
+  if(!state||!online)return toast('잠시 후 다시 시도해 주세요.');
   $('login').showModal();loginForm(false);
 };
 $('login').onclose=()=>{$('unlock').reset()};
@@ -1419,7 +1762,7 @@ $('unlock').onsubmit=async e=>{
     render(result.state);renderAdmin(result.state);
     $('recoveryEmail').value=admin.recovery;$('machine').value=admin.machine||'tj';$('booth').value=admin.title;$('greeting').value=admin.welcome;$('duration').value=admin.seconds/60;
     $('interval').value=admin.auto||admin.seconds;$('voice').checked=admin.voice;
-    $('device').value=devices.mode;$('tabs').firstElementChild.click();$('manage').showModal();
+    $('device').value=devices.mode;choices.sync();$('tabs').firstElementChild.click();$('manage').showModal();
   }catch(err){$('pin').value='';toast(err.message)}
 };
 $('security').onsubmit=async e=>{
@@ -1435,7 +1778,7 @@ $('manage').onclose=()=>{
   const session=token;token='';admin=null;
   if(state)state=Object.fromEntries(Object.entries(state).filter(([key])=>['machine','title','welcome','waiting','current','voice','open','seconds','channels','revision','schools','setup','canRecover','call'].includes(key)));
   if(session)api('lock',{},session).catch(()=>{});
-  devices.lock();$('question').close();$('tickets').replaceChildren();$('entries').replaceChildren();txt('currentDetail','');txt('calledNumbers','');
+  $('choiceDialog').close();devices.lock();$('question').close();$('tickets').replaceChildren();$('entries').replaceChildren();txt('currentDetail','');txt('calledNumbers','');
   for(const f of $('manage').querySelectorAll('form'))f.reset();
   for(const d of $('manage').querySelectorAll('details'))d.open=false;
   poll();
@@ -1481,7 +1824,7 @@ for(const k of ['sms','email']){
 }
 document.onkeydown=e=>{
   lastTouch=Date.now();
-  if(!token||$('editDialog').open||!$('manage').open||$('question').open||$('queue').hidden||!['F1','F2'].includes(e.key))return;
+  if(!token||$('choiceDialog').open||$('editDialog').open||!$('manage').open||$('question').open||$('queue').hidden||!['F1','F2'].includes(e.key))return;
   e.preventDefault();if(!e.repeat)$(e.key==='F1'?'call':'finish').click();
 };
 for(const ev of ['input','pointerdown','wheel'])document.addEventListener(ev,()=>lastTouch=Date.now(),{passive:true});
@@ -1489,7 +1832,7 @@ function clock(){
   const now=Date.now();txt('time',new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
   if(admin)txt('autoInfo',admin.auto?'다음 자동 호출까지 '+Math.max(0,Math.ceil((admin.due-now)/1000))+'초':'수동 호출');
   if($('helpDialog').open&&now-lastTouch>90000)$('helpDialog').close();
-  if($('enroll').open&&now-lastTouch>90000){$('songPicker').close();$('keyboard').close();$('enroll').close()}
+  if($('enroll').open&&now-lastTouch>90000){$('schoolDialog').close();$('choiceDialog').close();$('songPicker').close();$('keyboard').close();$('enroll').close()}
   if($('login').open&&now-lastTouch>90000){$('keyboard').close();$('login').close()}
   if($('manage').open&&(now-lastTouch>120000||now-adminStart>295000)){$('keyboard').close();$('manage').close()}
 }
@@ -1569,7 +1912,7 @@ const devices=(()=>{
     $('editSeat').value=t.seat;$('editType').onchange();
     $('editContactRow').hidden=!t.contact;$('editContact').disabled=!t.contact;
     $('editContact').type=t.channel==='sms'?'tel':'email';$('editContact').value=t.contact||'';
-    setSong(t.song);$('editDialog').showModal();
+    setSong(t.song);choices.sync();$('editDialog').showModal();
   }
   $('editType').onchange=()=>{$('editSeatRow').hidden=$('editType').value!=='학생'};
   $('editCurrent').onclick=()=>edit(admin?.serving);
@@ -1609,6 +1952,120 @@ const devices=(()=>{
       $('currentTitle').textContent='';$('deliveryResult').textContent='';
     }
   };
+})();
+</script>
+<!-- assets/pickers.js -->
+<script>
+'use strict';
+// Keep native form values and reset semantics, and present the same touch grid on every OS.
+const choices=(()=>{
+  const modal=$('choiceDialog'),grid=$('choiceGrid');
+  const labels={grade:'학년 선택',classNo:'반 선택',machine:'반주기 선택',device:'이 기기의 화면',editType:'방문 유형'};
+  const selects=Array.from(document.querySelectorAll('select'));
+  let active;
+  function sync(){
+    for(const el of selects){
+      const button=$(el.id+'Button');
+      const value=el.selectedOptions[0]?.textContent||labels[el.id];
+      button.querySelector('span').textContent=value;
+      button.classList.toggle('empty',!el.value);
+      button.setAttribute('aria-label',value===labels[el.id]?value:labels[el.id]+' · '+value);
+    }
+  }
+  function commit(value){
+    if(!active)return;
+    active.value=value;
+    active.dispatchEvent(new Event('change',{bubbles:true}));sync();modal.close();
+  }
+  function open(el){
+    active=el;txt('choiceTitle',labels[el.id]);
+    modal.dataset.picker=el.id;
+    const options=Array.from(el.options);
+    $('unsetChoice').hidden=!options.some(o=>!o.value);
+    grid.replaceChildren(...options.filter(o=>o.value).map(option=>{
+      const button=document.createElement('button');
+      button.type='button';button.textContent=option.textContent;
+      button.setAttribute('aria-pressed',String(option.selected));
+      button.onclick=()=>commit(option.value);
+      return button;
+    }));
+    modal.showModal();
+    (grid.querySelector('[aria-pressed=true]')||grid.firstElementChild)?.focus();
+  }
+  for(const el of selects){
+    const button=document.createElement('button');
+    button.id=el.id+'Button';button.type='button';button.className='choose';button.setAttribute('aria-haspopup','dialog');
+    button.innerHTML='<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    el.hidden=true;el.after(button);button.onclick=()=>open(el);
+    el.addEventListener('change',sync);
+  }
+  $('unsetChoice').onclick=()=>commit('');
+  modal.onclose=()=>{active=null;grid.replaceChildren()};
+  grid.onkeydown=e=>{
+    if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;
+    const width=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const offset={ArrowDown:width,ArrowUp:-width,ArrowLeft:-1,ArrowRight:1}[e.key];
+    const idx=Array.from(grid.children).indexOf(e.target);
+    grid.children[idx+offset]?.focus();e.preventDefault();
+  };
+  sync();
+  return {sync};
+})();
+const schoolPicker=(()=>{
+  const modal=$('schoolDialog'),query=$('schoolQuery'),rows=$('schoolRows'),field=$('group');
+  let proof='',version=0,timer;
+  function grades(n){
+    const prev=$('grade').value;
+    $('grade').replaceChildren(new Option('학년 선택',''));
+    for(let i=1;i<=n;i++)$('grade').add(new Option(i+'학년',i+'학년'));
+    if([...$('grade').options].some(o=>o.value===prev))$('grade').value=prev;
+    choices.sync();
+  }
+  function reset(other){
+    proof='';$('schoolOpen').hidden=other;field.setCustomValidity('');
+    field.placeholder=other?'소속을 입력하세요':'학교 이름을 입력하고 검색하세요';
+    field.setAttribute('aria-label',other?'소속':'학교');
+    grades(3);query.value='';rows.replaceChildren();if(modal.open)modal.close();
+  }
+  function pick(item){
+    field.value=item.name;proof=item.proof;
+    grades(item.kind==='초등학교'?6:3);modal.close();
+  }
+  async function search(){
+    clearTimeout(timer);
+    const id=++version,word=query.value.trim();
+    rows.replaceChildren();
+    if(!word){txt('schoolHint','찾을 학교 이름을 입력해 주세요.');return}
+    txt('schoolHint','학교를 찾고 있습니다.');
+    try{
+      const result=await api('schools',{query:word});
+      if(!modal.open||id!==version)return;
+      const schools=result.schools;
+      txt('schoolHint',schools.length?(schools.length===50?'상위 50개 학교입니다. 지역을 확인하고 선택해 주세요.':schools.length+'개 학교를 찾았습니다. 지역을 확인하고 선택해 주세요.'):'검색 결과가 없습니다. 학교 이름을 확인해 주세요.');
+      rows.replaceChildren(...schools.map(item=>{
+        const button=document.createElement('button'),title=document.createElement('b'),sub=document.createElement('span');
+        button.type='button';title.textContent=item.name;
+        sub.textContent=[item.region,item.district].filter(Boolean).join(' · ');
+        button.append(title,sub);button.onclick=()=>pick(item);return button;
+      }));
+      rows.scrollTop=0;
+    }catch(err){if(id===version)txt('schoolHint',err.message)}
+  }
+  function open(){
+    query.value=field.value.trim();modal.showModal();search();
+    if(!query.value&&matchMedia('(pointer:fine)').matches)query.focus();
+  }
+  query.oninput=()=>{
+    version++;clearTimeout(timer);rows.replaceChildren();
+    txt('schoolHint','학교 이름을 입력한 뒤 검색을 누르세요.');
+    timer=setTimeout(search,550);
+  };
+  field.oninput=()=>{proof=''};
+  field.onkeydown=e=>{if(e.key==='Enter'&&role!=='기타'&&!e.isComposing){e.preventDefault();open()}};
+  $('schoolOpen').onclick=open;
+  $('schoolForm').onsubmit=e=>{e.preventDefault();search()};
+  modal.onclose=()=>{version++;clearTimeout(timer);query.value='';rows.replaceChildren()};
+  return {reset,open,get proof(){return proof}};
 })();
 </script>
 <!-- assets/touch.js -->
@@ -1692,7 +2149,7 @@ const devices=(()=>{
   }
   function open(el){
     field=el;keys=[...field.value];shift=false;
-    mode=el.type==='tel'||el.inputMode==='numeric'||el.type==='number'?'숫자':['name','group','booth','greeting','songQuery','editName','editSeat','editGroup'].includes(el.id)?'한글':'영어';
+    mode=el.type==='tel'||el.inputMode==='numeric'||el.type==='number'?'숫자':['name','group','booth','greeting','songQuery','schoolQuery','editName','editSeat','editGroup'].includes(el.id)?'한글':'영어';
     txt('keyLabel',el.closest('label')?.innerText.split('\n')[0]||el.placeholder||'화면 키보드');
     dlg.showModal();draw();update();
   }
@@ -11865,7 +12322,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       try{
         const code=decode(video,video.videoWidth,video.videoHeight);
         if(code)await check(code);
-      }catch{txt('scanHint','영상을 읽기 어렵습니다. QR 이미지 파일로 인증해 주세요.')}
+      }catch{txt('scanHint','QR을 다시 보여 주세요.')}
     }
     if(session===current)scanTimer=setTimeout(()=>scan(current),180);
   }
@@ -11873,21 +12330,21 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     stop();timeout();processing=false;
     const current=session;
     if(!navigator.mediaDevices?.getUserMedia){
-      $('retryCamera').hidden=true;txt('scanHint','카메라를 지원하지 않는 환경입니다. QR 이미지를 선택해 주세요.');return;
+      $('retryCamera').hidden=true;txt('scanHint','이 기기는 카메라를 지원하지 않습니다.');return;
     }
     txt('retryCamera','연결 중');$('retryCamera').disabled=true;
-    $('scanHint').classList.remove('error');txt('scanHint','카메라 사용을 허용하거나 QR 이미지를 선택하세요.');
+    $('scanHint').classList.remove('error');txt('scanHint','카메라 연결 중');
     try{
       const device=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
       if(current!==session||!dlg.open){device.getTracks().forEach(t=>t.stop());return}
       stream=device;video.srcObject=stream;await video.play();
       if(session!==current)return;
-      dlg.classList.add('liveCamera');txt('scanHint','발급받은 QR이 안쪽에 보이도록 카메라에 보여 주세요.');
+      dlg.classList.add('liveCamera');txt('scanHint','QR을 사각형 안에 맞춰 주세요.');
       txt('retryCamera','카메라 끄기');scan(current);
     }catch{
       if(current===session){
         stop();timeout();
-        txt('scanHint','카메라를 열 수 없습니다. 권한을 확인하거나 이미지 또는 USB 스캐너로 인증하세요.');
+        txt('scanHint','카메라 권한을 확인해 주세요.');
         txt('retryCamera','카메라 재시도');
       }
     }finally{$('retryCamera').disabled=false}
@@ -11896,27 +12353,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     $('scanned').hidden=true;$('scanPanel').hidden=false;
     scanText='';processing=false;dlg.showModal();timeout();
     $('scanHint').classList.remove('error');txt('retryCamera','카메라 켜기');
-    txt('scanHint','카메라를 켜거나 저장한 QR 이미지를 선택해 주세요.');
+    camera();
   };
   $('retryCamera').onclick=()=>{
     if(!stream)return camera();
-    stop();processing=false;timeout();txt('retryCamera','카메라 켜기');txt('scanHint','QR 이미지를 선택하거나 USB 스캐너로 읽어 주세요.');
-  };
-  $('upload').onclick=()=>$('qrFile').click();
-  $('qrFile').onchange=async e=>{
-    const file=e.target.files[0];e.target.value='';if(!file)return;
-    const id=session;
-    try{
-      if(file.size>15000000)throw Error();
-      let bitmap;
-      try{bitmap=await createImageBitmap(file)}catch{
-        const url=URL.createObjectURL(file);
-        try{bitmap=new Image();bitmap.src=url;await bitmap.decode()}finally{URL.revokeObjectURL(url)}
-      }
-      if(!dlg.open||session!==id){bitmap.close?.();return}
-      const code=decode(bitmap,bitmap.width,bitmap.height);bitmap.close?.();
-      if(!code)throw Error();await check(code);
-    }catch{txt('scanHint','이미지에서 QR을 찾지 못했습니다. 입장권 원본을 선택해 주세요.')}
+    stop();processing=false;timeout();txt('retryCamera','카메라 켜기');txt('scanHint','카메라가 꺼졌습니다.');
   };
   dlg.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&(scanText||Date.now()-last<450)){e.preventDefault();if(scanText)check(scanText);scanText='';return}
