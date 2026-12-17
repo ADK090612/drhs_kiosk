@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-BzAiji2A3GpEc7vAV2W/d5/tx8s6R3Yoaup0VGn13f4=' 'sha256-VMZ9UwPXeG3KZ01X6rJv0hBhhnkMYxx6ocARSrR7LZo=' 'sha256-enGaFKWCTGEobQmQHjuB3L2zSRVoBlWICl7HhVYnMAg=' 'sha256-MB+F/lWpYjY3NgQqydhsWahVfsRZRWqKVZiF9FdElsQ=' 'sha256-8GtIYTdRoIiCUgDu/Z9ZR+iYqsctioaJQMezROTgzrM=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-oCnH28Ium5EvyJLCjK2TuI5TaPVHdfFL/mjRpvRMYYQ=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-BzAiji2A3GpEc7vAV2W/d5/tx8s6R3Yoaup0VGn13f4=' 'sha256-VMZ9UwPXeG3KZ01X6rJv0hBhhnkMYxx6ocARSrR7LZo=' 'sha256-XxaTXBSti8UcXyLu57EYqqm0/+4E06rpQu7IzqgvU+k=' 'sha256-MB+F/lWpYjY3NgQqydhsWahVfsRZRWqKVZiF9FdElsQ=' 'sha256-8GtIYTdRoIiCUgDu/Z9ZR+iYqsctioaJQMezROTgzrM=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-oCnH28Ium5EvyJLCjK2TuI5TaPVHdfFL/mjRpvRMYYQ=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 대기 접수</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -324,10 +324,10 @@ dd b {font-size:clamp(2.7rem,4.2vw,4.85rem);letter-spacing:-.047em;font-weight:7
 [data-theme=dark] #listen{--face:#ffffffcf}
 
 /* Layered ADK admission ticket. Keep the live number as selectable text. */
-.scene {position:relative;display:grid;place-items:center;align-self:stretch;container-type:size;min-width:0}
+.scene {position:relative;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;align-self:stretch;container-type:size;min-width:0}
 .ambient {position:absolute;width:70%;height:12%;top:75%;left:13%;background:radial-gradient(ellipse,#174bab66,transparent 70%);filter:blur(1.75cqw)}
 .stack {
-  position:relative;container-type:inline-size;width:min(71%,115cqh);aspect-ratio:1.87;
+  position:relative;container-type:inline-size;width:min(70%,106cqh);aspect-ratio:1.87;
   transform:translate(-5%,-10%) perspective(140cqw) rotateX(10deg) rotateY(-11deg) rotateZ(-9deg);
   filter:drop-shadow(.7cqw 3.1cqw 2.75cqw #1746994a);
 }
@@ -420,8 +420,8 @@ dd b {font-size:clamp(2.7rem,4.2vw,4.85rem);letter-spacing:-.047em;font-weight:7
   h1,h1.long {font-size:clamp(2.3rem,7.45vw,5.3rem);text-align:center;margin:.25em 0 .18em}
   h1.long {font-size:clamp(1.85rem,5.7vw,4rem)}
   #welcome {text-align:center;font-size:clamp(1rem,2.45vw,1.8rem)}
-  .scene {order:2;flex:1 0 auto;min-height:min(54vw,32svh);max-height:53vw}
-  .stack {width:min(70%,125cqh);transform:translate(-1%,-3%) perspective(140cqw) rotateX(9deg) rotateY(-11deg) rotateZ(-8deg)}
+  .scene {order:2;flex:1 0 auto;height:min(53vw,25svh);min-height:130px;max-height:56vw}
+  .stack {width:min(57vw,33svh);transform:translate(-1%,-3%) perspective(140cqw) rotateX(9deg) rotateY(-11deg) rotateZ(-8deg)}
   dl {order:3;width:100%;margin:0 0 .5svh}
   dl div {text-align:center;width:50%}
   dl div+div {margin:0;padding:0}
@@ -442,7 +442,7 @@ dd b {font-size:clamp(2.7rem,4.2vw,4.85rem);letter-spacing:-.047em;font-weight:7
   .hero {padding-block:10px 18px}
   #listen {width:44px;padding:0;top:10px}
   #listen span,#lineTitle svg,#lineTitle:after {display:none}
-  .stack {width:min(78%,133cqh)}
+  .stack {width:min(65vw,34svh)}
   h1 {margin-top:.06em}
   #welcome {max-width:17em}
   #line {flex:1;gap:clamp(6px,2vw,12px);justify-content:space-around}
@@ -461,12 +461,40 @@ dd b {font-size:clamp(2.7rem,4.2vw,4.85rem);letter-spacing:-.047em;font-weight:7
   :root {--head:58px;--gap:9px}
   #welcome {display:none}
   h1 {font-size:2rem}
-  .scene {min-height:min(45vw,27svh)}
+  .scene {height:min(41vw,24svh);min-height:106px}
   .bottom {min-height:58px}
   .hero {padding-block:5px 12px}
+  .stack {width:min(61vw,29svh)}
   #listen {top:5px}
   dd {margin-top:2px}
 }
+
+@media(min-width:571px) and (max-width:760px) and (max-height:900px){
+  :root {--gap:12px}
+  .hero {padding-block:10px 14px}
+  .entryActions {grid-template-columns:1.15fr 1fr}
+  .entryActions button {height:clamp(64px,11svh,90px);font-size:clamp(1.24rem,3.6vw,1.6rem)}
+  .scene {height:clamp(135px,28svh,252px)}
+  h1 {font-size:clamp(2.25rem,5.8vw,2.8rem);margin:0 0 .2em}
+  #listen {top:10px}
+}
+@media(min-width:761px) and (orientation:portrait) and (max-aspect-ratio:4/5){
+  .hero{padding-block:1.6svh}
+  .scene{height:23svh}
+  #listen{top:1.6svh}
+  .entryActions button{height:9svh}
+}
+@media(min-width:761px) and (orientation:portrait) and (min-aspect-ratio:4/5){
+  .entryActions {grid-template-columns:1.15fr 1fr}
+  .entryActions button {font-size:2rem;height:12svh}
+  .scene {height:26svh}
+}
+@media(max-width:570px) and (max-height:670px){
+  .entryActions button{height:56px}
+  .scene{height:22svh}
+  .stack{width:min(53vw,27svh)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 </style>
 
@@ -616,7 +644,7 @@ html:not([data-device=kiosk]) #home .bottom,html:not([data-device=kiosk]) .entry
  [data-device=board] #home .hero{display:flex;flex-direction:column;min-height:0;padding:14px 5%}
  [data-device=board] .intro{display:contents}
  [data-device=board] .scene{order:2;flex:none;height:min(45vw,25svh);min-height:120px;align-self:stretch}
- [data-device=board] .stack{width:min(78%,135cqh);transform:rotate(-2deg) translateY(-5%);animation:none}
+ [data-device=board] .stack{width:min(60vw,30svh);transform:rotate(-2deg) translateY(-5%);animation:none}
  [data-device=board] dl{order:3;margin:0}
  [data-device=board] #listen{bottom:auto;top:12px}
  [data-device=board] #heading{margin-top:0}
@@ -1161,7 +1189,7 @@ async function api(url,payload,session=''){
       headers:payload?{'Content-Type':'application/json','X-Session':session}:{},body:payload?JSON.stringify(payload):undefined});
   }catch{throw Error('서버 연결을 확인하세요.')}
   const body=await res.json();
-  if(res.status===401&&session===token)$('manage').close();
+  if(res.status===401&&token&&session===token)$('manage').close();
   if(!res.ok)throw Error(body.error||'다시 시도해 주세요.');
   return body;
 }
