@@ -25,3 +25,8 @@ for(const script of scripts){
   for(const [,id] of script.matchAll(/(?:\$|byId)\('([\w-]+)'\)/g))assert(ids.includes(id),'Missing element '+id);
 }
 console.log('Verified inline scripts, element IDs and catalogues.');
+
+for(const id of ['applyByQR','applyHere','entryQR','staffAdd','adminScan','reviewGroup','ageOK','collectOK','boardOK'])assert(ids.includes(id));
+assert(!html.includes('QR 이미지 선택')&&!html.includes('현재 호출 번호'));
+assert(!html.includes('id="saveQR"')&&!html.includes('type="file"'));
+assert(html.includes('staff-join')&&html.includes('2026-12-17'));
