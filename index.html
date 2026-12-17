@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-xFWX4vb9RRT5g1U3nuA6D18hbswKW/zf43A1SO/Tldk=' 'sha256-NLqvVld057NZKn+hSNuRwdIl4ZGOTbKAXdUF2LWM2U8=' 'sha256-SD/qbLxcK+K8Hvyiy43hLrNryeSTm5A6ZhDEBVKjVpA=' 'sha256-qs5d+MKVvh2BRXqHt5ocZ2XqKE5jXePB1NYU2fqFcr4=' 'sha256-WFAUoqy7K5zdIWjBJmqFx4wEQgdDT1ms227p+epkCw0=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-uZyYFLeha0yd0zMtHwaWZC2Jvmt1wMuGjFvnyPCm8dE=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-xFWX4vb9RRT5g1U3nuA6D18hbswKW/zf43A1SO/Tldk=' 'sha256-Q4mxOw6Zm7asV2oK7XgT43aZ6ixwGoHrLUt61Nqm8w4=' 'sha256-iu14kLZGyr5LTLMXbeshfHP3mRk+Krx1cB4FuaREhRg=' 'sha256-VgH5E8bo0jD7LvK+bVRrR8YGUupSq4ZNGC8uaMm6uW4=' 'sha256-WFAUoqy7K5zdIWjBJmqFx4wEQgdDT1ms227p+epkCw0=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-dsW9fRdGeAnGnHtTnpJrGyEffExr5tFuKN52Ka7y+ZI=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 대기 접수</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -1023,6 +1023,34 @@ html.immersive {--head:0px}
 
 #notify .formBody #review {padding-block:1em}
 
+#enroll .flowBottom.actions button:not(.primary){padding-inline:6px;min-width:5em}
+#enroll .contactHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--type)}
+#enroll .contactHead #contactLabel{margin:0}
+#enroll .contactHead .policyLink{font-size:.9em}
+#enroll #boardModeLabel{font-size:var(--type);font-weight:640;color:var(--ink);margin:1.65dvh 0 0}
+#enroll #boardMode{margin:9px 0 0}
+#enroll #boardMode button{font-size:var(--type);min-height:var(--control);padding-inline:4px}
+#enroll #boardMode button+button{flex:1.45}
+#contactSummary{padding:1em;background:var(--blue-tint);border-radius:16px;margin-bottom:1em}
+#contactSummary h3{margin:0 0 .5em;color:var(--blue)}
+#enroll #agreements #allRow{border:0;color:var(--blue);padding:clamp(12px,1.4dvh,22px) 1em;border-radius:16px;background:var(--blue-tint);font-weight:730;margin:0 0 5px}
+#enroll #agreements #selectedCount{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.9em}
+@media(max-width:570px){
+ #enroll #boardModeLabel,#enroll #boardMode button,#enroll #channelNote{font-size:1rem}
+ #enroll #boardMode button{min-height:48px}
+ #enroll #boardMode button+button{flex:1.7}
+ #enroll #notify #review{padding:12px 15px}
+ #enroll #notify .formBody{padding-top:12px}
+ #enroll #notify #privacy{font-size:.925rem}
+}
+@media(max-height:820px) and (orientation:landscape){
+ #enroll #boardMode button,#enroll #channels button{min-height:45px}
+ #enroll #boardModeLabel,#enroll #channelNote{margin-top:8px}
+ #enroll #notify #review{padding:10px 18px;margin-top:12px}
+ #enroll #review>div{min-height:1.45em}
+ #enroll #notify .contactHead{margin-top:-6px}
+}
+
 </style>
 
 <style>
@@ -1063,6 +1091,39 @@ html.immersive {--head:0px}
 #manage #staffAdd svg{width:1.2em;height:1.2em}
 #manage #finished {margin:0 auto 0 0}
 @media(max-width:590px){#manage #staffAdd{width:100%}}
+
+#noticeDialog{width:min(94vw,600px)}
+#noticeDialog #noticeRecipient{font-size:1.15rem;font-weight:690;padding:.85em 1em;background:var(--sheet);border-radius:16px;margin:18px 0 12px;overflow-wrap:anywhere}
+#noticeDialog #noticeTargets{margin:12px 0 20px}
+#noticeTargets button{min-height:48px;white-space:normal}
+#noticeForm label{margin:0}
+#noticeCount{color:var(--muted);font-variant-numeric:tabular-nums}
+#noticeMessage{width:100%;resize:vertical;font:inherit;line-height:1.5;padding:14px;border:1px solid var(--thin);border-radius:14px;color:inherit;background:var(--sheet);margin-top:8px}
+#noticeMessage:focus{outline:2px solid var(--blue)}
+#noticeForm .actions{margin-top:18px}
+#noticeSend:disabled{opacity:.55}
+
+/* The focused field stays visible while editing a temporary value. */
+#keyboard[open]{position:fixed;inset:auto;margin:0;display:flex;flex-direction:column;max-width:none;overflow:hidden;animation:none;border:1px solid var(--thin);border-radius:22px;padding:clamp(9px,1.5vmin,17px);box-shadow:0 14px 45px #0a15313d,0 2px 9px #0a153124}
+#keyboard::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.field input.typing{outline:3px solid var(--blue);outline-offset:2px}
+#keyboard .bar{flex:none}
+#keyboard #keyLabel{font-size:clamp(1rem,2vmin,1.35rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#keyboard .square{flex:none;height:38px;min-height:38px;width:38px}
+#keyboard #buffer{font-size:clamp(1.1rem,2.5vmin,1.5rem);padding:8px 14px;line-height:1.38;min-height:2.25em;flex:none;margin:6px 0 9px;background:var(--sheet);scrollbar-width:none}
+#keyboard #keyRows{display:grid;grid-auto-rows:minmax(34px,1fr);gap:clamp(3px,.7vmin,7px);overflow:auto;min-height:0;overscroll-behavior:contain}
+#keyboard #keyRows>div{margin:0;gap:clamp(3px,.7vmin,7px);min-height:0;height:100%}
+#keyboard #keyRows button{min-height:0;height:100%;line-height:1.1;min-width:0;padding:0;max-height:64px;font-size:clamp(1.05rem,2.4vmin,1.5rem)}
+#keyboard #keyRows>div:before{content:"";width:0;margin-right:clamp(-7px,-.7vmin,-3px);height:clamp(40px,5.65dvh,64px)}
+#keyboard #keyRows .function{font-size:clamp(.73rem,1.75vmin,1.07rem);white-space:normal;overflow-wrap:anywhere}
+#keyboard #keyRows .primary{font-weight:700}
+@media(max-height:740px){
+ #keyboard[open]{padding:8px 10px;border-radius:16px}
+ #keyboard .bar{position:absolute;top:10px;right:10px}
+ #keyboard #keyLabel{display:none}
+ #keyboard #buffer{margin:0 44px 6px 0}
+ #keyboard #keyRows{gap:4px}
+}
 
 </style>
 
@@ -1169,7 +1230,7 @@ html.immersive {--head:0px}
   </div>
   <div id="phoneCode" hidden>
    <img id="entryQR" src="data:image/png;base64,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" alt="DRBS 부스 모바일 신청 페이지 QR 코드" draggable="false">
-   <button id="methodBack">이전</button>
+   <button id="methodBack">뒤로가기</button>
   </div>
  </div>
 </dialog>
@@ -1214,7 +1275,7 @@ html.immersive {--head:0px}
    </div>
    <p class="note" id="identityNote"><span>만 14세 미만은 보호자와 부스에 문의해 주세요.</span><button class="policyLink" type="button" data-policy>처리방침</button></p>
    </div>
-   <div class="flowBottom"><button class="primary wide" type="submit">다음</button></div>
+   <div class="actions flowBottom"><button type="button" id="backToStart">뒤로가기</button><button class="primary" type="submit">다음</button></div>
   </div>
   </div><div id="notify" hidden>
    <div class="formBody">
@@ -1227,16 +1288,22 @@ html.immersive {--head:0px}
    <p class="note" id="channelNote">연락처 <small>선택</small></p>
    <div class="choices" id="channels">
     <button type="button" data-channel="none" aria-pressed="true"><svg><use href="#ticket"/></svg>입력 안 함</button>
-    <button type="button" data-channel="sms"><svg><use href="#sms"/></svg>휴대폰</button>
+    <button type="button" data-channel="sms" hidden disabled><svg><use href="#sms"/></svg>휴대폰</button>
     <button type="button" data-channel="email"><svg><use href="#mail"/></svg>이메일</button>
    </div>
    <div id="delivery" hidden>
-    <label><span id="contactLabel">연락처</span><input id="contact" maxlength="160" autocomplete="off" spellcheck="false"></label>
+    <div class="contactHead"><label for="contact" id="contactLabel">연락처</label><button type="button" class="policyLink" data-policy id="contactPolicy">약관 보기</button></div>
+    <input id="contact" maxlength="160" autocomplete="off" spellcheck="false">
     <p class="note" id="privacy"></p>
+   </div>
+   <p class="note" id="boardModeLabel">순번 안내 화면 표시</p>
+   <div class="choices" id="boardMode" role="group" aria-labelledby="boardModeLabel">
+    <button type="button" id="numberOnly" aria-pressed="true">번호만</button>
+    <button type="button" id="showMasked" aria-pressed="false">가린 이름 포함</button>
    </div>
    <!-- mobile-notice -->
    </div>
-   <div class="actions flowBottom"><button type="button" id="prev">이전</button><button type="submit" class="primary">다음</button></div>
+   <div class="actions flowBottom"><button type="button" id="prev">뒤로가기</button><button type="submit" class="primary">다음</button></div>
   </div>
  <div id="termsStep" hidden>
   <div class="formBody">
@@ -1245,17 +1312,18 @@ html.immersive {--head:0px}
     <b>ADK · 대기 등록, 순번 안내 및 입장 확인</b>
     <p id="requiredData">이름, 방문 유형, 학교 또는 소속, 대기 번호와 입장권 정보</p>
     <p><strong>취소·입장·응대 종료 시 삭제</strong>하며 미처리 신청은 24시간 후 만료됩니다.</p>
-    <p>동의를 거부할 수 있습니다. 필수 항목에 동의하지 않으면 온라인 접수가 어렵습니다. 선택 항목은 이전 화면에서 빼도 됩니다.</p>
+    <p>동의를 거부하면 온라인 접수가 어렵습니다. 학년·반, 신청곡, 연락처는 이전 단계에서 빼고 신청할 수 있습니다.</p>
    </div>
    <div id="agreements">
+    <label class="check" id="allRow"><input type="checkbox" id="allOK"><span>모두 선택</span><small id="selectedCount" aria-live="polite"></small></label>
     <label class="check"><input type="checkbox" id="ageOK"><span>만 14세 이상입니다. <small>필수</small></span></label>
     <label class="check"><input type="checkbox" id="collectOK"><span>위 필수 정보 수집·이용에 동의합니다. <small>필수</small></span></label>
-    <label id="extraRow" class="check" hidden><input type="checkbox" id="extraOK"><span id="extraText"></span></label>
-    <label id="contactRow" class="check" hidden><input id="consent" type="checkbox"><span id="contactText"></span></label>
-    <label class="check"><input type="checkbox" id="boardOK"><span>현장 방문자가 순서를 알아볼 수 있도록 대기 중 안내 화면에 가린 이름과 연락처 일부를 표시합니다. <small>선택</small></span></label>
+    <label id="extraRow" class="check" hidden><input type="checkbox" id="extraOK"><span><span id="extraText"></span> <small>필수</small></span></label>
+    <label id="contactRow" class="check" hidden><input id="consent" type="checkbox"><span><span id="contactText"></span> <small>필수</small></span></label>
+    <label class="check"><input type="checkbox" id="boardOK"><span><span id="boardText"></span> <small>필수</small></span></label>
    </div>
   </div>
-  <div class="actions flowBottom"><button type="button" id="backToNotify">이전</button><button type="submit" class="primary" id="submit">접수 완료</button></div>
+  <div class="actions flowBottom"><button type="button" id="backToNotify">뒤로가기</button><button type="submit" class="primary" id="submit">접수 완료</button></div>
  </div>
  </form>
  <div id="issued" hidden>
@@ -1307,7 +1375,7 @@ html.immersive {--head:0px}
   <p id="currentDetail"></p><button id="editCurrent" hidden>현재 접수 편집</button>
   <div class="bar" id="statusbar"><span id="deliveryResult"></span><button id="retry" hidden>다시 보내기</button></div>
   <div class="pair op-buttons"><button id="call" class="primary"><svg><use href="#loud"/></svg>다음 호출 <kbd>F1</kbd></button><button id="finish">응대 완료 <kbd>F2</kbd></button></div>
-  <button class="notifyUser" id="notifyNow" hidden>기기 알림 보내기</button>
+  <button class="notifyUser" id="notifyNow" hidden>알림 보내기</button>
   <button id="adminScan" class="wide"><svg><use href="#scan"/></svg>QR 입장 인증</button>
   <div class="bar tools"><button id="recall">음성 재호출</button><span id="autoInfo"></span></div>
   </div><div class="manageList">
@@ -1385,6 +1453,16 @@ html.immersive {--head:0px}
   <div class="actions"><button type="button" data-close>취소</button><button type="submit" class="primary">변경 저장</button></div>
  </form>
 </dialog>
+<dialog id="noticeDialog" aria-labelledby="noticeTitle">
+ <form id="noticeForm">
+  <div class="bar"><h2 id="noticeTitle">알림 보내기</h2><button type="button" data-close class="square" aria-label="닫기"><svg><use href="#x"/></svg></button></div>
+  <p id="noticeRecipient"></p>
+  <div class="choices" id="noticeTargets" role="group" aria-label="전송 방법"></div>
+  <div class="bar"><label for="noticeMessage">알림 내용</label><small id="noticeCount">0 / 300</small></div>
+  <textarea id="noticeMessage" rows="4" maxlength="300" required placeholder="신청자에게 보낼 안내를 입력하세요." autocomplete="off"></textarea>
+  <div class="actions"><button type="button" data-close>취소</button><button class="primary" type="submit" id="noticeSend" disabled>보내기</button></div>
+ </form>
+</dialog>
 <dialog id="question"><h2 id="questionTitle">확인</h2><p class="note" id="questionText"></p><div class="pair"><button data-close>취소</button><button class="primary" id="ok">확인</button></div></dialog>
 <dialog id="scanner" aria-labelledby="scanTitle">
  <div class="bar"><h2 id="scanTitle">QR 입장 인증</h2><button class="square" data-close aria-label="닫기"><svg><use href="#x"/></svg></button></div>
@@ -1398,14 +1476,20 @@ html.immersive {--head:0px}
 <dialog id="policy" aria-labelledby="policyTitle">
  <div class="bar"><h2 id="policyTitle">개인정보 처리방침</h2><button type="button" class="square" data-close aria-label="처리방침 닫기"><svg><use href="#x"/></svg></button></div>
  <div class="policyText">
+  <section id="contactSummary" hidden>
+   <h3 id="contactTermsTitle"></h3>
+   <p id="contactPurpose"></p>
+   <p>접수 취소, 입장 또는 응대 종료 시 삭제합니다. 미처리 신청은 24시간 후 만료됩니다. 자동 호출 발송이 접수되면 연락처는 먼저 삭제합니다.</p>
+   <p>동의를 거부할 수 있습니다. ‘입력 안 함’을 선택해도 대기 신청과 QR 입장이 가능합니다.</p>
+  </section>
   <p>ADK · 2026년 12월 17일 시행</p>
   <h3>부스 신청과 입장</h3>
   <p>운영자 ADK는 대기자 구분, 현장 확인과 입장권 발급을 위해 방문 유형, 이름, 학교 또는 소속, 순번, 신청 시각, 동의 항목과 처리 상태, 일회용 QR 식별 정보를 이용합니다. 휴대폰 신청은 순번 조회와 입장권 복구를 위해 브라우저에 무작위 번호를 저장하며 서버에는 이 번호의 해시값을 기록합니다. 이름이나 연락처는 브라우저 저장소에 저장하지 않습니다.</p>
   <p>필수 수집에 동의하지 않으면 온라인 신청을 할 수 없습니다. 만 14세 미만은 이 화면에 정보를 입력하지 말고 보호자와 함께 부스 운영자에게 문의해 주세요.</p>
   <h3>선택 사항</h3>
-  <p>학년·반은 동명이인 확인에, 반주기 종류와 곡 번호는 신청곡 준비에 씁니다. 연락처를 제공하면 전화번호 또는 이메일 한 가지를 순서 안내와 누락 확인에 이용합니다. 자동 발신을 이용할 수 있으면 해당 방식을 신청 전에 표시합니다. 알림에는 광고를 넣지 않습니다.</p>
-  <p>안내 화면 표시에 동의하면 대기하는 동안 부스 방문자가 순번을 구분할 수 있도록 가린 이름과 휴대폰 끝 네 자리 또는 이메일 아이디 앞부분을 보여 줍니다. 거절하면 번호와 순서만 표시합니다. 현장 방문자에게 별도 보관·이용 권한을 주지 않습니다.</p>
-  <p>기기 알림에 동의하면 브라우저의 푸시 주소와 공개키, 인증 정보를 대기·호출 안내에 사용합니다. 사이트 알림 권한은 기기 설정에서 끌 수 있습니다. 모든 선택 항목은 거절해도 접수할 수 있으며 해당 기능만 이용할 수 없습니다.</p>
+  <p>학년·반은 동명이인 확인에, 반주기 종류와 곡 번호는 신청곡 준비에 씁니다. 연락처를 제공하면 전화번호 또는 이메일 한 가지를 순번·입장 안내와 신청 관련 개별 연락에 이용합니다. 이메일 발송이 설정된 경우 QR 입장권도 보냅니다. 자동 발신을 이용할 수 있으면 해당 방식을 신청 전에 표시합니다. 알림에는 광고를 넣지 않습니다.</p>
+  <p>안내 화면 표시에 동의하면 대기하는 동안 부스 방문자가 순번을 구분할 수 있도록 가린 이름과, 연락처를 입력한 경우 휴대폰 끝 네 자리 또는 이메일 아이디 앞부분을 보여 줍니다. 거절하면 번호와 순서만 표시합니다. 현장 방문자에게 별도 보관·이용 권한을 주지 않습니다.</p>
+  <p>기기 알림에 동의하면 브라우저의 푸시 주소와 공개키, 인증 정보를 대기·호출 및 신청 관련 개별 안내에 사용합니다. 휴대폰 입장권에도 관리자가 보낸 안내가 표시됩니다. 사이트 알림 권한은 기기 설정에서 끌 수 있습니다. 모든 선택 항목은 거절해도 접수할 수 있으며 해당 기능만 이용할 수 없습니다.</p>
   <h3>보관과 삭제</h3>
   <p>취소·입장·응대 종료 시 신청자 정보를 삭제합니다. 다음 번호를 호출한 뒤에는 기존 신청자의 입장 확인에 필요한 번호, 입장권 검증값 및 모바일 복구 정보만 남깁니다. 미처리 신청은 24시간이 지나면 만료되고 이후 첫 조회·처리 때 운영 DB에서 삭제합니다. 자동 호출 알림 발송이 접수되면 연락처를 먼저 삭제합니다. 재입장 방지용 입장 기록은 명단 초기화 또는 24시간 만료 후 첫 처리 때 삭제합니다.</p>
   <p>브라우저 번호와 화면의 QR은 신청이 끝난 뒤 해당 페이지가 종료를 확인할 때 지웁니다. 브라우저 사이트 데이터를 직접 지우면 입장권을 다시 불러올 수 없습니다. 접속 보안과 과도한 요청 방지를 위해 IP 주소에서 계산한 해시값과 요청 횟수를 제한 시간 동안 사용합니다.</p>
@@ -1613,7 +1697,7 @@ const channels={sms:'문자',email:'이메일',none:'화면만'};
 let state,admin,token='',speaking=false,prior,online=false,busy=false,toastTimer,role,channel,receiptTimer,request,lastTouch=Date.now(),adminStart=0;
 function toast(message){
   clearTimeout(toastTimer);
-  const host=document.querySelector('#enroll[open]')||document.querySelector('dialog[open]#question')||document.querySelector('dialog[open]#editDialog')||document.querySelector('dialog[open]')||document.body;
+  const host=document.querySelector('#noticeDialog[open]')||document.querySelector('#enroll[open]')||document.querySelector('dialog[open]#question')||document.querySelector('dialog[open]#editDialog')||document.querySelector('dialog[open]')||document.body;
   host.append($('toast'));txt('toast',message);$('toast').hidden=false;
   toastTimer=setTimeout(()=>$('toast').hidden=true,3400);
 }
@@ -1708,6 +1792,7 @@ function render(s){
   if(state&&s.revision<state.revision&&online)return;
   const refresh=!online||state?.revision!==s.revision;
   online=true;state=s;
+  if($('enroll').open&&!$('backToNotify').disabled)syncChannels();
   if(s.display)devices.board(s);
   if(!refresh)return;
   txt('heading',s.title);$('heading').classList.toggle('long',s.title.length>9);
@@ -1827,16 +1912,63 @@ function showSong(el,t){
   const line=document.createElement('strong');line.className='adminSong';
   songPicker.describe(t.song,line);el.append(line);
 }
-function noticeButton(button,t,current){
-  button.hidden=!t?.mobile;
+let draft=null;
+function noticeButton(button,t){
+  button.hidden=!t?.mobile&&!t?.canMessage;
+  button.onclick=null;
   if(button.hidden)return;
-  const label=t.push?'기기 알림':'화면 알림';
-  button.textContent=label+' 보내기';
-  const detail={sending:'전송 중',accepted:'전송 접수',uncertain:'전송 미확인',expired:'구독 만료',rejected:'전송 거절'};
-  if(t.pushStatus)button.textContent+=' · '+detail[t.pushStatus];
-  else if(t.lastNotice)button.textContent+=' · 화면에 표시';
-  button.onclick=()=>ask(pad(t.num)+'번에게 '+label+'을 보낼까요?',current?'입장할 차례입니다. 부스에 QR 입장권을 보여 주세요.':'부스에서 대기 순서를 확인해 주세요.',()=>action('notice',{id:t.id},'안내를 등록했습니다.'));
+  const status={screen:'입장권에 표시',push:'푸시 전송 중',sending:'전송 중',accepted:'전송 접수',uncertain:'전송 미확인',expired:'구독 만료',rejected:'전송 거절'};
+  const detail=status[t.manualStatus]||status[t.pushStatus]||(t.lastNotice?'입장권에 표시':'');
+  button.textContent='알림 보내기'+(detail?' · '+detail:'');
+  button.disabled=['push','sending'].includes(t.manualStatus);
+  button.onclick=()=>composeNotice(t);
 }
+function countMessage(){
+  const value=$('noticeMessage').value;
+  txt('noticeCount',value.length+' / 300');
+  $('noticeSend').disabled=!draft?.via||!value.trim()||value.length>300||draft.sending;
+}
+function composeNotice(t){
+  if(!token||busy||!$('manage').open)return;
+  draft={id:t.id,version:t.version,via:'',sending:false};
+  $('noticeMessage').value='';
+  txt('noticeRecipient',pad(t.num)+'번 · '+info(t));
+  const parent=$('noticeTargets');parent.replaceChildren();
+  function addChannel(via,label){
+    const button=document.createElement('button');button.type='button';button.textContent=label;
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{
+      if(!draft||draft.sending)return;
+      draft.via=via;select('noticeTargets',button);countMessage();
+      txt('noticeSend',via==='mobile'&&!t.push?'입장권에 표시':'보내기');
+    };
+    parent.append(button);
+  }
+  if(t.mobile)addChannel('mobile',t.push?'입장권 + 기기 알림':'입장권 화면');
+  if(t.canMessage)addChannel(t.channel,channels[t.channel]);
+  parent.firstElementChild.click();
+  $('noticeDialog').showModal();
+  $('noticeMessage').focus({preventScroll:true});
+}
+$('noticeMessage').oninput=countMessage;
+$('noticeDialog').onclose=()=>{
+  draft=null;$('noticeMessage').value='';txt('noticeRecipient','');$('noticeTargets').replaceChildren();
+};
+$('noticeForm').onsubmit=async e=>{
+  e.preventDefault();
+  const d=draft,message=$('noticeMessage').value.trim();
+  if(!d||!message||message.length>300||d.sending||busy||!token)return;
+  const t=[admin.serving,...admin.items].find(item=>item?.id===d.id);
+  if(!t||d.version!==t.version)return toast('신청이 변경되었거나 종료되었습니다. 명단을 다시 확인하세요.');
+  d.sending=true;countMessage();
+  const ok=await action('notice',{id:d.id,version:d.version,via:d.via,message});
+  if(d!==draft)return;
+  d.sending=false;countMessage();
+  if(ok){
+    $('noticeDialog').close();
+    toast(d.via==='mobile'&&!t.push?'입장권에 안내를 표시했습니다.':'알림 전송을 요청했습니다.');
+  }
+};
 function renderAdmin(s){
   const changed=s.revision!==admin?.revision;
   admin=s;
@@ -1844,7 +1976,7 @@ function renderAdmin(s){
   txt('currentTitle',current?pad(current.num)+'번 응대 중':'호출 대기 중');
   txt('currentDetail',current?info(current):'다음 호출을 누르면 첫 번째 번호가 호출됩니다.');
   if(current)showSong($('currentDetail'),current);
-  noticeButton($('notifyNow'),current,true);
+  noticeButton($('notifyNow'),current);
   $('editCurrent').hidden=!current||sending;
   txt('deliveryResult',current?(current.channel==='none'?'화면만':channels[current.channel]+' · '+statusText[current.status]):'');
   $('retry').hidden=!['uncertain','rejected'].includes(current?.status);
@@ -1862,9 +1994,9 @@ function renderAdmin(s){
     sub.textContent=channels[t.channel]+(t.contact?' · '+t.contact:'')+' · '+new Date(t.joined).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 접수'+(t.mail&&t.mail!=='none'?' · 입장권 '+statusText[t.mail]:'');
     showSong(desc,t);desc.append(sub);remove.textContent='취소';
     remove.onclick=()=>ask(pad(t.num)+'번 접수 취소','해당 방문자의 대기 정보와 연락처를 삭제합니다.',()=>action('remove',{id:t.id}));
-    if(t.mobile){
+    if(t.mobile||t.canMessage){
       const reminder=document.createElement('button');reminder.className='notifyUser';
-      noticeButton(reminder,t,false);desc.append(reminder);
+      noticeButton(reminder,t);desc.append(reminder);
     }
     const edit=document.createElement('button');edit.textContent='편집';
     edit.onclick=()=>devices.edit(t);
@@ -1915,6 +2047,7 @@ $('manage').onclose=()=>{
   const session=token;token='';admin=null;
   if(state)state=Object.fromEntries(Object.entries(state).filter(([key])=>['machine','title','welcome','waiting','current','voice','open','seconds','channels','revision','schools','setup','canRecover','call'].includes(key)));
   if(session)api('lock',{},session).catch(()=>{});
+  $('noticeDialog').close();
   if(assisted){$('policy').close();$('schoolDialog').close();$('enroll').close()}
   $('scanner').close();$('choiceDialog').close();devices.lock();$('question').close();$('tickets').replaceChildren();$('entries').replaceChildren();txt('currentDetail','');txt('calledNumbers','');
   for(const f of $('manage').querySelectorAll('form'))f.reset();
@@ -1962,7 +2095,7 @@ for(const k of ['sms','email']){
 }
 document.onkeydown=e=>{
   lastTouch=Date.now();
-  if(!token||$('enroll').open||$('scanner').open||$('choiceDialog').open||$('editDialog').open||!$('manage').open||$('question').open||$('queue').hidden||!['F1','F2'].includes(e.key))return;
+  if(!token||$('noticeDialog').open||$('enroll').open||$('scanner').open||$('choiceDialog').open||$('editDialog').open||!$('manage').open||$('question').open||$('queue').hidden||!['F1','F2'].includes(e.key))return;
   e.preventDefault();if(!e.repeat)$(e.key==='F1'?'call':'finish').click();
 };
 for(const ev of ['input','pointerdown','wheel'])document.addEventListener(ev,()=>lastTouch=Date.now(),{passive:true});
@@ -1970,7 +2103,6 @@ function clock(){
   const now=Date.now();txt('time',new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
   if(admin)txt('autoInfo',admin.auto?'다음 자동 호출까지 '+Math.max(0,Math.ceil((admin.due-now)/1000))+'초':'수동 호출');
   if($('policy').open&&now-lastTouch>90000)$('policy').close();
-  if($('method').open&&now-lastTouch>60000)$('method').close();
   if($('helpDialog').open&&now-lastTouch>90000)$('helpDialog').close();
   if($('enroll').open&&now-lastTouch>90000){$('schoolDialog').close();$('choiceDialog').close();$('songPicker').close();$('keyboard').close();$('enroll').close()}
   if($('login').open&&now-lastTouch>90000){$('keyboard').close();$('login').close()}
@@ -1990,7 +2122,36 @@ for(const btn of $('roles').children)btn.onclick=()=>{
   txt('groupLabel',other?'소속':'학교');$('group').value='';
   $('group').enterKeyHint=other?'next':'search';schoolPicker.reset(other);
 };
+let maskedMode=false;
+function boardMode(show){
+  maskedMode=show;select('boardMode',show?$('showMasked'):$('numberOnly'));
+}
+$('numberOnly').onclick=()=>boardMode(false);
+$('showMasked').onclick=()=>boardMode(true);
+const staffEntry=()=>typeof assisted!=='undefined'&&assisted;
+function contactInfo(){
+  const sms=channel==='sms',auto=state.channels.includes(channel);
+  txt('privacy',auto?(sms?'SOLAPI로 순번 안내 문자를 보냅니다.':'Gmail로 입장권과 안내 메일을 보냅니다.'):'운영자가 순번 안내에만 사용합니다.');
+  txt('contactTermsTitle',(sms?'휴대폰 번호':'이메일 주소')+' 수집·이용 약관');
+  txt('contactPurpose','ADK는 '+(sms?'휴대폰 번호를':'이메일 주소를')+' 순번·입장 안내와 신청 관련 연락에 사용합니다. '+$('privacy').textContent);
+}
+function syncChannels(){
+  const sms=Array.from($('channels').children).find(b=>b.dataset.channel==='sms');
+  sms.hidden=sms.disabled=!(staffEntry()||state.channels.includes('sms'));
+  if(!channel||channel==='none'||$('visit').hidden)return;
+  const changed=state.channels.includes(channel)!==contactAuto;
+  if(sms.hidden&&channel==='sms'||changed){
+    document.getElementById('keyboard')?.close();
+    $('policy').close();
+    if(sms.hidden&&channel==='sms')$('channels').firstElementChild.click();
+    else{contactAuto=state.channels.includes(channel);contactInfo()}
+    if(!$('termsStep').hidden)step(true);
+    toast('연락처 설정이 바뀌었습니다. 다시 확인해 주세요.');
+  }
+}
+let contactAuto=false;
 for(const btn of $('channels').children)btn.onclick=()=>{
+  if(btn.disabled)return;
   if(channel===btn.dataset.channel&&channel!=='none')return;
   select('channels',btn);channel=btn.dataset.channel;
   const enabled=channel!=='none',sms=channel==='sms';
@@ -1998,14 +2159,15 @@ for(const btn of $('channels').children)btn.onclick=()=>{
   $('consent').checked=false;$('contact').value='';$('contact').type=sms?'tel':'email';
   $('contact').placeholder=sms?'010-1234-5678':'name@example.com';
   txt('contactLabel',sms?'휴대폰 번호':'이메일 주소');
-  const auto=state.channels.includes(channel);
-  txt('privacy',auto?(sms?'SOLAPI로 호출 문자를 보냅니다.':'Gmail로 입장권과 호출 메일을 보냅니다.'):'운영자가 순서 안내에만 사용합니다.');
+  contactAuto=state.channels.includes(channel);contactInfo();
+  txt('showMasked',enabled?'가린 이름·연락처 포함':'가린 이름 포함');boardMode(false);
   if(enabled&&btn.matches(':focus'))$('contact').focus();
 };
 function studentSeat(){
   return role==='학생'?[$('grade').value,$('classNo').value].filter(Boolean).join(' '):'';
 }
 for(const b of document.querySelectorAll('[data-policy]'))b.onclick=()=>{
+  $('contactSummary').hidden=b.id!=='contactPolicy';
   $('policy').showModal();$('policy').querySelector('.policyText').scrollTop=0;
 };
 function scrollForm(){
@@ -2016,13 +2178,34 @@ function step(next){
   $('identity').hidden=next;$('notify').hidden=!next;$('termsStep').hidden=true;
   txt('step',next?'2 / 3 · 신청 확인':'1 / 3 · 방문 정보');
   $('enroll').setAttribute('aria-labelledby',next?'notifyTitle':'regTitle');
-  scrollForm();
+  $('contact').disabled=!next;
+  resetChecks();scrollForm();
   if(next){
     txt('reviewPerson',$('name').value.trim()+' · '+role);
     txt('reviewGroup',[$('group').value.trim(),studentSeat()].filter(Boolean).join(' · '));
     songPicker.confirm();
-  }else $('channels').firstElementChild.click();
+  }
 }
+const checkIds=['ageOK','collectOK','extraOK','consent','boardOK'];
+function visibleChecks(){
+  return checkIds.map($).filter(el=>!el.closest('label').hidden);
+}
+function updateChecks(){
+  const shown=visibleChecks(),count=shown.filter(el=>el.checked).length;
+  $('allOK').checked=count===shown.length;
+  $('allOK').indeterminate=count>0&&count<shown.length;
+  txt('selectedCount',count+' / '+shown.length);
+  $('submit').disabled=count!==shown.length;
+}
+function resetChecks(){
+  for(const id of checkIds){$(id).checked=false;$(id).required=false;$(id).disabled=false}
+  $('allOK').disabled=false;$('allOK').indeterminate=false;$('allOK').checked=false;
+}
+for(const id of checkIds)$(id).onchange=updateChecks;
+$('allOK').onchange=()=>{
+  for(const el of visibleChecks())el.checked=$('allOK').checked;
+  updateChecks();
+};
 function terms(){
   const extra=[studentSeat()?'학년·반':'',songPicker.value?'반주기와 곡 번호':''].filter(Boolean);
   $('notify').hidden=true;$('termsStep').hidden=false;
@@ -2032,8 +2215,12 @@ function terms(){
   txt('requiredData','이름, 방문 유형, 학교 또는 소속, 대기·입장권 정보, 동의 기록'+(phone?', 입장권 복구용 브라우저 번호':''));
   $('extraRow').hidden=!extra.length;$('contactRow').hidden=channel==='none';
   txt('extraText',extra.join(', ')+' 이용에 동의합니다. ('+[studentSeat()?'동명이인 확인':'',songPicker.value?'신청곡 준비':''].filter(Boolean).join('·')+')');
-  txt('contactText',(channel==='sms'?'휴대폰 번호를':'이메일 주소를')+' 순번 안내'+(channel==='email'&&state.channels.includes(channel)?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
-  for(const id of ['ageOK','collectOK','extraOK','consent','boardOK'])$(id).checked=false;
+  txt('contactText',(channel==='sms'?'휴대폰 번호를':'이메일 주소를')+' 순번·입장 안내'+(channel==='email'&&contactAuto?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
+  const detail=channel==='none'?'':channel==='sms'?'과 휴대폰 끝 네 자리':'과 이메일 아이디 앞부분';
+  txt('boardText',maskedMode?'현장 방문자가 대기 순서를 확인할 수 있도록 안내 화면에 가린 이름'+detail+' 표시에 동의합니다.':'순번 안내 화면에 번호와 순서만 표시되는 것을 확인했습니다.');
+  resetChecks();
+  for(const el of visibleChecks())el.required=true;
+  updateChecks();
   $('contact').blur();scrollForm();
 }
 $('backToNotify').onclick=()=>step(true);
@@ -2041,7 +2228,12 @@ function openRegistration(){
   role=null;channel=null;$('backToNotify').disabled=false;
   request=crypto.randomUUID();$('visit').reset();songPicker.reset();$('roles').firstElementChild.click();
   $('issued').hidden=true;$('visit').hidden=false;$('submit').disabled=false;
-  step(false);choices.sync();lastTouch=Date.now();if(!$('enroll').open)$('enroll').showModal();
+  $('channels').firstElementChild.click();syncChannels();step(false);choices.sync();lastTouch=Date.now();if(!$('enroll').open)$('enroll').showModal();
+};
+$('backToStart').onclick=()=>{
+  const chooseMethod=!staffEntry()&&typeof methodChoices==='function';
+  $('enroll').close();
+  if(chooseMethod&&state.open)document.getElementById('start').click();
 };
 $('prev').onclick=()=>step(false);
 $('visit').onsubmit=async e=>{
@@ -2053,41 +2245,60 @@ $('visit').onsubmit=async e=>{
     step(true);return;
   }
   if(!$('notify').hidden){terms();return}
-  if($('submit').disabled)return;
-  for(const id of ['ageOK','collectOK','extraOK','consent']){
+  if($('backToNotify').disabled)return;
+  for(const id of checkIds){
     if(!$(id).closest('label').hidden&&!$(id).checked){
       $(id).focus();return toast(id==='ageOK'?'만 14세 이상인지 확인해 주세요.':'동의 항목을 확인해 주세요.');
     }
   }
   const push=typeof pushSelection==='function'?pushSelection():null;
-  const permission={version:'2026-12-17',age:$('ageOK').checked,collect:$('collectOK').checked,board:$('boardOK').checked,extra:$('extraOK').checked,push:!!push};
+  const permission={version:'2026-12-17',age:$('ageOK').checked,collect:$('collectOK').checked,boardConfirmed:$('boardOK').checked,board:maskedMode,extra:$('extraOK').checked,push:!!push};
   $('submit').disabled=true;$('backToNotify').disabled=true;
+  for(const id of [...checkIds,'allOK'])$(id).disabled=true;
   const active=request;
   try{
     const result=await submitRegistration({request,device:registrationDevice(),type:role,schoolProof:schoolPicker.proof,song:songPicker.value,name:$('name').value,group:$('group').value,
-      seat:studentSeat(),channel,contact:$('contact').value,permission,push,autoDelivery:state.channels.includes(channel),consent:$('consent').checked});
+      seat:studentSeat(),channel,contact:$('contact').value,permission,push,autoDelivery:contactAuto,consent:$('consent').checked});
     if(active!==request||!$('enroll').open)return;
     showReceipt(result,active);
-  }catch(err){if(active===request){toast(err.message);$('submit').disabled=false}}finally{if(active===request)$('backToNotify').disabled=false}
+  }catch(err){if(active===request){toast(err.message);$('submit').disabled=false}}finally{if(active===request){$('backToNotify').disabled=false;for(const id of [...checkIds,'allOK'])$(id).disabled=false}}
 };
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 </script>
 <!-- assets/method.js -->
 <script>
+const method=$('method');
+let idleUntil=0,methodTimer;
+function checkMethodTimeout(){
+  clearTimeout(methodTimer);
+  if(!method.open)return;
+  const remaining=idleUntil-Date.now();
+  if(remaining>0)methodTimer=setTimeout(checkMethodTimeout,remaining);
+  else method.close();
+}
+function resetMethodTimeout(){
+  if(!method.open)return;
+  idleUntil=Date.now()+60000;
+  checkMethodTimeout();
+}
+for(const name of ['pointerdown','keydown','wheel'])method.addEventListener(name,resetMethodTimeout,{capture:true,passive:true});
+method.addEventListener('close',()=>{if(!method.open){clearTimeout(methodTimer);methodChoices()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkMethodTimeout()});
+window.addEventListener('pageshow',checkMethodTimeout);
 function methodChoices(){
   txt('methodTitle','어떻게 신청할까요?');
   $('phoneCode').hidden=true;$('methodChoices').hidden=false;
 }
 $('start').onclick=()=>{
   if(!state?.open)return;
-  methodChoices();lastTouch=Date.now();$('method').showModal();
+  methodChoices();lastTouch=Date.now();method.showModal();resetMethodTimeout();
 };
 $('applyByQR').onclick=()=>{
   txt('methodTitle','휴대폰으로 QR을 스캔해 주세요');
   $('methodChoices').hidden=true;$('phoneCode').hidden=false;
-  $('methodBack').focus({preventScroll:true});
+  resetMethodTimeout();$('methodBack').focus({preventScroll:true});
 };
-$('methodBack').onclick=()=>{methodChoices();$('applyByQR').focus({preventScroll:true})};
+$('methodBack').onclick=()=>{methodChoices();resetMethodTimeout();$('applyByQR').focus({preventScroll:true})};
 $('applyHere').onclick=()=>{
   $('method').close();
   if(state?.open&&online)openRegistration();
@@ -2402,11 +2613,52 @@ const schoolPicker=(()=>{
     if(field.type==='email')row(['@','.','_','-','@gmail.com','@naver.com']);
     row([...(mode==='기호'?['한글','영어']:['⇧',mode==='영어'?'한글':'영어','기호']),'공백','지우기','입력 완료']);
   }
+  // Position the keyboard relative to the field, including after screen rotation.
+  function place(){
+    if(!dlg.open||!field)return;
+    const r=field.getBoundingClientRect(),v=window.visualViewport;
+    const width=v?.width||innerWidth,height=v?.height||innerHeight;
+    const gutter=Math.min(14,Math.floor(width*.023)),gap=10;
+    const left=(v?.offsetLeft||0)+gutter,top=(v?.offsetTop||0)+gutter;
+    const right=left+width-2*gutter,bottom=top+height-2*gutter;
+    const fit=(n,min,max)=>Math.max(min,Math.min(n,max));
+    const under=bottom-r.bottom-gap,over=r.top-top-gap;
+    const before=r.left-left-gap,after=right-r.right-gap;
+    const numeric=mode==='숫자';
+    const targetWidth=Math.min(right-left,numeric?390:Math.min(790,Math.max(570,width*.76)));
+    dlg.style.width=targetWidth+'px';
+    dlg.style.maxHeight=(bottom-top)+'px';
+    const h=dlg.scrollHeight+2;
+    const horizontal=Math.max(before,after);
+    let side=under>=h?'below':over>=h?'above':horizontal>=(numeric?300:520)?(before>=after?'left':'right'):(under>=over?'below':'above');
+    const lateral=side==='left'||side==='right';
+    if(lateral)dlg.style.width=Math.min(targetWidth,horizontal)+'px';
+    const available=lateral?bottom-top:Math.max(under,over);
+    dlg.style.maxHeight=Math.max(1,Math.min(bottom-top,available))+'px';
+    const w=dlg.offsetWidth,k=dlg.offsetHeight;
+    const x=lateral?(side==='left'?r.left-gap-w:r.right+gap):(r.left+r.right-w)/2;
+    const y=lateral?(r.top+r.bottom-k)/2:side==='below'?r.bottom+gap:r.top-gap-k;
+    dlg.style.left=Math.round(fit(x,left,right-w))+'px';
+    dlg.style.top=Math.round(fit(y,top,bottom-k))+'px';
+    dlg.dataset.side=side;
+  }
+  window.addEventListener('resize',place);
+  window.visualViewport?.addEventListener('resize',place);
+  window.visualViewport?.addEventListener('scroll',place);
+  if(window.ResizeObserver)new ResizeObserver(place).observe($('keyRows'));
+  dlg.addEventListener('pointerdown',event=>{
+    if(event.target!==dlg)return;
+    const r=dlg.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dlg.close();
+  });
   function open(el){
     field=el;keys=[...field.value];shift=false;
+    field.classList.add('typing');
+    field.blur();
     mode=el.type==='tel'||el.inputMode==='numeric'||el.type==='number'?'숫자':['name','group','booth','greeting','songQuery','schoolQuery','editName','editSeat','editGroup'].includes(el.id)?'한글':'영어';
-    txt('keyLabel',el.closest('label')?.innerText.split('\n')[0]||el.placeholder||'화면 키보드');
-    dlg.showModal();draw();update();
+    txt('keyLabel',el.id==='group'?$('groupLabel').textContent:el.id==='contact'?$('contactLabel').textContent:el.id==='name'?'이름':el.closest('label')?.innerText.split('\n')[0]||el.placeholder||'화면 키보드');
+    draw();update();dlg.showModal();place();dlg.scrollTop=0;
+    requestAnimationFrame(place);
   }
   for(const input of document.querySelectorAll('dialog input:not([type=checkbox]):not([type=file])')){
     const box=document.createElement('div');box.className='field';
@@ -2418,7 +2670,7 @@ const schoolPicker=(()=>{
       if(ev.pointerType==='touch'&&/Windows/.test(navigator.userAgent)){ev.preventDefault();open(input)}
     });
   }
-  dlg.addEventListener('close',()=>{keys=[];field=null;txt('buffer','')});
+  dlg.addEventListener('close',()=>{if(dlg.open)return;field?.classList.remove('typing');keys=[];field=null;txt('buffer','');txt('keyLabel','화면 키보드')});
   dlg.addEventListener('keydown',e=>{
     if(e.key==='Escape'||e.key==='Tab'||e.ctrlKey||e.altKey)return;
     if(e.key==='Enter'||e.key==='Backspace'||e.key.length===1){
