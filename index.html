@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-xFWX4vb9RRT5g1U3nuA6D18hbswKW/zf43A1SO/Tldk=' 'sha256-NLqvVld057NZKn+hSNuRwdIl4ZGOTbKAXdUF2LWM2U8=' 'sha256-X/GbcOipHvruZbPYXxB4Y2gHctdrtTi5xxaONt9H1Hk=' 'sha256-qs5d+MKVvh2BRXqHt5ocZ2XqKE5jXePB1NYU2fqFcr4=' 'sha256-WFAUoqy7K5zdIWjBJmqFx4wEQgdDT1ms227p+epkCw0=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-uZyYFLeha0yd0zMtHwaWZC2Jvmt1wMuGjFvnyPCm8dE=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-xFWX4vb9RRT5g1U3nuA6D18hbswKW/zf43A1SO/Tldk=' 'sha256-NLqvVld057NZKn+hSNuRwdIl4ZGOTbKAXdUF2LWM2U8=' 'sha256-SD/qbLxcK+K8Hvyiy43hLrNryeSTm5A6ZhDEBVKjVpA=' 'sha256-qs5d+MKVvh2BRXqHt5ocZ2XqKE5jXePB1NYU2fqFcr4=' 'sha256-WFAUoqy7K5zdIWjBJmqFx4wEQgdDT1ms227p+epkCw0=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-uZyYFLeha0yd0zMtHwaWZC2Jvmt1wMuGjFvnyPCm8dE=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 대기 접수</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -1988,9 +1988,10 @@ for(const btn of $('roles').children)btn.onclick=()=>{
   $('grade').value='';$('classNo').value='';
   $('seat').hidden=role!=='학생';const other=role==='기타';
   txt('groupLabel',other?'소속':'학교');$('group').value='';
-  schoolPicker.reset(other);
+  $('group').enterKeyHint=other?'next':'search';schoolPicker.reset(other);
 };
 for(const btn of $('channels').children)btn.onclick=()=>{
+  if(channel===btn.dataset.channel&&channel!=='none')return;
   select('channels',btn);channel=btn.dataset.channel;
   const enabled=channel!=='none',sms=channel==='sms';
   $('delivery').hidden=!enabled;$('contact').required=enabled;
@@ -2030,14 +2031,14 @@ function terms(){
   txt('termsTitle',typeof assisted!=='undefined'&&assisted?'신청자 동의 확인':'개인정보 수집·이용');
   txt('requiredData','이름, 방문 유형, 학교 또는 소속, 대기·입장권 정보, 동의 기록'+(phone?', 입장권 복구용 브라우저 번호':''));
   $('extraRow').hidden=!extra.length;$('contactRow').hidden=channel==='none';
-  txt('extraText',extra.join(', ')+' 이용에 동의합니다. (동명이인 확인·곡 준비)');
-  txt('contactText',(channel==='sms'?'휴대폰 번호':'이메일')+'를 순번 안내'+(channel==='email'&&state.channels.includes(channel)?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
+  txt('extraText',extra.join(', ')+' 이용에 동의합니다. ('+[studentSeat()?'동명이인 확인':'',songPicker.value?'신청곡 준비':''].filter(Boolean).join('·')+')');
+  txt('contactText',(channel==='sms'?'휴대폰 번호를':'이메일 주소를')+' 순번 안내'+(channel==='email'&&state.channels.includes(channel)?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
   for(const id of ['ageOK','collectOK','extraOK','consent','boardOK'])$(id).checked=false;
   $('contact').blur();scrollForm();
 }
 $('backToNotify').onclick=()=>step(true);
 function openRegistration(){
-  role=null;
+  role=null;channel=null;$('backToNotify').disabled=false;
   request=crypto.randomUUID();$('visit').reset();songPicker.reset();$('roles').firstElementChild.click();
   $('issued').hidden=true;$('visit').hidden=false;$('submit').disabled=false;
   step(false);choices.sync();lastTouch=Date.now();if(!$('enroll').open)$('enroll').showModal();
@@ -2060,14 +2061,14 @@ $('visit').onsubmit=async e=>{
   }
   const push=typeof pushSelection==='function'?pushSelection():null;
   const permission={version:'2026-12-17',age:$('ageOK').checked,collect:$('collectOK').checked,board:$('boardOK').checked,extra:$('extraOK').checked,push:!!push};
-  $('submit').disabled=true;$('prev').disabled=true;
+  $('submit').disabled=true;$('backToNotify').disabled=true;
   const active=request;
   try{
     const result=await submitRegistration({request,device:registrationDevice(),type:role,schoolProof:schoolPicker.proof,song:songPicker.value,name:$('name').value,group:$('group').value,
       seat:studentSeat(),channel,contact:$('contact').value,permission,push,autoDelivery:state.channels.includes(channel),consent:$('consent').checked});
     if(active!==request||!$('enroll').open)return;
     showReceipt(result,active);
-  }catch(err){if(active===request){toast(err.message);$('submit').disabled=false}}finally{$('prev').disabled=false}
+  }catch(err){if(active===request){toast(err.message);$('submit').disabled=false}}finally{if(active===request)$('backToNotify').disabled=false}
 };
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 </script>
