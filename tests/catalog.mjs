@@ -59,3 +59,10 @@ $('start').onclick();$('applyHere').onclick();
 assert(opened&&!$('method').open&&!timeout);
 assert(ids.includes('lockStation')&&html.includes('[data-device=admin] #manage #lock'));
 console.log('Verified QR inactivity reset, method navigation and admin lock controls.');
+
+new Script(scripts.join('\n'));
+for(const id of ['adminId','pin','grantGrid','operatorPassword','accountsTab','accountDialog'])assert(ids.includes(id));
+assert(!ids.includes('buffer'));
+assert(!html.includes('KIOSK_MASTER_PROOF')&&!html.includes('KIOSK_PIN'));
+assert(html.includes('kioskTicketMail()')&&html.includes('account-password'));
+console.log('Verified account controls and single field keyboard.');
