@@ -170,3 +170,67 @@ console.log('Verified progressive registration, required fields, back navigation
   mode.matches=true;onModeChange();tap();assert(keyboard.open);
   console.log('Verified fullscreen keyboard, Korean composition, closing and input events.');
 }
+
+
+// Run the device switch with stubbed speech so CI never speaks on the host.
+{
+  const source=name=>html.split('<!-- assets/'+name+'.js -->')[1].split('<script>')[1].split('</script>')[0];
+  const kiosk=source('kiosk');
+  const voice=kiosk.slice(kiosk.indexOf('let kioskVoice='),kiosk.indexOf('async function api('));
+  const speaker={cancel(){},speak(u){this.last=u.text}};
+  const el=new Map();
+  const byId=id=>{
+    if(!el.has(id))el.set(id,{id,replaceChildren(){},close(){this.open=false},firstElementChild:{click(){}},
+      setAttribute(k,v){this[k]=v}});
+    return el.get(id);
+  };
+  const env={
+    $:byId,window:{addEventListener(){},speechSynthesis:speaker},speechSynthesis:speaker,
+    SpeechSynthesisUtterance:class{constructor(text){this.text=text}},
+    document:{documentElement:{dataset:{}},addEventListener(){}},localStorage:{getItem:()=>'{"mode":"board"}',setItem(){}},
+    speaking:false,state:{voice:true},txt(){},icon(){},toast(){},setInterval(){},token:'operator',busy:false,
+    api:async()=>({key:'board-test'})
+  };
+  new Script(voice+source('devices')).runInNewContext(env);
+  const switchTo=async mode=>{byId('device').value=mode;await byId('switchDevice').onclick()};
+  assert(byId('helpOpen').hidden&&env.speaking);
+  env.speak('12번');assert.equal(speaker.last,'12번');
+  env.state.voice=false;env.speak('13번');assert.equal(speaker.last,'12번');
+  env.state.voice=true;
+  await switchTo('kiosk');assert(!env.speaking&&!byId('helpOpen').hidden);
+  byId('listen').onclick();assert(env.speaking);
+  byId('helpDialog').open=true;
+  await switchTo('board');assert(byId('helpOpen').hidden&&!byId('helpDialog').open);
+  byId('listen').onclick();assert(!env.speaking);
+  await switchTo('admin');assert(env.speaking);
+  await switchTo('kiosk');assert(env.speaking);
+  assert(!html.includes('.immersive .mast #helpOpen {display:flex'));
+  const keep=kiosk.slice(kiosk.indexOf('function syncKeepLogin'),kiosk.indexOf("$('adminId').addEventListener"));
+  env.resetMode=false;
+  new Script(keep).runInNewContext(env);
+  byId('adminId').value='operator';env.syncKeepLogin();assert(!byId('keepLoginRow').hidden);
+  byId('keepLogin').checked=true;byId('adminId').value=' adK ';env.syncKeepLogin();
+  assert(byId('keepLoginRow').hidden&&byId('keepLogin').disabled&&!byId('keepLogin').checked);
+  console.log('Verified board help, mode-specific speech and login options.');
+
+  const kinds=byId('templateKinds').children=['call','ticket','mobile'].map(kind=>({dataset:{kind}}));
+  byId('templateInsert').children=[];
+  const defaults={call:'[{부스명}] {번호}번',ticket:'{번호}번 입장권',mobile:'입장해 주세요.'};
+  const data={title:'부스',templates:{...defaults},templateDefaults:defaults,templateVersion:0};
+  let saved;
+  const editor=new Script(source('templates')+';templateEditor;').runInNewContext({
+    ...env,admin:data,txt:(k,v)=>byId(k).textContent=v,select(){},
+    action:async(op,p)=>{assert.equal(op,'templates');saved=p;return false}
+  });
+  editor.sync(data);assert.equal(byId('example').textContent,'[부스] 12번');
+  kinds[1].onclick();assert.equal(byId('example').textContent,'012번 입장권');
+  const box=byId('templateText');
+  box.value='티켓 {번호}';box.oninput();editor.sync(data);
+  kinds[2].onclick();kinds[1].onclick();assert.equal(box.value,'티켓 {번호}');
+  await byId('messageTemplates').onsubmit({preventDefault(){}});
+  assert.equal(saved.templates.ticket,box.value);assert.equal(saved.version,0);
+  data.templateVersion=1;editor.sync(data);assert(!byId('templateConflict').hidden&&byId('templateSave').disabled);
+  byId('templateReload').onclick();assert.equal(box.value,defaults.ticket);
+  editor.clear();assert.equal(box.value,'');
+  console.log('Verified message preview, draft retention and conflicting edits.');
+}

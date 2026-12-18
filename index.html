@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-g5WN6vJnbhyFSL4erDTZ3TeNWk9Jtz+lA3kNt2u4CQQ=' 'sha256-SkZTLHUFJxJBs5Hp8F8+s0bJ/46nb0/t0FDUanw/VzA=' 'sha256-rCLNIiGqIwwm7MR9UkJlsLk4UW9fzRhRjbbyXmpdfX8=' 'sha256-VgH5E8bo0jD7LvK+bVRrR8YGUupSq4ZNGC8uaMm6uW4=' 'sha256-aKiX1y0glIL0Yn3sM38s+xRXuOcMRaAzQO02GJUK8I4=' 'sha256-1ZmaKmDinN0RCMXoM0nrO4JoobQLTkhR+EAdycSXrG4=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-Pq34O0UzmeaOesUIWVkOBKsj3WaUGF44/qEqaD9mUPM=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-fpTf2jNIokyjlF0JVrkhqW1ohV04pgFTP2+gJqtvNSA=' 'sha256-nsYY05uOHTCMJQBEiOJfGQK+Joh6uD8wFipqZ40qT6w=' 'sha256-doslAsJ7X8tMMwy1ZmESXy3D4Y7tQKeE6ag9gPu4M14=' 'sha256-rCLNIiGqIwwm7MR9UkJlsLk4UW9fzRhRjbbyXmpdfX8=' 'sha256-VgH5E8bo0jD7LvK+bVRrR8YGUupSq4ZNGC8uaMm6uW4=' 'sha256-XupOuwHm6HRbkWAber14FIw1fjkKvNVMcga5EgIA0WQ=' 'sha256-wjH2PjPGvaMjUJ/pj6vlayunyZqL0liGfuU5dE3Mmcc=' 'sha256-nwyER+KABKY1tUZgM1b8aqmEVFs/0Mgw4X7AtrJNTIQ=' 'sha256-C9aBql4K3Fqzq8ZaetMqxCjmZYgl+4yrVtqi5jcGCKs=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-pQj0B7bgIacAqkYobj3uw6+WDujDb5/zUe0XRq9BNKo=' 'sha256-EMuToTPSYJrcOL2Y3uB25W4wLP0JmZ0E9xCNj4C15GU=' 'sha256-/sGz79f/ItOfJFOjDRcJiUXklJt7zcSNx52ixVFSuYw=' 'sha256-J2AYWueyJhCkFOwG07aRhH6PeVnNO604sWnwIatDrS4=' 'sha256-b1z07xgNwKcyXu3YKwmpPIlUKkw4qd5fkHbYwEXOOUI='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 대기 접수</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -958,20 +958,20 @@ html.immersive,html.immersive body{width:100%;height:100%;overflow:hidden;oversc
 html.immersive {--head:0px}
 .immersive header,.immersive .mast {display:contents}
 .immersive .mast>*:not(#helpOpen),.immersive #home #listen {display:none!important}
-.immersive .mast #helpOpen {display:flex;position:fixed;top:max(12px,env(safe-area-inset-top));right:var(--gutter);z-index:5;min-width:48px;min-height:48px;gap:8px;padding-inline:10px;background:var(--paper);box-shadow:0 2px 10px #17295014}
+.immersive:not([data-device=board]) .mast #helpOpen {display:flex;position:fixed;top:max(12px,env(safe-area-inset-top));right:var(--gutter);z-index:5;min-width:48px;min-height:48px;gap:8px;padding-inline:10px;background:var(--paper);box-shadow:0 2px 10px #17295014}
 .immersive #heading,.immersive #station h2 {-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
 .immersive #home {min-height:100dvh;padding-top:max(48px,5dvh);padding-bottom:max(16px,env(safe-area-inset-bottom));gap:clamp(12px,2.4dvh,36px)}
 .immersive #home .hero {max-height:none}
 .immersive .stack {transform:translate(-4%,-1%) perspective(140cqw) rotateX(10deg) rotateY(-11deg) rotateZ(-9deg)}
 .immersive .entryActions {flex:none}
 .immersive .mode span {display:none}
-.immersive .mast #helpOpen {width:52px;right:calc(var(--gutter) + 12px);top:max(12px,env(safe-area-inset-top))}
+.immersive:not([data-device=board]) .mast #helpOpen {width:52px;right:calc(var(--gutter) + 12px);top:max(12px,env(safe-area-inset-top))}
 @media(orientation:portrait),(max-width:760px){
  .immersive #home .hero {padding-top:clamp(30px,4dvh,75px)}
  .immersive #home .stack {transform:translate(-1%,-3%) perspective(140cqw) rotateX(9deg) rotateY(-11deg) rotateZ(-8deg)}
 }
 @media(max-width:570px){
- .immersive .mast #helpOpen {width:46px;right:calc(var(--gutter) + 8px);top:9px}
+ .immersive:not([data-device=board]) .mast #helpOpen {width:46px;right:calc(var(--gutter) + 8px);top:9px}
  .immersive #home {padding-top:32px;gap:10px}
 }
 
@@ -1159,8 +1159,8 @@ html.immersive {--head:0px}
 #noticeTargets button{min-height:48px;white-space:normal}
 #noticeForm label{margin:0}
 #noticeCount{color:var(--muted);font-variant-numeric:tabular-nums}
-#noticeMessage{width:100%;resize:vertical;font:inherit;line-height:1.5;padding:14px;border:1px solid var(--thin);border-radius:14px;color:inherit;background:var(--sheet);margin-top:8px}
-#noticeMessage:focus{outline:2px solid var(--blue)}
+#noticeMessage,#templateText{width:100%;resize:vertical;font:inherit;line-height:1.5;padding:14px;border:1px solid var(--thin);border-radius:14px;color:inherit;background:var(--sheet);margin-top:8px}
+#noticeMessage:focus,#templateText:focus{outline:2px solid var(--blue)}
 #noticeForm .actions{margin-top:18px}
 #noticeSend:disabled{opacity:.55}
 
@@ -1184,8 +1184,22 @@ html.immersive {--head:0px}
  #keyboard #keyRows{gap:4px}
 }
 
-#noticeForm .field textarea{padding-right:54px}
+#noticeForm .field textarea,#messageTemplates .field textarea{padding-right:54px}
 .field textarea.typing{outline:3px solid var(--blue);outline-offset:2px}
+
+#keepLoginRow{gap:9px;margin:18px 0;font-size:1rem}
+#templateCount{font-size:.86rem;color:var(--muted);margin-left:auto}
+#messageTemplates .bar label{margin:0}
+#templateKinds{margin:14px 0 18px}
+#templateText{font-size:1rem;min-height:134px}
+#templateInsert{display:flex;gap:6px}
+#messageTemplates .templateTools{gap:5px;flex-wrap:wrap;margin-top:8px}
+#messageTemplates .templateTools button{padding:0 11px;font-size:.92rem;min-height:40px;background:var(--blue-tint);color:var(--blue)}
+#messageTemplates #templateDefault{background:none;color:var(--muted)}
+#messageTemplates h4{margin:20px 0 8px}
+#example{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#templateConflict{flex-wrap:wrap;margin-bottom:12px}
+#providerOptions{margin-top:32px}
 
 </style>
 
@@ -1592,6 +1606,7 @@ html.immersive {--head:0px}
    <label>새 비밀번호 확인<input type="password" id="repeatPass" maxlength="64" autocomplete="new-password"></label>
 
   </div>
+  <label class="check" id="keepLoginRow" hidden><input type="checkbox" id="keepLogin" autocomplete="off">이 기기에서 로그인 유지</label>
   <button class="primary wide" id="loginSubmit" type="submit">잠금 해제</button>
   <button class="wide" type="button" id="forgot">비밀번호 찾기</button>
   <button class="wide" type="button" id="haveCode">임시 비밀번호 입력</button>
@@ -1649,7 +1664,25 @@ html.immersive {--head:0px}
   <button id="reset" class="danger wide">대기 명단과 순번 초기화</button>
  </section>
  <section id="send" hidden>
-  <p class="note">키오스크에서 이메일을 입력하면 QR 입장권을 보냅니다. 첫 호출 때 선택한 문자 또는 이메일로 차례를 알려 드립니다.</p>
+  <form id="messageTemplates" hidden>
+   <h3>자동 발송 문구</h3>
+   <div class="choices" id="templateKinds" role="group" aria-label="발송 종류">
+    <button type="button" data-kind="call">호출 안내</button>
+    <button type="button" data-kind="ticket">입장권 메일</button>
+    <button type="button" data-kind="mobile">모바일 알림</button>
+   </div>
+   <div class="bar"><label for="templateText" id="templateLabel">호출 문자·이메일</label><small id="templateCount"></small></div>
+   <textarea id="templateText" maxlength="300" rows="5" autocomplete="off"></textarea>
+   <div class="bar templateTools">
+    <div id="templateInsert"><button type="button" data-tag="{부스명}">＋ 부스명</button><button type="button" data-tag="{번호}">＋ 번호</button></div>
+    <button type="button" id="templateDefault">기본 문구</button>
+   </div>
+   <h4>미리보기</h4><p class="example" id="example"></p>
+   <div class="bar" id="templateConflict" hidden>다른 관리자가 문구를 변경했습니다.<button type="button" id="templateReload">최신 문구 불러오기</button></div>
+   <button class="primary wide" id="templateSave">발송 문구 저장</button>
+  </form>
+  <div id="providerOptions" hidden>
+  <h3>발신 계정</h3>
   <details>
    <summary>문자 · SOLAPI <span id="smsState"></span></summary>
    <form id="smsConfig" autocomplete="off">
@@ -1669,8 +1702,7 @@ html.immersive {--head:0px}
     <div class="pair"><button type="button" data-remove="email">연결 해제</button><button class="primary">이메일 설정 저장</button></div>
    </form>
   </details>
-  <h3>발송 문구 미리보기</h3><p class="example" id="example"></p>
-  <p class="note">저장할 때 실제 메시지를 보내지 않습니다. 호출 후 ‘발송 접수’는 발송 서비스가 요청을 받았다는 뜻이며, 최종 수신 여부는 서비스에서 확인하세요.</p>
+  </div>
  </section>
  <section id="accounts" hidden>
   <div class="bar"><h3>관리자 계정 <span id="accountCount"></span></h3><button id="addOperator" class="primary" type="button">＋ 계정 추가</button></div>
@@ -1693,6 +1725,7 @@ html.immersive {--head:0px}
     <label class="check"><input type="checkbox" value="queue">호출·접수 운영</label>
     <label class="check"><input type="checkbox" value="edit">예약 추가·편집·취소</label>
     <label class="check"><input type="checkbox" value="notify">개별 알림 발송</label>
+    <label class="check"><input type="checkbox" value="templates">자동 발송 문구 관리</label>
     <label class="check"><input type="checkbox" value="settings">부스·반주기 설정</label>
     <label class="check"><input type="checkbox" value="device">기기 화면 전환</label>
     <label class="check"><input type="checkbox" value="clear">명단·순번 초기화</label>
@@ -1943,7 +1976,13 @@ const songPicker=(()=>{
   byId('browseAll').onclick=()=>{showAll=true;search()};
   byId('reloadSongs').onclick=open;
   byId('removeSong').onclick=()=>{selected(null);query.focus()};
-  byId('moreSongs').onclick=showMore;
+  byId('moreSongs').onclick=()=>{
+    const before=list.children.length;
+    showMore();
+    if(list.children.length===before)return;
+    const dy=Math.min(list.clientHeight*.45,list.children[before].offsetHeight*2);
+    list.scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     editCallback=null;byId('songArea').append(panel);
@@ -2056,22 +2095,45 @@ $('heading').onclick=tapTitle;
 $('station').querySelector('h2').onclick=tapTitle;
 document.addEventListener('keydown',e=>{if(immersive&&e.key==='Escape')leaveFullscreen()},true);
 $('helpOpen').onclick=()=>{
+  if($('helpOpen').hidden)return;
   $('how').replaceChildren(...Array.from($('guide').children,node=>node.cloneNode(true)));
   $('how').querySelector('[id]')?.removeAttribute('id');
   $('helpDialog').showModal();
 };
+let kioskVoice=false,blockedCall=null;
+function setSpeaking(enabled){
+  if(!enabled&&speaking)window.speechSynthesis?.cancel();
+  blockedCall=null;
+  speaking=enabled;
+  $('listen').setAttribute('aria-pressed',String(speaking));
+  icon('listen',speaking?'loud':'mute',speaking?'음성 안내 끄기':'음성 안내 켜기');
+}
 function speak(content){
-  if(!speaking||!state.voice||!window.speechSynthesis)return;
+  if(!speaking||!state?.voice||!window.speechSynthesis)return;
+  blockedCall=null;
   speechSynthesis.cancel();
+  const call=state.call;
   const u=new SpeechSynthesisUtterance(content);u.lang='ko-KR';u.rate=.96;
-  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('음성 안내를 사용할 수 없습니다. 한국어 음성 설정을 확인하세요.')};
+  u.onerror=e=>{
+    if(!speaking||!state.voice||call!==state.call||['interrupted','canceled'].includes(e.error))return;
+    if(e.error==='not-allowed'&&call){
+      blockedCall={call,content};
+      toast('음성 안내를 시작하려면 화면을 한 번 눌러 주세요.');
+    }else toast('음성 안내를 사용할 수 없습니다. 한국어 음성 설정을 확인하세요.');
+  };
   speechSynthesis.speak(u);
 }
+function retryVoice(){
+  if(!blockedCall)return;
+  const pending=blockedCall;blockedCall=null;
+  if(online&&state?.call===pending.call)speak(pending.content);
+}
+document.addEventListener('click',retryVoice);
+document.addEventListener('keydown',retryVoice);
 $('listen').onclick=()=>{
-  speaking=!speaking;$('listen').setAttribute('aria-pressed',String(speaking));
-  icon('listen',speaking?'loud':'mute',speaking?'음성 안내 끄기':'음성 안내 켜기');
+  setSpeaking(!speaking);
+  if(devices.mode==='kiosk')kioskVoice=speaking;
   if(speaking)speak(state.current?state.current+'번, 입장해 주세요.':'음성 안내를 시작합니다.');
-  else window.speechSynthesis?.cancel();
 };
 async function api(url,payload,session=''){
   let res;
@@ -2081,7 +2143,7 @@ async function api(url,payload,session=''){
   }catch{throw Error('잠시 후 다시 시도해 주세요.')}
   const body=await res.json();
   if(res.status===401&&token&&session===token)$('manage').close();
-  if(!res.ok)throw Error(body.error||'다시 시도해 주세요.');
+  if(!res.ok)throw Object.assign(Error(body.error||'다시 시도해 주세요.'),{status:res.status});
   return body;
 }
 function render(s){
@@ -2100,6 +2162,7 @@ function render(s){
   $('now').setAttribute('aria-label',s.current?s.current+'번':'호출 대기 중');
   $('start').disabled=!s.open;$('start').querySelector('span').textContent=s.open?'대기 신청하기':'접수 일시 중지';
   $('listen').hidden=!s.voice||!window.speechSynthesis;
+  if(!s.voice||!s.call)blockedCall=null;
   songPicker.configure(s.machine||'tj');
   const emailReady=s.channels.includes('email');
   $('applyHere').disabled=!emailReady;
@@ -2137,7 +2200,10 @@ async function poll(){
     online=false;$('start').disabled=true;$('start').querySelector('span').textContent='잠시 후 다시 시도해 주세요';
   }finally{polling=false}
 }
-window.addEventListener("DOMContentLoaded",()=>poll());setInterval(()=>{if(!document.hidden)poll()},3500);
+window.addEventListener('DOMContentLoaded',async()=>{
+  polling=true;
+  try{await operatorSession.restore()}finally{polling=false;poll()}
+});setInterval(()=>{if(!document.hidden)poll()},3500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 let assisted=false;
 function registrationDevice(){return null}
@@ -2168,14 +2234,21 @@ function showReceipt(result,active){
     poll();
 }
 $('enroll').onclose=()=>{assisted=false;txt('visitKind','대기 신청');request=null;schoolPicker.reset(false);songPicker.reset();ticketSharing.clear();for(const id of ['reviewPerson','reviewGroup','mailResult'])txt(id,'');clearInterval(receiptTimer);$('visit').reset();txt('myNumber','');$('ticketImage').removeAttribute('src')};
-let resetMode=false;
+let resetMode=false,remembered=false;
+function syncKeepLogin(){
+  const id=$('adminId').value.trim();
+  const allowed=!resetMode&&id.toLowerCase()!=='adk';
+  $('keepLoginRow').hidden=$('keepLogin').disabled=!allowed;
+  if(!allowed)$('keepLogin').checked=false;
+}
+$('adminId').addEventListener('input',syncKeepLogin);
 function loginForm(reset){
   const existing=$('adminId').value;
   resetMode=reset;
   $('unlock').reset();$('newAccount').hidden=!reset;
   $('newPass').required=$('repeatPass').required=reset;
   $('adminId').value=reset?'ADK':existing;
-  $('adminId').readOnly=reset;
+  $('adminId').readOnly=reset;syncKeepLogin();
   txt('passwordLabel',reset?'임시 비밀번호':'비밀번호');
   $('pin').placeholder=reset?'임시 비밀번호':'비밀번호';
   txt('loginTitle',reset?'마스터 비밀번호 재설정':'관리자 로그인');
@@ -2272,7 +2345,7 @@ $('noticeForm').onsubmit=async e=>{
 function renderAdmin(s){
   const changed=s.revision!==admin?.revision;
   admin=s;
-  accountPanel.render(s);
+  accountPanel.render(s);templateEditor.sync(s);
   const can=right=>s.me.permissions.includes(right);
   const current=s.serving,sending=current?.status==='sending';
   txt('currentTitle',current?pad(current.num)+'번 응대 중':'호출 대기 중');
@@ -2320,27 +2393,39 @@ function renderAdmin(s){
   for(const k of ['email','sms']){
     txt(k+'State',s.senders[k]?'설정됨':'미설정');document.querySelector('[data-remove="'+k+'"]').disabled=!s.senders[k];
   }
-  txt('example','['+s.title+'] 12번 차례입니다. 부스로 와 주세요.');
 }
 function ask(title,body,run){txt('questionTitle',title);txt('questionText',body);$('ok').onclick=()=>{$('question').close();run()};$('question').showModal()}
 for(const btn of $('tabs').children)btn.onclick=()=>{
   if(btn.hidden)return;select('tabs',btn);for(const pane of ['queue','setup','send','accounts'])$(pane).hidden=pane!==btn.dataset.pane;
   $('manage').scrollTop=0;
 };
+function openManager(result,restored=false){
+  token=result.token;adminStart=lastTouch=Date.now();admin=null;
+  remembered=result.keep===true&&!result.state.me.master;
+  render(result.state);renderAdmin(result.state);
+  $('recoveryEmail').value=admin.recovery||'';$('machine').value=admin.machine||'tj';$('booth').value=admin.title;$('greeting').value=admin.welcome;$('duration').value=admin.seconds/60;
+  $('interval').value=admin.auto||admin.seconds;$('voice').checked=admin.voice;
+  $('device').value=devices.mode;choices.sync();$('tabs').firstElementChild.click();$('manage').showModal();
+  txt('lockStation',remembered?'로그아웃':'관리자 화면 잠금');
+  if(!restored){
+    if(remembered)operatorSession.remember(result).catch(()=>{
+      if(token===result.token)toast('이 브라우저에서 로그인 정보를 저장할 수 없습니다.');
+    });
+    else operatorSession.forget();
+  }
+}
 $('unlock').onsubmit=async e=>{
   e.preventDefault();
   try{
     if($('newPass').value!==$('repeatPass').value)return toast('새 비밀번호를 똑같이 입력하세요.');
     if($('loginSubmit').disabled)return;
     $('loginSubmit').disabled=true;
-    const result=await api('login',{id:$('adminId').value.trim(),pin:$('pin').value,password:$('newPass').value,reset:resetMode});
+    syncKeepLogin();
+    const result=await api('login',{keep:$('keepLogin').checked,id:$('adminId').value.trim(),pin:$('pin').value,password:$('newPass').value,reset:resetMode});
     if(!$('login').open){api('lock',{},result.token).catch(()=>{});return}
     if(!result.state?.me){api('lock',{},result.token).catch(()=>{});throw Error('관리자 설정을 업데이트 중입니다. 잠시 후 다시 시도해 주세요.')}
-    $('login').close();token=result.token;adminStart=Date.now();admin=null;
-    render(result.state);renderAdmin(result.state);
-    $('recoveryEmail').value=admin.recovery||'';$('machine').value=admin.machine||'tj';$('booth').value=admin.title;$('greeting').value=admin.welcome;$('duration').value=admin.seconds/60;
-    $('interval').value=admin.auto||admin.seconds;$('voice').checked=admin.voice;
-    $('device').value=devices.mode;choices.sync();$('tabs').firstElementChild.click();$('manage').showModal();
+    $('login').close();
+    openManager(result);
   }catch(err){$('pin').value='';toast(err.message)}finally{$('loginSubmit').disabled=false}
 };
 $('security').onsubmit=async e=>{
@@ -2352,12 +2437,15 @@ $('security').onsubmit=async e=>{
     if(!admin.me.master&&!$('new').value)return toast('새 비밀번호를 입력하세요.');
     const result=await api('password',{id:admin.me.id,pin:$('old').value,password:$('new').value||$('old').value,...(admin.me.master?{email:$('recoveryEmail').value}:{})},session);
     if(!token||session!==token||!$('manage').open){api('lock',{},result.token).catch(()=>{});return}
-    token=result.token;adminStart=Date.now();render(result.state);renderAdmin(result.state);
+    remembered=false;operatorSession.forget();txt('lockStation','관리자 화면 잠금');
+    token=result.token;adminStart=lastTouch=Date.now();render(result.state);renderAdmin(result.state);
     $('security').reset();$('recoveryEmail').value=admin.recovery||'';toast('계정 설정을 저장했습니다.');
   }catch(err){toast(err.message)}
 };
 $('manage').onclose=()=>{
-  const session=token;token='';admin=null;accountPanel.lock();
+  if(remembered)operatorSession.forget();
+  remembered=false;
+  const session=token;token='';admin=null;accountPanel.lock();templateEditor.clear();
   if(state)state=Object.fromEntries(Object.entries(state).filter(([key])=>['machine','title','welcome','waiting','current','voice','open','seconds','channels','revision','schools','setup','canRecover','call'].includes(key)));
   if(session)api('lock',{},session).catch(()=>{});
   $('noticeDialog').close();
@@ -2385,7 +2473,8 @@ $('finish').onclick=()=>{
 };
 $('call').onclick=()=>action('next');
 $('recall').onclick=()=>{
-  if(!admin.voice||!speaking)return toast('접수 화면에서 음성 안내를 먼저 켜 주세요.');
+  if(!admin.voice)return toast('운영 설정에서 번호 음성 안내를 허용해 주세요.');
+  if(!speaking)return toast('이 기기의 음성 안내를 먼저 켜 주세요.');
   action('recall');
 };
 $('retry').onclick=()=>ask('알림을 다시 보낼까요?','이미 도착했다면 중복으로 발송될 수 있습니다. 서비스 내역을 확인한 후 진행하세요.',()=>action('retry'));
@@ -2419,7 +2508,7 @@ function clock(){
   if($('helpDialog').open&&now-lastTouch>90000)$('helpDialog').close();
   if($('enroll').open&&now-lastTouch>90000){$('schoolDialog').close();$('choiceDialog').close();$('songPicker').close();$('keyboard').close();$('enroll').close()}
   if($('login').open&&now-lastTouch>90000){$('keyboard').close();$('login').close()}
-  if($('manage').open&&(now-lastTouch>120000||now-adminStart>295000)){$('keyboard').close();$('manage').close()}
+  if($('manage').open&&!remembered&&(now-lastTouch>120000||now-adminStart>295000)){$('keyboard').close();$('manage').close()}
 }
 clock();setInterval(clock,1000);
 </script>
@@ -2760,7 +2849,8 @@ const accountPanel=(()=>{
     $('staffAdd').hidden=!can('edit');
     for(const id of ['pause','recall','call','finish','autoSettings'])$(id).hidden=!can('queue');
     $('preferences').hidden=!can('settings');$('reset').hidden=!can('clear');
-    $('sendTab').hidden=$('accountsTab').hidden=$('recoveryRow').hidden=$('recoveryNote').hidden=!master;
+    $('sendTab').hidden=!master&&!can('templates');
+    $('providerOptions').hidden=$('accountsTab').hidden=$('recoveryRow').hidden=$('recoveryNote').hidden=!master;
     $('recoveryEmail').disabled=!master;
     txt('securityTitle',master?'내 비밀번호 · 복구 이메일':'내 비밀번호 변경');
     if(master){
@@ -2781,6 +2871,141 @@ const accountPanel=(()=>{
   return {render,lock};
 })();
 </script>
+<!-- assets/templates.js -->
+<script>
+'use strict';
+const templateEditor=(()=>{
+  const form=$('messageTemplates'),input=$('templateText'),buttons=Array.from($('templateKinds').children);
+  let kind='call',saved=null,draft=null,version=null,saving=false;
+  const dirty=()=>buttons.some(b=>draft[b.dataset.kind]!==saved[b.dataset.kind]);
+  function preview(){
+    const body=input.value.trim();
+    txt('templateCount',input.value.length+' / 300');
+    txt('example',body.replace(/\{(부스명|번호)\}/g,(_,key)=>key==='부스명'?admin.title:kind==='ticket'?'012':'12'));
+    $('templateDefault').disabled=saving||input.value===admin.templateDefaults[kind];
+    $('templateSave').disabled=saving||!dirty()||version!==admin.templateVersion;
+    $('templateConflict').hidden=version===admin.templateVersion;
+  }
+  function choose(next){
+    kind=next;
+    select('templateKinds',buttons.find(b=>b.dataset.kind===kind));
+    input.value=draft[kind];
+    txt('templateLabel',kind==='call'?'호출 문자·이메일':kind==='ticket'?'QR 입장권 이메일':'모바일 호출 알림');
+    preview();
+  }
+  function load(s){
+    version=s.templateVersion;saved={...s.templates};draft={...saved};choose(kind);
+  }
+  function sync(s){
+    form.hidden=!s.templates;
+    if(form.hidden)return;
+    if(!saved||version!==s.templateVersion&&!dirty())load(s);
+    else preview();
+  }
+  for(const button of buttons)button.onclick=()=>choose(button.dataset.kind);
+  input.oninput=()=>{if(draft){draft[kind]=input.value;preview()}};
+  for(const b of $('templateInsert').children)b.onclick=()=>{
+    if(saving)return;
+    const tag=b.dataset.tag;
+    if(input.value.length+tag.length-(input.selectionEnd-input.selectionStart)>input.maxLength)return toast('300자까지 입력할 수 있습니다.');
+    input.setRangeText(tag,input.selectionStart,input.selectionEnd,'end');
+    input.oninput();input.focus({preventScroll:true});
+  };
+  $('templateDefault').onclick=()=>{draft[kind]=admin.templateDefaults[kind];choose(kind)};
+  $('templateReload').onclick=()=>load(admin);
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(saving||!draft||busy||!token||!dirty()||version!==admin.templateVersion)return;
+    const empty=buttons.find(b=>!draft[b.dataset.kind].trim());
+    if(empty){choose(empty.dataset.kind);input.focus();return toast('문구를 입력해 주세요.')}
+    saving=true;input.disabled=true;preview();
+    const session=token;
+    try{
+      const ok=await action('templates',{version,templates:{...draft}},'발송 문구를 저장했습니다.');
+      if(ok&&session===token)load(admin);
+    }finally{
+      saving=false;input.disabled=false;
+      if(draft)preview();
+    }
+  };
+  function clear(){
+    saved=draft=version=null;kind='call';input.value='';txt('example','');
+    form.hidden=true;$('templateConflict').hidden=true;
+  }
+  return {sync,clear};
+})();
+</script>
+<!-- assets/session.js -->
+<script>
+'use strict';
+// Remember an individually revocable random session, never the administrator's password.
+const operatorSession=(()=>{
+  const name='drhs-kiosk-operator-v1';
+  const slot='active';
+  let revision=0;
+  function access(edit){
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open(name,1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('login');
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result;
+        const tx=db.transaction('login',edit?'readwrite':'readonly');
+        const store=tx.objectStore('login');
+        const current=store.get(slot);
+        if(edit)current.onsuccess=()=>edit(store,current.result);
+        tx.oncomplete=()=>{db.close();resolve(current.result)};
+        tx.onabort=()=>{db.close();reject(tx.error)};
+      };
+    });
+  }
+  async function remember(result){
+    const stamp=++revision;
+    const id=result.state.me.id;
+    const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(result.token));
+    if(revision!==stamp||token!==result.token)return;
+    const ref=crypto.randomUUID();
+    await access(store=>{if(revision===stamp)store.put({id,ref,key,iv,sealed},slot)});
+    if(stamp!==revision)return;
+    localStorage.setItem(name,ref);
+  }
+  async function forget(ref){
+    ++revision;
+    try{
+      const current=localStorage.getItem(name);
+      if(!current||ref&&ref!==current)return;
+      localStorage.removeItem(name);
+      await access((store,record)=>{if(record?.ref===current)store.delete(slot)});
+    }catch{}
+  }
+  async function restore(){
+    let ref;
+    try{
+      ref=localStorage.getItem(name);
+      if(!ref)return;
+      const saved=await access();
+      if(!saved||saved.ref!==ref){await forget(ref);return}
+      const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.key,saved.sealed);
+      const secret=new TextDecoder().decode(raw);
+      const s=await api('resume',{},secret);
+      if(ref!==localStorage.getItem(name)||token||$('login').open||$('enroll').open||$('method').open)return;
+      if(s.me?.master||s.me?.id!==saved.id){await forget(ref);return}
+      openManager({token:secret,state:s,keep:true},true);
+    }catch(e){
+      if(ref&&(e.status===401||e.status===403||e.name==='OperationError'))await forget(ref);
+    }
+  }
+  window.addEventListener('storage',event=>{
+    if((event.key===name||event.key===null)&&remembered&&$('manage').open){
+      remembered=false;
+      $('manage').close();
+    }
+  });
+  return {remember,restore,forget};
+})();
+</script>
 <!-- assets/devices.js -->
 <script>
 'use strict';
@@ -2792,6 +3017,9 @@ const devices=(()=>{
     if(!['board','admin'].includes(mode))mode='kiosk';
     config={mode,grant};
     document.documentElement.dataset.device=mode;
+    $('helpOpen').hidden=mode==='board';
+    if(mode==='board'&&$('helpDialog').open)$('helpDialog').close();
+    setSpeaking(mode!=='kiosk'||kioskVoice);
     $('board').hidden=mode!=='board';$('station').hidden=mode!=='admin';
     $('device').value=mode;
     rows=[];page=lastPage=0;$('boardRows').replaceChildren();
@@ -3148,7 +3376,7 @@ const schoolPicker=(()=>{
     field=el;original=field.value;keys=[...original];shift=false;
     field.classList.add('typing');
     field.blur();
-    mode=el.type==='tel'||inputs.get(el)==='numeric'||el.type==='number'?'숫자':['name','group','booth','greeting','songQuery','schoolQuery','editName','editSeat','editGroup','noticeMessage'].includes(el.id)?'한글':'영어';
+    mode=el.type==='tel'||inputs.get(el)==='numeric'||el.type==='number'?'숫자':['name','group','booth','greeting','songQuery','schoolQuery','editName','editSeat','editGroup','noticeMessage','templateText'].includes(el.id)?'한글':'영어';
     txt('keyLabel',el.id==='group'?$('groupLabel').textContent:el.id==='contact'?$('contactLabel').textContent:el.id==='name'?'이름':el.closest('label')?.innerText.split('\n')[0]||el.placeholder||'화면 키보드');
     draw();dlg.showModal();update();place();dlg.scrollTop=0;
     requestAnimationFrame(place);
