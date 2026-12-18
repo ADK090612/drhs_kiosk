@@ -26,7 +26,7 @@ for(const script of scripts){
 }
 console.log('Verified inline scripts, element IDs and catalogues.');
 
-for(const id of ['visitPhone','hold','heldRows','remindAt','noticePresets','qrReminder','applyByQR','applyHere','entryQR','staffAdd','adminScan','reviewGroup','ageOK','collectOK','boardOK','allOK','contactPolicy','noticeMessage','noticeSend','backToStart','boardMode'])assert(ids.includes(id));
+for(const id of ['visitPhone','hold','heldRows','remindAt','noticePresets','qrReminder','applyByQR','applyHere','entryQR','staffAdd','adminScan','reviewGroup','ageOK','collectOK','boardOK','allOK','contactPolicy','noticeMessage','noticeSend','backToStart','kioskSmsOpt','smsToggle','textNow','smsOpen','copySms'])assert(ids.includes(id));
 assert(html.includes('QR이 없으면 입장할 수 없습니다.')&&html.includes('꼭 사진으로 찍어 두세요.'));
 assert(!html.includes('QR 이미지 선택')&&!html.includes('현재 호출 번호'));
 assert(!html.includes('id="saveQR"')&&!html.includes('type="file"'));
@@ -70,6 +70,7 @@ console.log('Verified account controls and single field keyboard.');
 
 // Run the bundled registration with small DOM stand-ins and no network calls.
 const visitCode=html.split('<!-- assets/registration.js -->')[1].split('<script>')[1].split('</script>')[0];
+for(const id of ['boardMode','showMasked','numberOnly','smsConfig'])assert(!ids.includes(id));
 const registrationControls=new Map();
 function control(id){
   if(!registrationControls.has(id))registrationControls.set(id,{
@@ -116,13 +117,15 @@ control('visitPhone').value='010-1234-567';await submitVisit();assert(control('t
 control('visitPhone').value='010-0000-0000';
 control('contact').value='';await submitVisit();assert(!control('termsStep').hidden);assert(!control('requiredData').textContent.includes('이메일'));control('backToNotify').click();
 control('contact').value='invalid';await submitVisit();assert(control('termsStep').hidden);
+assert(!control('kioskSmsRow').hidden);control('kioskSmsOpt').checked=true;
 control('contact').value='test@example.invalid';await submitVisit();
-assert(!control('termsStep').hidden&&!control('contactRow').hidden);
+assert.match(control('contactText').textContent,/문자로/);assert(!control('termsStep').hidden&&!control('contactRow').hidden);
 assert(control('submit').disabled);
 control('backToNotify').click();control('prev').click();
 assert(!control('songStep').hidden&&picker.value.no==='83945');
 await submitVisit();await submitVisit();
 control('allOK').checked=true;control('allOK').onchange();await submitVisit();
+assert(payload.permission.sms);assert(payload.permission.board&&payload.permission.boardConfirmed);assert.match(control('boardText').textContent,/가린 이름과 이메일/);
 assert.equal(payload.phone,'010-0000-0000');assert(payload.permission.phone);assert.equal(payload.channel,'email');assert(payload.autoDelivery&&payload.consent&&payload.permission.extra);
 assert.equal(payload.seat,'2학년 7반');assert.equal(payload.song.no,'83945');
 context.openRegistration();control('교직원').click();assert(control('seat').hidden);
@@ -241,4 +244,45 @@ console.log('Verified progressive registration, required fields, back navigation
   byId('templateReload').onclick();assert.equal(box.value,defaults.ticket);
   editor.clear();assert.equal(box.value,'');
   console.log('Verified message preview, draft retention and conflicting edits.');
+}
+
+// Simulate the operator's device. The SMS flow must not call the server or send a message.
+{
+  const fragment=html.slice(html.indexOf('let draft=null;'),html.indexOf('function renderNoShows('));
+  const selectCode=html.slice(html.indexOf('function select(id,button)'),html.indexOf('for(let i=1;i<=30;i++)'));
+  function element(){
+    return {children:[],value:'',append(b){this.children.push(b)},replaceChildren(){this.children=[]},
+      get firstElementChild(){return this.children[0]},setAttribute(k,v){this[k]=v},click(){return this.onclick()},
+      select(){this.selected=true},focus(){},showModal(){this.open=true},close(){this.open=false;this.onclose?.()}};
+  }
+  const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id)};
+  const target={id:'sample',num:7,version:1,phone:'010-0000-0001',canText:true};
+  const admin={serving:null,items:[target]},copies=[],links=[],alerts=[];
+  const ctx={$:get,token:'fixture',busy:false,admin,info:()=>'예시',pad:n=>String(n).padStart(3,'0'),
+    toast:msg=>alerts.push(msg),txt:(id,text)=>get(id).textContent=text,
+    navigator:{clipboard:{writeText:async text=>copies.push(text)}},location:{assign:href=>links.push(href)},
+    document:{createElement:element,execCommand:()=>false},action(){assert.fail('Unexpected network delivery')}};
+  new Script(selectCode+fragment).runInNewContext(ctx);
+  get('manage').open=true;
+  const btn=element(),send=()=>get('noticeForm').onsubmit({preventDefault(){}});
+  ctx.smsButton(btn,null);assert(btn.hidden);
+  ctx.smsButton(btn,{...target,canText:false});assert(btn.hidden);
+  ctx.smsButton(btn,{...target,phone:'01000000001?body=not-allowed'});assert(btn.hidden);
+  ctx.smsButton(btn,target);assert(!btn.hidden);btn.click();
+  assert.equal(get('noticeRecipient').children[0].textContent,'010-0000-0001');
+  assert.equal(get('noticePresets').children.length,4);
+  get('noticePresets').children[3].click();assert.match(get('noticeMessage').value,/007번.*늦어/);
+  await send();assert.deepEqual(links,['sms:01000000001']);assert.equal(copies[0],get('noticeMessage').value);
+  get('noticeMessage').value='직접 수정';get('noticeMessage').oninput();await get('copySms').click();
+  assert.equal(copies.at(-1),'직접 수정');assert.equal(links.length,1);
+  admin.items[0]={...target,phone:'01000000002'};await send();assert.equal(links.length,1);assert(alerts.length);
+  get('noticeDialog').close();assert(!get('noticeMessage').value);
+  admin.items=[];admin.serving={...target,canText:false,canFollowUp:true};
+  ctx.smsButton(btn,admin.serving);btn.click();assert.equal(get('noticePresets').children.length,1);
+  assert.match(get('noticeMessage').value,/응답/);
+  ctx.navigator.clipboard.writeText=async()=>{throw Error('blocked')};
+  await send();assert(get('noticeMessage').selected&&!get('smsOpen').hidden);assert.equal(links.length,1);
+  get('smsOpen').click();assert.equal(links.at(-1),'sms:01000000001');assert.equal(links.length,2);
+  ctx.navigator.clipboard.writeText=async()=>{admin.serving=null};await send();assert.equal(links.length,2);
+  console.log('Verified operator SMS presets, clipboard, phone masking boundary, stale target and manual fallback.');
 }
