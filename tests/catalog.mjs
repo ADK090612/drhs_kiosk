@@ -26,7 +26,8 @@ for(const script of scripts){
 }
 console.log('Verified inline scripts, element IDs and catalogues.');
 
-for(const id of ['applyByQR','applyHere','entryQR','staffAdd','adminScan','reviewGroup','ageOK','collectOK','boardOK','allOK','contactPolicy','noticeMessage','noticeSend','backToStart','boardMode'])assert(ids.includes(id));
+for(const id of ['visitPhone','hold','heldRows','remindAt','noticePresets','qrReminder','applyByQR','applyHere','entryQR','staffAdd','adminScan','reviewGroup','ageOK','collectOK','boardOK','allOK','contactPolicy','noticeMessage','noticeSend','backToStart','boardMode'])assert(ids.includes(id));
+assert(html.includes('QR이 없으면 입장할 수 없습니다.')&&html.includes('꼭 사진으로 찍어 두세요.'));
 assert(!html.includes('QR 이미지 선택')&&!html.includes('현재 호출 번호'));
 assert(!html.includes('id="saveQR"')&&!html.includes('type="file"'));
 assert(html.includes('staff-join')&&html.includes('2026-12-18'));
@@ -108,8 +109,12 @@ await submitVisit();await submitVisit();assert(!control('songStep').hidden);
 picker.value={brand:'tj',no:'83945'};
 await submitVisit();assert(!control('notify').hidden&&control('channels').hidden);
 assert(control('privacy').hidden&&!control('privacy').textContent);
-assert.equal(context.channel,'email');assert(control('contact').required&&!control('contact').disabled);
+assert.equal(context.channel,'email');assert(!control('contact').required&&!control('contact').disabled);
 await submitVisit();assert(control('termsStep').hidden);
+control('contact').value='test@example.invalid';await submitVisit();assert(control('termsStep').hidden);
+control('visitPhone').value='010-1234-567';await submitVisit();assert(control('termsStep').hidden);
+control('visitPhone').value='010-0000-0000';
+control('contact').value='';await submitVisit();assert(!control('termsStep').hidden);assert(!control('requiredData').textContent.includes('이메일'));control('backToNotify').click();
 control('contact').value='invalid';await submitVisit();assert(control('termsStep').hidden);
 control('contact').value='test@example.invalid';await submitVisit();
 assert(!control('termsStep').hidden&&!control('contactRow').hidden);
@@ -118,7 +123,7 @@ control('backToNotify').click();control('prev').click();
 assert(!control('songStep').hidden&&picker.value.no==='83945');
 await submitVisit();await submitVisit();
 control('allOK').checked=true;control('allOK').onchange();await submitVisit();
-assert.equal(payload.channel,'email');assert(payload.autoDelivery&&payload.consent&&payload.permission.extra);
+assert.equal(payload.phone,'010-0000-0000');assert(payload.permission.phone);assert.equal(payload.channel,'email');assert(payload.autoDelivery&&payload.consent&&payload.permission.extra);
 assert.equal(payload.seat,'2학년 7반');assert.equal(payload.song.no,'83945');
 context.openRegistration();control('교직원').click();assert(control('seat').hidden);
 context.pushSelection=()=>null;context.openRegistration();control('기타').click();
@@ -213,22 +218,25 @@ console.log('Verified progressive registration, required fields, back navigation
   assert(byId('keepLoginRow').hidden&&byId('keepLogin').disabled&&!byId('keepLogin').checked);
   console.log('Verified board help, mode-specific speech and login options.');
 
+  const rank={dataset:{rank:'3'},setAttribute(){}};
+  byId('rankChoices').querySelectorAll=()=>[rank];
   const kinds=byId('templateKinds').children=['call','ticket','mobile'].map(kind=>({dataset:{kind}}));
   byId('templateInsert').children=[];
   const defaults={call:'[{부스명}] {번호}번',ticket:'{번호}번 입장권',mobile:'입장해 주세요.'};
-  const data={title:'부스',templates:{...defaults},templateDefaults:defaults,templateVersion:0};
+  const data={title:'부스',remindAt:0,remindText:'대기 {순서}번째',templates:{...defaults},templateDefaults:defaults,templateVersion:0};
   let saved;
   const editor=new Script(source('templates')+';templateEditor;').runInNewContext({
     ...env,admin:data,txt:(k,v)=>byId(k).textContent=v,select(){},
     action:async(op,p)=>{assert.equal(op,'templates');saved=p;return false}
   });
   editor.sync(data);assert.equal(byId('example').textContent,'[부스] 12번');
+  rank.onclick();assert.equal(byId('rankPreview').textContent,'대기 3번째');
   kinds[1].onclick();assert.equal(byId('example').textContent,'012번 입장권');
   const box=byId('templateText');
   box.value='티켓 {번호}';box.oninput();editor.sync(data);
   kinds[2].onclick();kinds[1].onclick();assert.equal(box.value,'티켓 {번호}');
   await byId('messageTemplates').onsubmit({preventDefault(){}});
-  assert.equal(saved.templates.ticket,box.value);assert.equal(saved.version,0);
+  assert.equal(saved.remindAt,3);assert.equal(saved.templates.ticket,box.value);assert.equal(saved.version,0);
   data.templateVersion=1;editor.sync(data);assert(!byId('templateConflict').hidden&&byId('templateSave').disabled);
   byId('templateReload').onclick();assert.equal(box.value,defaults.ticket);
   editor.clear();assert.equal(box.value,'');
